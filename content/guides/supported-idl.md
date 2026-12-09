@@ -160,7 +160,10 @@ Limitations:
    * The `union A switch (@key short)` syntax is also unsupported.
  * A sequence cannot be part of a key.
 
-Note: Cyclone DDS' old `#pragma keylist` will be converted into the equivalent `@key` annotated version. There are `keylist`s possible that cannot be converted into `@key` style annotations: these will be rejected by the IDL compiler.
+Notes:
+
+ * Cyclone DDS' old `#pragma keylist` will be converted into the equivalent `@key` annotated version. There are `keylist`s possible that cannot be converted into `@key` style annotations: these will be rejected by the IDL compiler.
+ * Does not imply `@must_understand`, despite `DDS-XTypes` mandates that every `@key` member implicitly has the `IS_MUST_UNDERSTAND` flag set. You must explicitly annotate each `@key` member with `@must_understand`. This deviation from the standard is intentional (see [eclipse-cyclonedds/cyclonedds@441678a](https://github.com/eclipse-cyclonedds/cyclonedds/commit/441678ad72e92e2db3f9a7a5b83e53dad3cee5cb) and [eclipse-cyclonedds/cyclonedds@a1a9cb5](https://github.com/eclipse-cyclonedds/cyclonedds/commit/a1a9cb530a41d1eff247481b690c4ec9c244f5cf)) and is maintained for interoperability with `RTI Connext` and other `DDS` vendors that do not automatically set `IS_MUST_UNDERSTAND` on `@key` members unless `@must_understand` is explicitly specified.
 
 ## Extensibility `@final`, `@appendable` and `@mutable`
 
@@ -205,7 +208,9 @@ Set the bit position of an field in a bitmask manually.
 
 ## `@must_understand`
 
-Used to mark a member in a `@mutable` struct as `must_understand`. This means the type match will be rejected if that field is not present in the others type representation. `@key` implies `@must_understand`.
+Used to mark a member in a `@mutable` struct as `must_understand`. This means the type match will be rejected if that field is not present in the others type representation.
+
+Note: `@key` does not imply `@must_understand`, despite `DDS-XTypes` mandates that every `@key` member implicitly has the `IS_MUST_UNDERSTAND` flag set. You must explicitly annotate each `@key` member with `@must_understand`. This deviation from the standard is intentional (see [eclipse-cyclonedds/cyclonedds@441678a](https://github.com/eclipse-cyclonedds/cyclonedds/commit/441678ad72e92e2db3f9a7a5b83e53dad3cee5cb) and [eclipse-cyclonedds/cyclonedds@a1a9cb5](https://github.com/eclipse-cyclonedds/cyclonedds/commit/a1a9cb530a41d1eff247481b690c4ec9c244f5cf)) and is maintained for interoperability with `RTI Connext` and other `DDS` vendors that do not automatically set `IS_MUST_UNDERSTAND` on `@key` members unless `@must_understand` is explicitly specified.
 
 ## `@data_representation`
 
