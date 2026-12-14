@@ -1,0 +1,414 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+
+    <title>Everyday DDS operations &#8212; Cyclone DDS: Java API, 11.1.0</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic_mod.css?v=0.7.0-1" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/helpers.css" />
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/sphinx_highlight.js"></script>
+    <script src="../_static/js/helpers.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/petite-vue.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Asynchronous data, predicates and listener diagnostics" href="async.html" />
+    <link rel="prev" title="QoS policies" href="qos.html" /> 
+  </head><body>
+
+<div id="top_nav">
+    
+
+    <nav>
+        <p id="toggle_sidebar">
+            <a href="#" title="Toggle sidebar">|||</a>
+        </p>
+        <h1><a href="../index.html" title="Go to homepage">Cyclone DDS: Java API, 11.1.0</a></h1>
+
+        <a id="mode_toggle" href="#" @click.prevent="handleClick" :title="mode">
+    <template v-if="mode == 'light'">
+        <svg width="100%" height="100%" viewBox="0 0 79 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"><g id="mode_light"><rect id="Bounds" x="0" y="-0" width="78.623" height="79.049" style="fill:none;"/><circle cx="39.311" cy="39.524" r="15.734" style="fill:#fff;"/><g id="beams"><g id="beam"><path id="beam1" serif:id="beam" d="M44.212,4.901c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.9,2.196 -4.9,4.901l-0,9.614c-0,2.705 2.196,4.901 4.9,4.901c2.705,0 4.901,-2.196 4.901,-4.901l0,-9.614Z" style="fill:#fff;"/></g><g id="beam2" serif:id="beam"><path id="beam3" serif:id="beam" d="M67.48,18.073c1.913,-1.912 1.913,-5.018 0,-6.931c-1.912,-1.912 -5.018,-1.912 -6.931,0l-6.798,6.799c-1.912,1.912 -1.912,5.018 0,6.931c1.913,1.912 5.018,1.912 6.931,-0l6.798,-6.799Z" style="fill:#fff;"/></g><g id="beam4" serif:id="beam"><path id="beam5" serif:id="beam" d="M25.728,61.108c1.912,-1.913 1.912,-5.018 -0,-6.931c-1.913,-1.913 -5.019,-1.913 -6.931,-0l-6.799,6.798c-1.912,1.913 -1.912,5.019 0,6.931c1.913,1.913 5.019,1.913 6.931,0l6.799,-6.798Z" style="fill:#fff;"/></g><g id="beam6" serif:id="beam"><path id="beam7" serif:id="beam" d="M60.682,54.177c-1.913,-1.913 -5.018,-1.913 -6.931,-0c-1.912,1.913 -1.912,5.018 0,6.931l6.798,6.798c1.913,1.913 5.019,1.913 6.931,0c1.913,-1.912 1.913,-5.018 0,-6.931l-6.798,-6.798Z" style="fill:#fff;"/></g><g id="beam8" serif:id="beam"><path id="beam9" serif:id="beam" d="M4.901,34.623c-2.705,0 -4.901,2.196 -4.901,4.901c0,2.705 2.196,4.901 4.901,4.901l9.614,0c2.705,0 4.901,-2.196 4.901,-4.901c0,-2.705 -2.196,-4.901 -4.901,-4.901l-9.614,0Z" style="fill:#fff;"/></g><g id="beam10" serif:id="beam"><path id="beam11" serif:id="beam" d="M44.212,64.534c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.9,2.196 -4.9,4.901l-0,9.614c-0,2.705 2.196,4.901 4.9,4.901c2.705,-0 4.901,-2.196 4.901,-4.901l0,-9.614Z" style="fill:#fff;"/></g><g id="beam12" serif:id="beam"><path id="beam13" serif:id="beam" d="M18.929,11.142c-1.912,-1.912 -5.018,-1.912 -6.931,0c-1.912,1.913 -1.912,5.019 0,6.931l6.799,6.799c1.912,1.912 5.018,1.912 6.931,-0c1.912,-1.913 1.912,-5.019 -0,-6.931l-6.799,-6.799Z" style="fill:#fff;"/></g><g id="beam14" serif:id="beam"><path id="beam15" serif:id="beam" d="M64.108,34.623c-2.705,0 -4.901,2.196 -4.901,4.901c-0,2.705 2.196,4.901 4.901,4.901l9.614,0c2.705,0 4.901,-2.196 4.901,-4.901c-0,-2.705 -2.196,-4.901 -4.901,-4.901l-9.614,0Z" style="fill:#fff;"/></g></g></g></svg>
+    </template>
+
+    <template v-if="mode == 'dark'">
+        <svg width="100%" height="100%" viewBox="0 0 79 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"><g id="mode_dark"><rect id="Bounds" x="0" y="-0" width="78.623" height="79.049" style="fill:none;"/><circle cx="39.311" cy="39.524" r="15.734" style="fill:#fff;"/><g id="beams"><g id="beam"><path id="beam1" serif:id="beam" d="M44.212,14.515c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,0 -4.901,2.196 -4.901,4.901c0,2.705 2.197,4.901 4.901,4.901c2.705,0 4.901,-2.196 4.901,-4.901Z" style="fill:#fff;"/></g><g id="beam2" serif:id="beam"><path id="beam3" serif:id="beam" d="M60.662,24.892c1.902,-1.902 1.902,-4.99 0,-6.892l-0.04,-0.039c-1.901,-1.902 -4.989,-1.902 -6.891,-0c-1.901,1.901 -1.901,4.989 0,6.891l0.04,0.04c1.902,1.901 4.989,1.901 6.891,-0Z" style="fill:#fff;"/></g><g id="beam4" serif:id="beam"><path id="beam5" serif:id="beam" d="M25.732,61.103c1.91,-1.91 1.91,-5.011 0,-6.921l-0.009,-0.01c-1.91,-1.91 -5.012,-1.91 -6.921,-0c-1.91,1.91 -1.91,5.011 -0,6.921l0.01,0.01c1.909,1.91 5.011,1.91 6.92,-0Z" style="fill:#fff;"/></g><g id="beam6" serif:id="beam"><path id="beam7" serif:id="beam" d="M60.672,54.167c-1.907,-1.907 -5.004,-1.907 -6.911,0l-0.02,0.02c-1.907,1.907 -1.907,5.004 0,6.911c1.907,1.907 5.004,1.907 6.911,-0l0.02,-0.02c1.907,-1.907 1.907,-5.004 0,-6.911Z" style="fill:#fff;"/></g><g id="beam8" serif:id="beam"><path id="beam9" serif:id="beam" d="M14.52,34.623c-2.702,0 -4.896,2.194 -4.896,4.896l0,0.01c0,2.702 2.194,4.896 4.896,4.896c2.702,0 4.896,-2.194 4.896,-4.896l-0,-0.01c-0,-2.702 -2.194,-4.896 -4.896,-4.896Z" style="fill:#fff;"/></g><g id="beam10" serif:id="beam"><path id="beam11" serif:id="beam" d="M44.212,64.534c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.901,2.196 -4.901,4.901c0,2.704 2.197,4.9 4.901,4.9c2.705,0 4.901,-2.196 4.901,-4.9Z" style="fill:#fff;"/></g><g id="beam12" serif:id="beam"><path id="beam13" serif:id="beam" d="M25.73,17.943c-1.911,-1.911 -5.015,-1.911 -6.926,0l-0.005,0.005c-1.911,1.911 -1.911,5.015 0,6.926c1.911,1.911 5.015,1.911 6.926,0l0.005,-0.005c1.911,-1.911 1.911,-5.014 -0,-6.926Z" style="fill:#fff;"/></g><g id="beam14" serif:id="beam"><path id="beam15" serif:id="beam" d="M64.098,34.623c-2.699,0 -4.891,2.192 -4.891,4.892l-0,0.019c-0,2.699 2.192,4.891 4.891,4.891c2.7,0 4.892,-2.192 4.892,-4.891l0,-0.019c0,-2.7 -2.192,-4.892 -4.892,-4.892Z" style="fill:#fff;"/></g></g></g></svg>
+    </template>
+
+    <template v-if="mode == 'darkest'">
+        <svg width="100%" height="100%" viewBox="0 0 79 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"><g id="mode_darkest"><rect id="Bounds" x="0" y="-0" width="78.623" height="79.049" style="fill:none;"/><path d="M39.315,23.791c8.684,-0 15.734,7.05 15.734,15.733c0,8.684 -7.05,15.734 -15.734,15.734c-8.683,0 -15.733,-7.05 -15.733,-15.734c-0,-8.683 7.05,-15.733 15.733,-15.733Zm0,4.737c6.069,0 10.997,4.927 10.997,10.996c-0,6.069 -4.928,10.996 -10.997,10.996c-6.068,0 -10.996,-4.927 -10.996,-10.996c0,-6.069 4.928,-10.996 10.996,-10.996Z" style="fill:#fff;"/><g id="beams"><g id="beam"><path id="beam1" serif:id="beam" d="M44.216,14.515c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,0 -4.9,2.196 -4.9,4.901c-0,2.705 2.196,4.901 4.9,4.901c2.705,0 4.901,-2.196 4.901,-4.901Z" style="fill:#fff;"/></g><g id="beam2" serif:id="beam"><path id="beam3" serif:id="beam" d="M60.666,24.892c1.902,-1.902 1.902,-4.99 0,-6.892l-0.04,-0.039c-1.901,-1.902 -4.989,-1.902 -6.891,-0c-1.901,1.901 -1.901,4.989 0,6.891l0.04,0.04c1.902,1.901 4.99,1.901 6.891,-0Z" style="fill:#fff;"/></g><g id="beam4" serif:id="beam"><path id="beam5" serif:id="beam" d="M25.737,61.103c1.909,-1.91 1.909,-5.011 -0,-6.921l-0.01,-0.01c-1.91,-1.91 -5.011,-1.91 -6.921,-0c-1.91,1.91 -1.91,5.011 -0,6.921l0.01,0.01c1.91,1.91 5.011,1.91 6.921,-0Z" style="fill:#fff;"/></g><g id="beam6" serif:id="beam"><path id="beam7" serif:id="beam" d="M60.676,54.167c-1.907,-1.907 -5.004,-1.907 -6.911,0l-0.02,0.02c-1.907,1.907 -1.907,5.004 0,6.911c1.907,1.907 5.004,1.907 6.911,-0l0.02,-0.02c1.907,-1.907 1.907,-5.004 0,-6.911Z" style="fill:#fff;"/></g><g id="beam8" serif:id="beam"><path id="beam9" serif:id="beam" d="M14.524,34.623c-2.702,0 -4.896,2.194 -4.896,4.896l0,0.01c0,2.702 2.194,4.896 4.896,4.896c2.702,0 4.896,-2.194 4.896,-4.896l0,-0.01c0,-2.702 -2.194,-4.896 -4.896,-4.896Z" style="fill:#fff;"/></g><g id="beam10" serif:id="beam"><path id="beam11" serif:id="beam" d="M44.216,64.534c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.9,2.196 -4.9,4.901c-0,2.704 2.196,4.9 4.9,4.9c2.705,0 4.901,-2.196 4.901,-4.9Z" style="fill:#fff;"/></g><g id="beam12" serif:id="beam"><path id="beam13" serif:id="beam" d="M25.734,17.943c-1.911,-1.911 -5.015,-1.911 -6.926,0l-0.005,0.005c-1.911,1.911 -1.911,5.015 0,6.926c1.911,1.911 5.015,1.911 6.926,0l0.005,-0.005c1.911,-1.911 1.911,-5.014 0,-6.926Z" style="fill:#fff;"/></g><g id="beam14" serif:id="beam"><path id="beam15" serif:id="beam" d="M64.103,34.623c-2.7,0 -4.892,2.192 -4.892,4.892l-0,0.019c-0,2.699 2.192,4.891 4.892,4.891c2.699,0 4.891,-2.192 4.891,-4.891l0,-0.019c0,-2.7 -2.192,-4.892 -4.891,-4.892Z" style="fill:#fff;"/></g></g></g></svg>
+    </template>
+</a>
+
+<script>
+(function() {
+    const LOCAL_STORAGE_KEY = 'piccoloThemeMode'
+
+    var initialMode = localStorage.getItem(LOCAL_STORAGE_KEY)
+
+    if (initialMode) {
+        // Make sure the value in local storage is valid
+        if (['light', 'dark', 'darkest'].indexOf(initialMode) == -1) {
+            initialMode = 'light'
+            localStorage.setItem(LOCAL_STORAGE_KEY, initialMode)
+        }
+    } else {
+        // Check if the client prefers dark mode
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            initialMode = 'dark'
+        } else {
+            initialMode = 'light'
+        }
+        localStorage.setItem(LOCAL_STORAGE_KEY, initialMode)
+    }
+
+    document.documentElement.dataset.mode = initialMode
+
+    PetiteVue.createApp({
+        'mode': initialMode,
+        handleClick() {
+            let currentMode = this.mode
+
+            if (currentMode == 'light') {
+                this.mode = 'dark'
+            } else if (currentMode == 'dark') {
+                this.mode = 'darkest'
+            } else if (currentMode == 'darkest') {
+                this.mode = 'light'
+            }
+
+            document.documentElement.dataset.mode = this.mode
+            localStorage.setItem(LOCAL_STORAGE_KEY, this.mode)
+
+            console.log(this.mode)
+        }
+    }).mount('#mode_toggle')
+})()
+</script>
+            <p class="mobile_search_link">
+                <a href="../search.html" title="Search">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 65 64" fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2">
+                        <path d="M14.873 40.009c-2.315-3.943-3.642-8.532-3.642-13.429C11.231 11.91 23.141 0 37.811 0s26.58 11.91 26.58 26.58-11.91 26.58-26.58 26.58a26.44 26.44 0 0 1-14.277-4.161L9.739 62.794a3.12 3.12 0 0 1-4.413 0L.913 58.382c-1.217-1.218-1.217-3.196 0-4.413l13.96-13.96zM37.811 8.054c10.225 0 18.526 8.301 18.526 18.526s-8.301 18.526-18.526 18.526-18.526-8.301-18.526-18.526S27.586 8.054 37.811 8.054z" fill="#fff" />
+                    </svg>
+                </a>
+            </p>
+        
+
+        <div class="searchbox_wrapper">
+            
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+    </nav>
+</div>
+
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../ddsjava.html">Java binding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../idljava.html">IDL compiler</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../maven.html">Maven: runtime and IDL compiler</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../howto.html">How-to guides</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="exchange.html">Reading data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="waitset.html">Waitsets and conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qos.html">QoS policies</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Everyday DDS operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="async.html">Asynchronous data, predicates and listener diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="idl.html">Richer IDL schemas</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../examples.html">Runnable Java examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API reference overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../distribution.html">Development distributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../comparison.html">Comparison with RTI Connext and OpenSplice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Binding architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../standards.html">OMG standards coverage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../testing.html">Testing and upstream comparison</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../roadmap.html">Implementation progress and remaining work</a></li>
+</ul>
+
+        </div>
+      </div>
+
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="everyday-dds-operations">
+<h1>Everyday DDS operations<a class="headerlink" href="#everyday-dds-operations" title="Permalink to this heading">¶</a></h1>
+<p>The examples below use the generated <code class="docutils literal notranslate"><span class="pre">Message</span></code> type and the <code class="docutils literal notranslate"><span class="pre">participant</span></code>,
+<code class="docutils literal notranslate"><span class="pre">publisher</span></code>, <code class="docutils literal notranslate"><span class="pre">subscriber</span></code>, <code class="docutils literal notranslate"><span class="pre">writer</span></code> and <code class="docutils literal notranslate"><span class="pre">reader</span></code> from <a class="reference internal" href="exchange.html"><span class="doc">Reading data</span></a>.
+They use the normative OMG API. Import <code class="docutils literal notranslate"><span class="pre">org.omg.dds.core.*</span></code>,
+<code class="docutils literal notranslate"><span class="pre">org.omg.dds.core.event.*</span></code>, <code class="docutils literal notranslate"><span class="pre">org.omg.dds.core.status.*</span></code>,
+<code class="docutils literal notranslate"><span class="pre">org.omg.dds.sub.*</span></code>, <code class="docutils literal notranslate"><span class="pre">java.util.*</span></code> and <code class="docutils literal notranslate"><span class="pre">java.util.concurrent.TimeUnit</span></code>
+as needed.</p>
+<section id="content-selection-and-query-conditions">
+<h2>Content selection and query conditions<a class="headerlink" href="#content-selection-and-query-conditions" title="Permalink to this heading">¶</a></h2>
+<p>A selector applies its query in the native reader cache. A filtered take removes
+only matching samples; other samples remain available to other selections.
+The capital <code class="docutils literal notranslate"><span class="pre">Content</span></code> spelling is part of the normative API.</p>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kd">var</span><span class="w"> </span><span class="n">selected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">reader</span><span class="p">.</span><span class="na">select</span><span class="p">().</span><span class="na">Content</span><span class="p">(</span><span class="s">&quot;id &gt;= %0 AND text LIKE %1&quot;</span><span class="p">,</span>
+<span class="w">                                       </span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">&quot;10&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;&#39;Hello%&#39;&quot;</span><span class="p">));</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">var</span><span class="w"> </span><span class="n">sample</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">selected</span><span class="p">.</span><span class="na">take</span><span class="p">(</span><span class="kc">null</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">sample</span><span class="p">.</span><span class="na">getData</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">sample</span><span class="p">.</span><span class="na">getData</span><span class="p">().</span><span class="na">get_text</span><span class="p">());</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Use the selector’s condition to wait for matching data. Query parameters are
+immutable snapshots. Changing parameters on a <code class="docutils literal notranslate"><span class="pre">QueryCondition</span></code> re-evaluates
+samples already in the reader and preserves its waitset attachments.</p>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kd">var</span><span class="w"> </span><span class="n">selector</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">reader</span><span class="p">.</span><span class="na">select</span><span class="p">().</span><span class="na">Content</span><span class="p">(</span><span class="s">&quot;id = %0&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">&quot;10&quot;</span><span class="p">));</span>
+<span class="kd">var</span><span class="w"> </span><span class="n">waitset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">WaitSet</span><span class="p">.</span><span class="na">newWaitSet</span><span class="p">(</span><span class="n">reader</span><span class="p">.</span><span class="na">getEnvironment</span><span class="p">());</span>
+<span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="kd">var</span><span class="w"> </span><span class="n">condition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">selector</span><span class="p">.</span><span class="na">getCondition</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">waitset</span><span class="p">.</span><span class="na">attachCondition</span><span class="p">(</span><span class="n">condition</span><span class="p">);</span>
+<span class="w">    </span><span class="n">waitset</span><span class="p">.</span><span class="na">waitForConditions</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="n">TimeUnit</span><span class="p">.</span><span class="na">SECONDS</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="n">samples</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">selector</span><span class="p">.</span><span class="na">take</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">((</span><span class="n">AutoCloseable</span><span class="p">)</span><span class="w"> </span><span class="n">waitset</span><span class="p">).</span><span class="na">close</span><span class="p">();</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>A condition created with <code class="docutils literal notranslate"><span class="pre">reader.createQueryCondition(&quot;id</span> <span class="pre">=</span> <span class="pre">%0&quot;,</span> <span class="pre">List.of(&quot;10&quot;))</span></code>
+also supports <code class="docutils literal notranslate"><span class="pre">setQueryParameters(List.of(&quot;20&quot;))</span></code>. Such a change updates that
+condition; it does not change a separately configured selector’s expression.
+A condition only signals availability; use a selector with the intended query to
+read or take the matching data.</p>
+<p>The implemented SQL WHERE subset supports scalar/nested field paths,
+<code class="docutils literal notranslate"><span class="pre">=</span> <span class="pre">!=</span> <span class="pre">&lt;&gt;</span> <span class="pre">&lt;</span> <span class="pre">&lt;=</span> <span class="pre">&gt;</span> <span class="pre">&gt;=</span></code>, parentheses, <code class="docutils literal notranslate"><span class="pre">AND</span></code>, <code class="docutils literal notranslate"><span class="pre">OR</span></code>, <code class="docutils literal notranslate"><span class="pre">NOT</span></code>, <code class="docutils literal notranslate"><span class="pre">BETWEEN</span></code>,
+<code class="docutils literal notranslate"><span class="pre">IN</span></code> and <code class="docutils literal notranslate"><span class="pre">LIKE</span></code> (<code class="docutils literal notranslate"><span class="pre">%</span></code> and <code class="docutils literal notranslate"><span class="pre">_</span></code> wildcards), quoted strings with doubled-quote
+escaping, numeric/boolean/enumeration literals and <code class="docutils literal notranslate"><span class="pre">%n</span></code> parameters.
+Unknown fields, unsupported syntax, missing parameters and incompatible operand
+types fail before installing a filter. Arithmetic, SQL functions and collection
+indexing are not implemented. Unsigned fields currently use the signed numeric
+value of their Java storage; full unsigned SQL comparison semantics remain work.</p>
+<p>The C query API has no callback argument. The JNI bridge supplies 64 reusable
+query callback slots per process; exhausting them or a core reader condition limit
+raises <code class="docutils literal notranslate"><span class="pre">OutOfResourcesException</span></code>. Parameter replacement briefly needs an
+additional slot. Close unused conditions (or their reader) to return slots.</p>
+</section>
+<section id="content-filtered-topics">
+<h2>Content-filtered topics<a class="headerlink" href="#content-filtered-topics" title="Permalink to this heading">¶</a></h2>
+<p>A content-filtered topic admits matching samples before they enter its readers’
+history caches. It has its own topic handle and does not filter other readers or
+writers using the related topic.</p>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="kd">var</span><span class="w"> </span><span class="n">filtered</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">participant</span><span class="p">.</span><span class="na">createContentFilteredTopic</span><span class="p">(</span>
+<span class="w">         </span><span class="s">&quot;ImportantMessages&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">topic</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;id &gt;= %0&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">&quot;10&quot;</span><span class="p">));</span>
+<span class="w">     </span><span class="kd">var</span><span class="w"> </span><span class="n">filteredReader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">subscriber</span><span class="p">.</span><span class="na">createDataReader</span><span class="p">(</span><span class="n">filtered</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// Later incoming samples use the updated threshold.</span>
+<span class="w">    </span><span class="n">filtered</span><span class="p">.</span><span class="na">setExpressionParameters</span><span class="p">(</span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">&quot;20&quot;</span><span class="p">));</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Parameter changes affect subsequent admission, not samples already admitted to
+reader histories. This implementation filters at the receiving side; it does not
+request remote writer-side filtering. Key-only dispose/unregister notifications
+are retained even when non-key content cannot be evaluated. Keep the related
+topic alive until its filtered topics close, and close readers before their topic
+description.</p>
+</section>
+<section id="instance-traversal-and-keys">
+<h2>Instance traversal and keys<a class="headerlink" href="#instance-traversal-and-keys" title="Permalink to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">nextInstance(true)</span></code> selects one non-empty matching instance after the supplied
+handle in the core’s traversal order. Start from the nil handle and advance with
+the handle in the returned sample. Handles are opaque; do not compare or sort
+them as application keys. A batch limit can return only part of an instance.</p>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kd">var</span><span class="w"> </span><span class="n">selection</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">reader</span><span class="p">.</span><span class="na">select</span><span class="p">().</span><span class="na">nextInstance</span><span class="p">(</span><span class="kc">true</span><span class="p">);</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(;;)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="n">samples</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">selection</span><span class="p">.</span><span class="na">read</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">samples</span><span class="p">.</span><span class="na">isEmpty</span><span class="p">())</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">var</span><span class="w"> </span><span class="n">sample</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">samples</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">sample</span><span class="p">.</span><span class="na">getData</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">sample</span><span class="p">.</span><span class="na">getData</span><span class="p">());</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">selection</span><span class="p">.</span><span class="na">instance</span><span class="p">(</span><span class="n">samples</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="mi">0</span><span class="p">).</span><span class="na">getInstanceHandle</span><span class="p">());</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">take</span></code> supports the same traversal and can be combined with state masks and
+content queries. The native collector performs selection without consuming or
+marking unrelated samples as read.</p>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kd">var</span><span class="w"> </span><span class="n">instance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">writer</span><span class="p">.</span><span class="na">registerInstance</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Message</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">),</span><span class="w"> </span><span class="mi">123</span><span class="p">,</span>
+<span class="w">                                       </span><span class="n">TimeUnit</span><span class="p">.</span><span class="na">NANOSECONDS</span><span class="p">);</span>
+<span class="n">Message</span><span class="w"> </span><span class="n">keys</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">writer</span><span class="p">.</span><span class="na">getKeyValue</span><span class="p">(</span><span class="n">instance</span><span class="p">);</span>
+<span class="n">Message</span><span class="w"> </span><span class="n">holder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Message</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;keep this non-key field&quot;</span><span class="p">);</span>
+<span class="n">writer</span><span class="p">.</span><span class="na">getKeyValue</span><span class="p">(</span><span class="n">holder</span><span class="p">,</span><span class="w"> </span><span class="n">instance</span><span class="p">);</span><span class="w"> </span><span class="c1">// Updates key fields, preserves other values.</span>
+</pre></div>
+</div>
+<p>Readers expose the holder overload of <code class="docutils literal notranslate"><span class="pre">getKeyValue</span></code>. Both use the native
+instance table and CDR descriptor, including composite/nested keys, appendable
+structures, keyed union discriminators and keys after non-key fields. Generated
+key-copy methods preserve non-key holder values; regenerate types built with an
+older backend before using this operation. They do not retain an application-side sample cache. Nil or
+unknown handles fail explicitly.</p>
+<p>Both timestamped registration overloads validate their timestamp and register the
+instance locally. The core exposes only <code class="docutils literal notranslate"><span class="pre">dds_register_instance</span></code>: registration
+sends no sample and stores no source timestamp. Use a timestamped write,
+dispose or unregister operation when a wire-visible source time is required.</p>
+</section>
+<section id="listeners-and-status-values">
+<h2>Listeners and status values<a class="headerlink" href="#listeners-and-status-values" title="Permalink to this heading">¶</a></h2>
+<p>Listeners implement the standard interfaces. An application must implement every
+method of the chosen interface, even when its status mask enables only one.
+For example:</p>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="n">DataReaderListener</span><span class="o">&lt;</span><span class="n">Message</span><span class="o">&gt;</span><span class="w"> </span><span class="n">listener</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">DataReaderListener</span><span class="o">&lt;&gt;</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">onDataAvailable</span><span class="p">(</span><span class="n">DataAvailableEvent</span><span class="o">&lt;</span><span class="n">Message</span><span class="o">&gt;</span><span class="w"> </span><span class="n">event</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">var</span><span class="w"> </span><span class="n">sample</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">event</span><span class="p">.</span><span class="na">getSource</span><span class="p">().</span><span class="na">select</span><span class="p">().</span><span class="na">take</span><span class="p">(</span><span class="kc">null</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">sample</span><span class="p">.</span><span class="na">getData</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">sample</span><span class="p">.</span><span class="na">getData</span><span class="p">());</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">onRequestedDeadlineMissed</span><span class="p">(</span><span class="n">RequestedDeadlineMissedEvent</span><span class="o">&lt;</span><span class="n">Message</span><span class="o">&gt;</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">onRequestedIncompatibleQos</span><span class="p">(</span><span class="n">RequestedIncompatibleQosEvent</span><span class="o">&lt;</span><span class="n">Message</span><span class="o">&gt;</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">onSampleRejected</span><span class="p">(</span><span class="n">SampleRejectedEvent</span><span class="o">&lt;</span><span class="n">Message</span><span class="o">&gt;</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">onLivelinessChanged</span><span class="p">(</span><span class="n">LivelinessChangedEvent</span><span class="o">&lt;</span><span class="n">Message</span><span class="o">&gt;</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">onSubscriptionMatched</span><span class="p">(</span><span class="n">SubscriptionMatchedEvent</span><span class="o">&lt;</span><span class="n">Message</span><span class="o">&gt;</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">onSampleLost</span><span class="p">(</span><span class="n">SampleLostEvent</span><span class="o">&lt;</span><span class="n">Message</span><span class="o">&gt;</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+<span class="p">};</span>
+<span class="n">reader</span><span class="p">.</span><span class="na">setListener</span><span class="p">(</span><span class="n">listener</span><span class="p">,</span><span class="w"> </span><span class="n">Set</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="n">DataAvailableStatus</span><span class="p">.</span><span class="na">class</span><span class="p">));</span>
+</pre></div>
+</div>
+<p>Callbacks run serially per originating entity on shared daemon workers. Different
+endpoints dispatch independently, including endpoints in the same participant.
+Native callbacks only queue event data; user code runs outside native callbacks
+and participant monitors. A callback may read, take, write or close an entity,
+including itself. Return promptly and do not wait for another callback on the same
+entity. Ancestor listeners must handle concurrent callbacks from different sources.
+DataAvailable and DataOnReaders notifications are coalesced while pending.
+Callback exceptions go to the dispatch thread’s uncaught-exception handler and
+are retained by <code class="docutils literal notranslate"><span class="pre">CycloneEntities.getLastListenerException(source)</span></code>; subsequent
+callbacks continue. See <a class="reference internal" href="async.html"><span class="doc">Asynchronous data, predicates and listener diagnostics</span></a> for async waits and typed predicate helpers.</p>
+<p>Masks determine which events a listener handles. A missing or disabled handler
+falls back to the enclosing subscriber/publisher and participant. Event sources
+remain the entity whose status changed. <code class="docutils literal notranslate"><span class="pre">DataOnReaders</span></code> takes precedence over
+<code class="docutils literal notranslate"><span class="pre">DataAvailable</span></code>; its listener may call <code class="docutils literal notranslate"><span class="pre">subscriber.notifyDataReaders()</span></code> to
+delegate to installed reader listeners. The provider implements this delegation
+using native status flags because the core’s notification function is a stub.</p>
+<p>Listener replacement and closure cancel queued events for the affected dispatch
+targets. A callback already running may finish after another thread closes its
+entity; subsequent DDS calls then raise <code class="docutils literal notranslate"><span class="pre">AlreadyClosedException</span></code>. Closing the
+participant cancels its pending deliveries without waiting on application callbacks.
+Data-available events are notifications to drain available data, not a promise
+of one callback per sample.</p>
+<p>All topic/writer/reader status getters return immutable snapshots, including
+inconsistent topics, deadlines, incompatible QoS, lost/rejected samples,
+liveliness and publication/subscription matches. Native reads/listener delivery
+reset change counters according to the core’s status behavior. The core exposes
+the last incompatible policy ID, but not the full per-policy counter sequence:
+<code class="docutils literal notranslate"><span class="pre">getLastPolicyClass()</span></code> works, while incompatible-QoS <code class="docutils literal notranslate"><span class="pre">getPolicies()</span></code> explicitly
+throws <code class="docutils literal notranslate"><span class="pre">UnsupportedOperationException</span></code>.</p>
+</section>
+<section id="discovery-and-matched-endpoint-information">
+<h2>Discovery and matched endpoint information<a class="headerlink" href="#discovery-and-matched-endpoint-information" title="Permalink to this heading">¶</a></h2>
+<p>The participant owns a built-in subscriber with readers named
+<code class="docutils literal notranslate"><span class="pre">DCPSParticipant</span></code>, <code class="docutils literal notranslate"><span class="pre">DCPSTopic</span></code>, <code class="docutils literal notranslate"><span class="pre">DCPSPublication</span></code> and <code class="docutils literal notranslate"><span class="pre">DCPSSubscription</span></code>.
+These expose the standard OMG built-in data interfaces and owned QoS snapshots.</p>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">org.omg.dds.topic.PublicationBuiltinTopicData</span><span class="p">;</span>
+
+<span class="kd">var</span><span class="w"> </span><span class="n">builtin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">participant</span><span class="p">.</span><span class="na">getBuiltinSubscriber</span><span class="p">();</span>
+<span class="n">org</span><span class="p">.</span><span class="na">omg</span><span class="p">.</span><span class="na">dds</span><span class="p">.</span><span class="na">sub</span><span class="p">.</span><span class="na">DataReader</span><span class="o">&lt;</span><span class="n">PublicationBuiltinTopicData</span><span class="o">&gt;</span><span class="w"> </span><span class="n">publications</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="n">builtin</span><span class="p">.</span><span class="na">lookupDataReader</span><span class="p">(</span><span class="s">&quot;DCPSPublication&quot;</span><span class="p">);</span>
+<span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="kd">var</span><span class="w"> </span><span class="n">samples</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">publications</span><span class="p">.</span><span class="na">read</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">samples</span><span class="p">.</span><span class="na">hasNext</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">var</span><span class="w"> </span><span class="n">sample</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">samples</span><span class="p">.</span><span class="na">next</span><span class="p">();</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">sample</span><span class="p">.</span><span class="na">getData</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">sample</span><span class="p">.</span><span class="na">getData</span><span class="p">().</span><span class="na">getTopicName</span><span class="p">());</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">var</span><span class="w"> </span><span class="n">handle</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">reader</span><span class="p">.</span><span class="na">getMatchedPublications</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="n">publication</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">reader</span><span class="p">.</span><span class="na">getMatchedPublicationData</span><span class="p">(</span><span class="n">handle</span><span class="p">);</span>
+<span class="w">    </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">publication</span><span class="p">.</span><span class="na">getTypeName</span><span class="p">());</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Writers provide <code class="docutils literal notranslate"><span class="pre">getMatchedSubscriptionData(handle)</span></code>. Participants provide
+<code class="docutils literal notranslate"><span class="pre">getDiscoveredParticipants()</span></code>, <code class="docutils literal notranslate"><span class="pre">getDiscoveredTopics()</span></code>,
+<code class="docutils literal notranslate"><span class="pre">getDiscoveredParticipantData(handle)</span></code> and <code class="docutils literal notranslate"><span class="pre">getDiscoveredTopicData(handle)</span></code>.
+These discovery inspection operations do not mark built-in reader samples read.
+Topic discovery requires core topic-discovery support and the
+<code class="docutils literal notranslate"><span class="pre">Discovery/EnableTopicDiscoveryEndpoints</span></code> configuration setting.</p>
+<p>Built-in readers support read/take, state selectors, read conditions, waitsets,
+listeners, instance traversal, <code class="docutils literal notranslate"><span class="pre">lookupInstance</span></code> and <code class="docutils literal notranslate"><span class="pre">getKeyValue(holder,</span>
+<span class="pre">handle)</span></code>. Their keys preserve Cyclone’s entire 128-bit GUID as four big-endian
+32-bit words; applications should treat keys as opaque. Key lookup remains
+available for instances previously read or taken by that reader. Snapshot clones
+and policy values remain valid after native endpoints are removed. Invalid-data
+samples carry instance state and handles with null data, as application readers do.</p>
+<p>SQL content predicates over built-in data and application-created endpoints on
+built-in topics are unsupported. TypeObject-based <code class="docutils literal notranslate"><span class="pre">getType()</span></code> introspection
+returns null; equivalent/base type-name lists are empty because the public core
+built-in structures do not expose them. Matched data is a point-in-time snapshot:
+a handle can disappear between listing it and retrieving its data, producing
+<code class="docutils literal notranslate"><span class="pre">PreconditionNotMetException</span></code>.</p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+    
+        <div id="show_right_sidebar">
+            <p><a class="toggle_right_sidebar" href="#"><span class="icon"><</span><span>Page contents<span></a></p>
+        </div>
+
+        <div id="right_sidebar">
+            <p><a class="toggle_right_sidebar" href="#"><span class="icon">></span><span>Page contents:<span></a></p>
+            <div class="page_toc">
+                <ul>
+<li><a class="reference internal" href="#">Everyday DDS operations</a><ul>
+<li><a class="reference internal" href="#content-selection-and-query-conditions">Content selection and query conditions</a></li>
+<li><a class="reference internal" href="#content-filtered-topics">Content-filtered topics</a></li>
+<li><a class="reference internal" href="#instance-traversal-and-keys">Instance traversal and keys</a></li>
+<li><a class="reference internal" href="#listeners-and-status-values">Listeners and status values</a></li>
+<li><a class="reference internal" href="#discovery-and-matched-endpoint-information">Discovery and matched endpoint information</a></li>
+</ul>
+</li>
+</ul>
+
+            </div>
+        </div>
+    
+
+      <div class="clearer"></div>
+    </div>
+    <div class="button_nav_wrapper">
+        <div class="button_nav">
+            <div class="left">
+                
+                <a href="qos.html">
+                    <span class="icon"><</span><span>QoS policies</span></a>
+                
+            </div>
+
+            <div class="right">
+                
+                    <a href="async.html"><span>Asynchronous data, predicates and listener diagnostics</span><span class="icon">></span></a>
+                
+            </div>
+        </div>
+    </div>
+
+
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Cyclone DDS Java contributors.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 6.0.0.
+    </div>
+
+<p id="theme_credit">Styled using the <a href="https://github.com/piccolo-orm/piccolo_theme">Piccolo Theme</a></p>
+  </body>
+</html>

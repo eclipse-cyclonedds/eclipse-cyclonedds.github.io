@@ -1,0 +1,480 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+
+    <title>Maven: runtime and IDL compiler &#8212; Cyclone DDS: Java API, 11.1.0</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="_static/basic_mod.css?v=0.7.0-1" />
+    <link rel="stylesheet" type="text/css" href="_static/css/helpers.css" />
+    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+    <script src="_static/doctools.js"></script>
+    <script src="_static/sphinx_highlight.js"></script>
+    <script src="_static/js/helpers.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <script src="_static/js/petite-vue.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="How-to guides" href="howto.html" />
+    <link rel="prev" title="IDL compiler" href="idljava.html" /> 
+  </head><body>
+
+<div id="top_nav">
+    
+
+    <nav>
+        <p id="toggle_sidebar">
+            <a href="#" title="Toggle sidebar">|||</a>
+        </p>
+        <h1><a href="index.html" title="Go to homepage">Cyclone DDS: Java API, 11.1.0</a></h1>
+
+        <a id="mode_toggle" href="#" @click.prevent="handleClick" :title="mode">
+    <template v-if="mode == 'light'">
+        <svg width="100%" height="100%" viewBox="0 0 79 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"><g id="mode_light"><rect id="Bounds" x="0" y="-0" width="78.623" height="79.049" style="fill:none;"/><circle cx="39.311" cy="39.524" r="15.734" style="fill:#fff;"/><g id="beams"><g id="beam"><path id="beam1" serif:id="beam" d="M44.212,4.901c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.9,2.196 -4.9,4.901l-0,9.614c-0,2.705 2.196,4.901 4.9,4.901c2.705,0 4.901,-2.196 4.901,-4.901l0,-9.614Z" style="fill:#fff;"/></g><g id="beam2" serif:id="beam"><path id="beam3" serif:id="beam" d="M67.48,18.073c1.913,-1.912 1.913,-5.018 0,-6.931c-1.912,-1.912 -5.018,-1.912 -6.931,0l-6.798,6.799c-1.912,1.912 -1.912,5.018 0,6.931c1.913,1.912 5.018,1.912 6.931,-0l6.798,-6.799Z" style="fill:#fff;"/></g><g id="beam4" serif:id="beam"><path id="beam5" serif:id="beam" d="M25.728,61.108c1.912,-1.913 1.912,-5.018 -0,-6.931c-1.913,-1.913 -5.019,-1.913 -6.931,-0l-6.799,6.798c-1.912,1.913 -1.912,5.019 0,6.931c1.913,1.913 5.019,1.913 6.931,0l6.799,-6.798Z" style="fill:#fff;"/></g><g id="beam6" serif:id="beam"><path id="beam7" serif:id="beam" d="M60.682,54.177c-1.913,-1.913 -5.018,-1.913 -6.931,-0c-1.912,1.913 -1.912,5.018 0,6.931l6.798,6.798c1.913,1.913 5.019,1.913 6.931,0c1.913,-1.912 1.913,-5.018 0,-6.931l-6.798,-6.798Z" style="fill:#fff;"/></g><g id="beam8" serif:id="beam"><path id="beam9" serif:id="beam" d="M4.901,34.623c-2.705,0 -4.901,2.196 -4.901,4.901c0,2.705 2.196,4.901 4.901,4.901l9.614,0c2.705,0 4.901,-2.196 4.901,-4.901c0,-2.705 -2.196,-4.901 -4.901,-4.901l-9.614,0Z" style="fill:#fff;"/></g><g id="beam10" serif:id="beam"><path id="beam11" serif:id="beam" d="M44.212,64.534c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.9,2.196 -4.9,4.901l-0,9.614c-0,2.705 2.196,4.901 4.9,4.901c2.705,-0 4.901,-2.196 4.901,-4.901l0,-9.614Z" style="fill:#fff;"/></g><g id="beam12" serif:id="beam"><path id="beam13" serif:id="beam" d="M18.929,11.142c-1.912,-1.912 -5.018,-1.912 -6.931,0c-1.912,1.913 -1.912,5.019 0,6.931l6.799,6.799c1.912,1.912 5.018,1.912 6.931,-0c1.912,-1.913 1.912,-5.019 -0,-6.931l-6.799,-6.799Z" style="fill:#fff;"/></g><g id="beam14" serif:id="beam"><path id="beam15" serif:id="beam" d="M64.108,34.623c-2.705,0 -4.901,2.196 -4.901,4.901c-0,2.705 2.196,4.901 4.901,4.901l9.614,0c2.705,0 4.901,-2.196 4.901,-4.901c-0,-2.705 -2.196,-4.901 -4.901,-4.901l-9.614,0Z" style="fill:#fff;"/></g></g></g></svg>
+    </template>
+
+    <template v-if="mode == 'dark'">
+        <svg width="100%" height="100%" viewBox="0 0 79 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"><g id="mode_dark"><rect id="Bounds" x="0" y="-0" width="78.623" height="79.049" style="fill:none;"/><circle cx="39.311" cy="39.524" r="15.734" style="fill:#fff;"/><g id="beams"><g id="beam"><path id="beam1" serif:id="beam" d="M44.212,14.515c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,0 -4.901,2.196 -4.901,4.901c0,2.705 2.197,4.901 4.901,4.901c2.705,0 4.901,-2.196 4.901,-4.901Z" style="fill:#fff;"/></g><g id="beam2" serif:id="beam"><path id="beam3" serif:id="beam" d="M60.662,24.892c1.902,-1.902 1.902,-4.99 0,-6.892l-0.04,-0.039c-1.901,-1.902 -4.989,-1.902 -6.891,-0c-1.901,1.901 -1.901,4.989 0,6.891l0.04,0.04c1.902,1.901 4.989,1.901 6.891,-0Z" style="fill:#fff;"/></g><g id="beam4" serif:id="beam"><path id="beam5" serif:id="beam" d="M25.732,61.103c1.91,-1.91 1.91,-5.011 0,-6.921l-0.009,-0.01c-1.91,-1.91 -5.012,-1.91 -6.921,-0c-1.91,1.91 -1.91,5.011 -0,6.921l0.01,0.01c1.909,1.91 5.011,1.91 6.92,-0Z" style="fill:#fff;"/></g><g id="beam6" serif:id="beam"><path id="beam7" serif:id="beam" d="M60.672,54.167c-1.907,-1.907 -5.004,-1.907 -6.911,0l-0.02,0.02c-1.907,1.907 -1.907,5.004 0,6.911c1.907,1.907 5.004,1.907 6.911,-0l0.02,-0.02c1.907,-1.907 1.907,-5.004 0,-6.911Z" style="fill:#fff;"/></g><g id="beam8" serif:id="beam"><path id="beam9" serif:id="beam" d="M14.52,34.623c-2.702,0 -4.896,2.194 -4.896,4.896l0,0.01c0,2.702 2.194,4.896 4.896,4.896c2.702,0 4.896,-2.194 4.896,-4.896l-0,-0.01c-0,-2.702 -2.194,-4.896 -4.896,-4.896Z" style="fill:#fff;"/></g><g id="beam10" serif:id="beam"><path id="beam11" serif:id="beam" d="M44.212,64.534c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.901,2.196 -4.901,4.901c0,2.704 2.197,4.9 4.901,4.9c2.705,0 4.901,-2.196 4.901,-4.9Z" style="fill:#fff;"/></g><g id="beam12" serif:id="beam"><path id="beam13" serif:id="beam" d="M25.73,17.943c-1.911,-1.911 -5.015,-1.911 -6.926,0l-0.005,0.005c-1.911,1.911 -1.911,5.015 0,6.926c1.911,1.911 5.015,1.911 6.926,0l0.005,-0.005c1.911,-1.911 1.911,-5.014 -0,-6.926Z" style="fill:#fff;"/></g><g id="beam14" serif:id="beam"><path id="beam15" serif:id="beam" d="M64.098,34.623c-2.699,0 -4.891,2.192 -4.891,4.892l-0,0.019c-0,2.699 2.192,4.891 4.891,4.891c2.7,0 4.892,-2.192 4.892,-4.891l0,-0.019c0,-2.7 -2.192,-4.892 -4.892,-4.892Z" style="fill:#fff;"/></g></g></g></svg>
+    </template>
+
+    <template v-if="mode == 'darkest'">
+        <svg width="100%" height="100%" viewBox="0 0 79 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"><g id="mode_darkest"><rect id="Bounds" x="0" y="-0" width="78.623" height="79.049" style="fill:none;"/><path d="M39.315,23.791c8.684,-0 15.734,7.05 15.734,15.733c0,8.684 -7.05,15.734 -15.734,15.734c-8.683,0 -15.733,-7.05 -15.733,-15.734c-0,-8.683 7.05,-15.733 15.733,-15.733Zm0,4.737c6.069,0 10.997,4.927 10.997,10.996c-0,6.069 -4.928,10.996 -10.997,10.996c-6.068,0 -10.996,-4.927 -10.996,-10.996c0,-6.069 4.928,-10.996 10.996,-10.996Z" style="fill:#fff;"/><g id="beams"><g id="beam"><path id="beam1" serif:id="beam" d="M44.216,14.515c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,0 -4.9,2.196 -4.9,4.901c-0,2.705 2.196,4.901 4.9,4.901c2.705,0 4.901,-2.196 4.901,-4.901Z" style="fill:#fff;"/></g><g id="beam2" serif:id="beam"><path id="beam3" serif:id="beam" d="M60.666,24.892c1.902,-1.902 1.902,-4.99 0,-6.892l-0.04,-0.039c-1.901,-1.902 -4.989,-1.902 -6.891,-0c-1.901,1.901 -1.901,4.989 0,6.891l0.04,0.04c1.902,1.901 4.99,1.901 6.891,-0Z" style="fill:#fff;"/></g><g id="beam4" serif:id="beam"><path id="beam5" serif:id="beam" d="M25.737,61.103c1.909,-1.91 1.909,-5.011 -0,-6.921l-0.01,-0.01c-1.91,-1.91 -5.011,-1.91 -6.921,-0c-1.91,1.91 -1.91,5.011 -0,6.921l0.01,0.01c1.91,1.91 5.011,1.91 6.921,-0Z" style="fill:#fff;"/></g><g id="beam6" serif:id="beam"><path id="beam7" serif:id="beam" d="M60.676,54.167c-1.907,-1.907 -5.004,-1.907 -6.911,0l-0.02,0.02c-1.907,1.907 -1.907,5.004 0,6.911c1.907,1.907 5.004,1.907 6.911,-0l0.02,-0.02c1.907,-1.907 1.907,-5.004 0,-6.911Z" style="fill:#fff;"/></g><g id="beam8" serif:id="beam"><path id="beam9" serif:id="beam" d="M14.524,34.623c-2.702,0 -4.896,2.194 -4.896,4.896l0,0.01c0,2.702 2.194,4.896 4.896,4.896c2.702,0 4.896,-2.194 4.896,-4.896l0,-0.01c0,-2.702 -2.194,-4.896 -4.896,-4.896Z" style="fill:#fff;"/></g><g id="beam10" serif:id="beam"><path id="beam11" serif:id="beam" d="M44.216,64.534c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.9,2.196 -4.9,4.901c-0,2.704 2.196,4.9 4.9,4.9c2.705,0 4.901,-2.196 4.901,-4.9Z" style="fill:#fff;"/></g><g id="beam12" serif:id="beam"><path id="beam13" serif:id="beam" d="M25.734,17.943c-1.911,-1.911 -5.015,-1.911 -6.926,0l-0.005,0.005c-1.911,1.911 -1.911,5.015 0,6.926c1.911,1.911 5.015,1.911 6.926,0l0.005,-0.005c1.911,-1.911 1.911,-5.014 0,-6.926Z" style="fill:#fff;"/></g><g id="beam14" serif:id="beam"><path id="beam15" serif:id="beam" d="M64.103,34.623c-2.7,0 -4.892,2.192 -4.892,4.892l-0,0.019c-0,2.699 2.192,4.891 4.892,4.891c2.699,0 4.891,-2.192 4.891,-4.891l0,-0.019c0,-2.7 -2.192,-4.892 -4.891,-4.892Z" style="fill:#fff;"/></g></g></g></svg>
+    </template>
+</a>
+
+<script>
+(function() {
+    const LOCAL_STORAGE_KEY = 'piccoloThemeMode'
+
+    var initialMode = localStorage.getItem(LOCAL_STORAGE_KEY)
+
+    if (initialMode) {
+        // Make sure the value in local storage is valid
+        if (['light', 'dark', 'darkest'].indexOf(initialMode) == -1) {
+            initialMode = 'light'
+            localStorage.setItem(LOCAL_STORAGE_KEY, initialMode)
+        }
+    } else {
+        // Check if the client prefers dark mode
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            initialMode = 'dark'
+        } else {
+            initialMode = 'light'
+        }
+        localStorage.setItem(LOCAL_STORAGE_KEY, initialMode)
+    }
+
+    document.documentElement.dataset.mode = initialMode
+
+    PetiteVue.createApp({
+        'mode': initialMode,
+        handleClick() {
+            let currentMode = this.mode
+
+            if (currentMode == 'light') {
+                this.mode = 'dark'
+            } else if (currentMode == 'dark') {
+                this.mode = 'darkest'
+            } else if (currentMode == 'darkest') {
+                this.mode = 'light'
+            }
+
+            document.documentElement.dataset.mode = this.mode
+            localStorage.setItem(LOCAL_STORAGE_KEY, this.mode)
+
+            console.log(this.mode)
+        }
+    }).mount('#mode_toggle')
+})()
+</script>
+            <p class="mobile_search_link">
+                <a href="search.html" title="Search">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 65 64" fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2">
+                        <path d="M14.873 40.009c-2.315-3.943-3.642-8.532-3.642-13.429C11.231 11.91 23.141 0 37.811 0s26.58 11.91 26.58 26.58-11.91 26.58-26.58 26.58a26.44 26.44 0 0 1-14.277-4.161L9.739 62.794a3.12 3.12 0 0 1-4.413 0L.913 58.382c-1.217-1.218-1.217-3.196 0-4.413l13.96-13.96zM37.811 8.054c10.225 0 18.526 8.301 18.526 18.526s-8.301 18.526-18.526 18.526-18.526-8.301-18.526-18.526S27.586 8.054 37.811 8.054z" fill="#fff" />
+                    </svg>
+                </a>
+            </p>
+        
+
+        <div class="searchbox_wrapper">
+            
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+    </nav>
+</div>
+
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ddsjava.html">Java binding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="idljava.html">IDL compiler</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Maven: runtime and IDL compiler</a></li>
+<li class="toctree-l1"><a class="reference internal" href="howto.html">How-to guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Runnable Java examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/index.html">API reference overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="distribution.html">Development distributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="comparison.html">Comparison with RTI Connext and OpenSplice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Binding architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="standards.html">OMG standards coverage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testing.html">Testing and upstream comparison</a></li>
+<li class="toctree-l1"><a class="reference internal" href="roadmap.html">Implementation progress and remaining work</a></li>
+</ul>
+
+        </div>
+      </div>
+
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="maven-runtime-and-idl-compiler">
+<h1>Maven: runtime and IDL compiler<a class="headerlink" href="#maven-runtime-and-idl-compiler" title="Permalink to this heading">¶</a></h1>
+<p>The distribution has two JAR artifacts, both version <code class="docutils literal notranslate"><span class="pre">11.1.0</span></code> in Maven group
+<code class="docutils literal notranslate"><span class="pre">org.eclipse.cyclonedds</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">org.eclipse.cyclonedds</span></code>: Java API, provider, DDS core and JNI runtime libraries.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">org.eclipse.cyclonedds.idlc</span></code>: IDL compiler, Java backend, compiler platform
+libraries, CLI launcher and Maven source-generation goal.</p></li>
+</ul>
+<p>The runtime contains no compiler or Maven integration. The compiler has no
+runtime-Java dependency and is not put on an application’s runtime classpath.
+Its Maven integration is packaged inside the compiler JAR, not in a third JAR.
+The two packages independently select the appropriate included OS/CPU payload.</p>
+<p>Applications need JDK 17+ and Maven 3.9+, without CMake, a C compiler, a system
+Cyclone DDS installation or a Git checkout. The artifacts are implemented and
+tested locally but are not yet published to Maven Central. Until publication,
+install them using the maintainer workflow below or use a Maven repository
+containing them.</p>
+<section id="application-setup">
+<h2>Application setup<a class="headerlink" href="#application-setup" title="Permalink to this heading">¶</a></h2>
+<p>Put schemas in <code class="docutils literal notranslate"><span class="pre">src/main/idl/Message.idl</span></code>:</p>
+<div class="highlight-idl notranslate"><div class="highlight"><pre><span></span>module<span class="w"> </span>Example<span class="w"> </span>{
+<span class="w">  </span>@final<span class="w"> </span>struct<span class="w"> </span><span class="nb">Message</span><span class="w"> </span>{<span class="w"> </span>@key<span class="w"> </span><span class="nb">long</span><span class="w"> </span>id;<span class="w"> </span><span class="nb">string</span><span class="w"> </span><span class="nb">text</span>;<span class="w"> </span>};
+};
+</pre></div>
+</div>
+<p>Declare the runtime as a dependency and the compiler as a build tool:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;properties&gt;</span>
+<span class="w">  </span><span class="nt">&lt;maven.compiler.release&gt;</span>17<span class="nt">&lt;/maven.compiler.release&gt;</span>
+<span class="w">  </span><span class="nt">&lt;cyclonedds.version&gt;</span>11.1.0<span class="nt">&lt;/cyclonedds.version&gt;</span>
+<span class="nt">&lt;/properties&gt;</span>
+<span class="nt">&lt;dependencies&gt;</span>
+<span class="w">  </span><span class="nt">&lt;dependency&gt;</span>
+<span class="w">    </span><span class="nt">&lt;groupId&gt;</span>org.eclipse.cyclonedds<span class="nt">&lt;/groupId&gt;</span>
+<span class="w">    </span><span class="nt">&lt;artifactId&gt;</span>org.eclipse.cyclonedds<span class="nt">&lt;/artifactId&gt;</span>
+<span class="w">    </span><span class="nt">&lt;version&gt;</span>${cyclonedds.version}<span class="nt">&lt;/version&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/dependency&gt;</span>
+<span class="nt">&lt;/dependencies&gt;</span>
+<span class="nt">&lt;build&gt;</span>
+<span class="w">  </span><span class="nt">&lt;plugins&gt;</span>
+<span class="w">    </span><span class="nt">&lt;plugin&gt;</span>
+<span class="w">      </span><span class="nt">&lt;groupId&gt;</span>org.eclipse.cyclonedds<span class="nt">&lt;/groupId&gt;</span>
+<span class="w">      </span><span class="nt">&lt;artifactId&gt;</span>org.eclipse.cyclonedds.idlc<span class="nt">&lt;/artifactId&gt;</span>
+<span class="w">      </span><span class="nt">&lt;version&gt;</span>${cyclonedds.version}<span class="nt">&lt;/version&gt;</span>
+<span class="w">      </span><span class="nt">&lt;executions&gt;</span>
+<span class="w">        </span><span class="nt">&lt;execution&gt;&lt;goals&gt;&lt;goal&gt;</span>generate<span class="nt">&lt;/goal&gt;&lt;/goals&gt;&lt;/execution&gt;</span>
+<span class="w">      </span><span class="nt">&lt;/executions&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/plugin&gt;</span>
+<span class="w">    </span><span class="nt">&lt;plugin&gt;</span>
+<span class="w">      </span><span class="nt">&lt;groupId&gt;</span>org.apache.maven.plugins<span class="nt">&lt;/groupId&gt;</span>
+<span class="w">      </span><span class="nt">&lt;artifactId&gt;</span>maven-compiler-plugin<span class="nt">&lt;/artifactId&gt;</span>
+<span class="w">      </span><span class="nt">&lt;version&gt;</span>3.13.0<span class="nt">&lt;/version&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/plugin&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/plugins&gt;</span>
+<span class="nt">&lt;/build&gt;</span>
+</pre></div>
+</div>
+<p>Maven uses its <code class="docutils literal notranslate"><span class="pre">&lt;plugin&gt;</span></code> mechanism to run the compiler JAR during
+<code class="docutils literal notranslate"><span class="pre">generate-sources</span></code>. <code class="docutils literal notranslate"><span class="pre">mvn</span> <span class="pre">package</span></code> finds <code class="docutils literal notranslate"><span class="pre">src/main/idl/*.idl</span></code> recursively,
+executes the packaged host compiler, writes <code class="docutils literal notranslate"><span class="pre">target/generated-sources/cyclonedds</span></code>
+and registers that directory for Java compilation. Application code imports
+<code class="docutils literal notranslate"><span class="pre">Example.Message</span></code> normally. No classifiers, OS properties or platform profiles
+are needed in the POM. The complete example is in <code class="docutils literal notranslate"><span class="pre">tests/maven-consumer</span></code>.</p>
+</section>
+<section id="what-is-in-each-file">
+<h2>What is in each file<a class="headerlink" href="#what-is-in-each-file" title="Permalink to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">org.eclipse.cyclonedds-11.1.0.jar</span></code> contains only the Java/runtime components
+needed by applications. At runtime include this JAR and the application classes;
+Maven and the compiler are not needed.</p>
+<p><code class="docutils literal notranslate"><span class="pre">org.eclipse.cyclonedds.idlc-11.1.0.jar</span></code> contains the CLI, compilers and their
+native dependencies. Its Maven APIs are declared <code class="docutils literal notranslate"><span class="pre">provided</span></code>; they are supplied
+by Maven and are not bundled. The CLI can run without Maven libraries:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>java<span class="w"> </span>-jar<span class="w"> </span>org.eclipse.cyclonedds.idlc-11.1.0.jar<span class="w"> </span>-o<span class="w"> </span>generated<span class="w"> </span>Message.idl
+</pre></div>
+</div>
+<p>The launcher chooses the host’s Java backend and forwards <code class="docutils literal notranslate"><span class="pre">idlc</span></code> options.
+<code class="docutils literal notranslate"><span class="pre">--print-platform</span></code> reports the detected host without extracting tools.</p>
+</section>
+<section id="platform-selection-and-cross-platform-builds">
+<h2>Platform selection and cross-platform builds<a class="headerlink" href="#platform-selection-and-cross-platform-builds" title="Permalink to this heading">¶</a></h2>
+<p>The compiler uses <code class="docutils literal notranslate"><span class="pre">META-INF/cyclonedds-idlc/&lt;platform&gt;/</span></code> resources for its build
+host. The runtime independently loads <code class="docutils literal notranslate"><span class="pre">org/eclipse/cyclonedds/native/&lt;platform&gt;/</span></code>
+for the running application. Each payload has a SHA-256 manifest.</p>
+<p>A Linux build can generate Java classes for an application deployed on macOS:
+it uses Linux <code class="docutils literal notranslate"><span class="pre">idlc</span></code>; the deployed application uses macOS DDS/JNI. Packaging
+native binaries does not cross-compile new C libraries. The maintainer must
+build and test each native variant first.</p>
+<p>The release matrix requires Linux on x86-64 and ARM64, macOS on ARM64, and
+Windows on x86-64 and ARM64 for both JARs. macOS Intel is not a release target.
+A missing host compiler/runtime is reported explicitly.
+A local CMake build includes only its host by default; its platform indexes
+list only actual supplied binaries. Release aggregation fails when any required
+platform is missing.</p>
+</section>
+<section id="incremental-builds-and-configuration">
+<h2>Incremental builds and configuration<a class="headerlink" href="#incremental-builds-and-configuration" title="Permalink to this heading">¶</a></h2>
+<p>After the first successful build, <code class="docutils literal notranslate"><span class="pre">mvn</span> <span class="pre">-o</span> <span class="pre">package</span></code> works offline. The compiler
+runs as a child process; its temporary extraction directory is removed afterwards.
+Source/include contents, preprocessor options and compiler JAR contents determine
+whether generation is needed. Changed includes, edited/missing outputs and removed
+schemas cause regeneration. A failed compiler fails Maven and retains the last
+successful generated sources. Runtime-only changes do not change the compiler
+package or its input fingerprint.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;configuration&gt;</span>
+<span class="w">  </span><span class="nt">&lt;sourceDirectory&gt;</span>${project.basedir}/schemas<span class="nt">&lt;/sourceDirectory&gt;</span>
+<span class="w">  </span><span class="nt">&lt;outputDirectory&gt;</span>${project.build.directory}/generated-sources/dds<span class="nt">&lt;/outputDirectory&gt;</span>
+<span class="w">  </span><span class="nt">&lt;includeDirectories&gt;</span>
+<span class="w">    </span><span class="nt">&lt;includeDirectory&gt;</span>${project.basedir}/shared-idl<span class="nt">&lt;/includeDirectory&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/includeDirectories&gt;</span>
+<span class="w">  </span><span class="nt">&lt;defines&gt;&lt;define&gt;</span>FEATURE=1<span class="nt">&lt;/define&gt;&lt;/defines&gt;</span>
+<span class="nt">&lt;/configuration&gt;</span>
+</pre></div>
+</div>
+<p>The compiler receives include directories with <code class="docutils literal notranslate"><span class="pre">-I</span></code> and definitions with
+<code class="docutils literal notranslate"><span class="pre">-D</span></code>. Input/output trees must be separate. A nonempty output directory without
+the generator’s ownership marker is rejected.</p>
+<p><code class="docutils literal notranslate"><span class="pre">-Dcyclonedds.idlc.skip=true</span></code> registers existing output without generation.
+<code class="docutils literal notranslate"><span class="pre">-Dcyclonedds.idlc.compilerJar=/path/to/idlc.jar</span></code> supplies a local compiler JAR.
+<code class="docutils literal notranslate"><span class="pre">-Dcyclonedds.idlc.version=...</span></code> selects another compiler package version;
+normally runtime and compiler use the same Cyclone DDS version.</p>
+</section>
+<section id="maintainer-packaging">
+<h2>Maintainer packaging<a class="headerlink" href="#maintainer-packaging" title="Permalink to this heading">¶</a></h2>
+<p>The runtime Maven module compiles against <code class="docutils literal notranslate"><span class="pre">org.omg.dds:java5-psm:1.0</span></code> from
+Maven Central. The standalone runtime still includes these API classes and
+notices. The OMG API sources are not stored in this repository. CMake resolves
+the same published JAR from its build cache, the default local Maven repository,
+or Maven Central (with the Google-hosted Central mirror as a fallback), and
+verifies a pinned SHA-256 digest. To configure without network access, supply
+<code class="docutils literal notranslate"><span class="pre">-DOMG_DDS_API_JAR=/path/to/java5-psm-1.0.jar</span></code>. OMG license/notice files come
+from that JAR. Native packaging takes core notices and the MCPP license header
+from the matching checkout supplied with
+<code class="docutils literal notranslate"><span class="pre">-DCYCLONEDDS_CORE_SOURCE_DIR=/path/to/cyclonedds</span></code>. The root project
+<code class="docutils literal notranslate"><span class="pre">LICENSE</span></code> also covers the bundled core under the shared project license terms.</p>
+<p>Compiler sources and the compiler Maven module live in <code class="docutils literal notranslate"><span class="pre">src/buildtools</span></code>. The
+repository root contains the runtime Maven module; <code class="docutils literal notranslate"><span class="pre">maven/pom.xml</span></code> builds both
+and is their shared parent POM (<code class="docutils literal notranslate"><span class="pre">org.eclipse.cyclonedds-build</span></code>). The parent is
+published as a POM, not as a third JAR.</p>
+<p>A CMake build creates two distribution JARs:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">org.eclipse.cyclonedds-11.1.0.jar</span></code>: runtime.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">org.eclipse.cyclonedds.idlc-11.1.0.jar</span></code>: compiler toolchain.</p></li>
+</ul>
+<p>The per-platform files with <code class="docutils literal notranslate"><span class="pre">-&lt;platform&gt;</span></code> suffixes are intermediate assembly
+inputs. <code class="docutils literal notranslate"><span class="pre">UNIVERSAL_BUNDLE_INPUTS</span></code> accepts additional intermediate JARs;
+<code class="docutils literal notranslate"><span class="pre">UNIVERSAL_REQUIRED_PLATFORMS</span></code> lists mandatory platforms and defaults to the
+local host. The assembler emits each kind separately:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>java<span class="w"> </span>-cp<span class="w"> </span>org.eclipse.cyclonedds.idlc-11.1.0-linux-x86_64.jar<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>org.eclipse.cyclonedds.idlc.UniversalJar<span class="w"> </span>--kind<span class="w"> </span>runtime<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output<span class="w"> </span>org.eclipse.cyclonedds-11.1.0.jar<span class="w"> </span>--version<span class="w"> </span><span class="m">11</span>.1.0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--platforms<span class="w"> </span>linux-x86_64,linux-aarch64,macos-aarch64,windows-x86_64,windows-aarch64<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--input-dir<span class="w"> </span>platform-builds
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">--kind</span> <span class="pre">compiler</span></code> and output <code class="docutils literal notranslate"><span class="pre">org.eclipse.cyclonedds.idlc-11.1.0.jar</span></code> for
+the compiler package. Inputs are checked for versions, checksums, conflicts and
+required platforms. Compiler classes/resources in a runtime package, and runtime
+classes/resources in a compiler package, are rejected. ZIP order/timestamps are
+normalized; reversed input order produces identical output bytes.</p>
+<p>With Maven available at CMake configuration time:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--target<span class="w"> </span>maven-install
+</pre></div>
+</div>
+<p>The equivalent explicit invocation is:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>mvn<span class="w"> </span>-f<span class="w"> </span>maven/pom.xml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-Dcyclonedds.runtime.jar<span class="o">=</span><span class="s2">&quot;</span><span class="nv">$PWD</span><span class="s2">/build/org.eclipse.cyclonedds-11.1.0.jar&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-Dcyclonedds.idlc.jar<span class="o">=</span><span class="s2">&quot;</span><span class="nv">$PWD</span><span class="s2">/build/org.eclipse.cyclonedds.idlc-11.1.0.jar&quot;</span><span class="w"> </span>install
+</pre></div>
+</div>
+<p>Maven packages the runtime as the main runtime artifact and adds compiler
+platform resources to the <code class="docutils literal notranslate"><span class="pre">org.eclipse.cyclonedds.idlc</span></code> JAR alongside its Maven
+goal/descriptor. This same final compiler JAR is usable through Maven or
+<code class="docutils literal notranslate"><span class="pre">java</span> <span class="pre">-jar</span></code>. Without those properties the reactor builds Java-only development
+artifacts. <code class="docutils literal notranslate"><span class="pre">mvn</span> <span class="pre">package</span></code> at repository root builds only the Java runtime.
+These local packaging/install commands do not publish remotely.</p>
+<p><code class="docutils literal notranslate"><span class="pre">.github/workflows/universal.yml</span></code> builds five desktop native variants, assembles the two
+JARs, adds the compiler’s Maven integration and tests the identical pair on every
+host. Branch builds use the current Cyclone DDS C <code class="docutils literal notranslate"><span class="pre">master</span></code> commit, resolved once
+for all platforms. Tag builds require the exact same tag in
+<code class="docutils literal notranslate"><span class="pre">eclipse-cyclonedds/cyclonedds</span></code>; a missing tag fails without falling back to master.
+Sources and Javadoc are built on branches too, so release packaging is exercised
+before tagging.</p>
+</section>
+<section id="publishing-a-release">
+<h2>Publishing a release<a class="headerlink" href="#publishing-a-release" title="Permalink to this heading">¶</a></h2>
+<p>The Java <code class="docutils literal notranslate"><span class="pre">11.1.0</span></code> release requires the matching Cyclone DDS core <code class="docutils literal notranslate"><span class="pre">11.1.0</span></code>
+release. Core <code class="docutils literal notranslate"><span class="pre">11.0.1</span></code> lacks the CDR, next-instance collector and IDL APIs used
+by this binding, and lacks native Windows ARM64 stacktrace support. Release
+builds use the unmodified matching core tag on every platform.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">Release</span> <span class="pre">to</span> <span class="pre">Maven</span> <span class="pre">Central</span></code> workflow (<code class="docutils literal notranslate"><span class="pre">.github/workflows/release.yml</span></code>) runs
+on pushed tags matching <code class="docutils literal notranslate"><span class="pre">[0-9]+.[0-9]+.[0-9]+*</span></code>. It calls the reusable
+<code class="docutils literal notranslate"><span class="pre">universal.yml</span></code> workflow for the normal platform builds and tests,
+then automatically publishes to Maven Central after all five universal-JAR host
+checks pass. The existing version check requires <code class="docutils literal notranslate"><span class="pre">X.Y.Z</span></code> (for example
+<code class="docutils literal notranslate"><span class="pre">11.1.0</span></code>), without a suffix or snapshot. The tag version must match the
+root POM, parent POM, compiler parent version and CMake project version. The C
+repository must contain the <strong>exact same tag</strong>. Tags with a <code class="docutils literal notranslate"><span class="pre">v</span></code> prefix are rejected.
+Pull requests, branch pushes and manual workflow runs never publish.</p>
+<p>The publication contains the tested runtime and final compiler JARs, their
+sources/Javadoc JARs, all three POMs, PGP signatures and checksums. The release
+job copies the verified compiler JAR as its main Maven artifact instead of
+replacing it with a new build. Maven Central’s publishing plugin uploads one
+reactor bundle, automatically publishes it and waits until its state is
+<code class="docutils literal notranslate"><span class="pre">PUBLISHED</span></code>. Central releases cannot be overwritten; use a new version for
+subsequent changes.</p>
+<p>One-time account and signing setup:</p>
+<ol class="arabic">
+<li><p>Create/sign in to an account at <a class="reference external" href="https://central.sonatype.com/">https://central.sonatype.com/</a> and ensure it
+has publishing permission for the <code class="docutils literal notranslate"><span class="pre">org.eclipse.cyclonedds</span></code> namespace.
+This requires authorization from the namespace owner; a GitHub repository
+alone does not grant permission to publish Eclipse coordinates.</p></li>
+<li><p>Generate a Central Portal user token under the account settings. Use its
+generated username and password, not your interactive login credentials.
+See <a class="reference external" href="https://central.sonatype.org/publish/generate-portal-token/">https://central.sonatype.org/publish/generate-portal-token/</a>.</p></li>
+<li><p>Create or choose a passphrase-protected OpenPGP signing key. Publish its
+public key to a Central-supported keyserver, for example:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>gpg<span class="w"> </span>--full-generate-key
+gpg<span class="w"> </span>--list-secret-keys<span class="w"> </span>--keyid-format<span class="w"> </span>LONG
+gpg<span class="w"> </span>--keyserver<span class="w"> </span>keyserver.ubuntu.com<span class="w"> </span>--send-keys<span class="w"> </span>YOUR_FINGERPRINT
+gpg<span class="w"> </span>--armor<span class="w"> </span>--export-secret-keys<span class="w"> </span>YOUR_FINGERPRINT<span class="w"> </span>&gt;<span class="w"> </span>/safe/path/maven-signing-key.asc
+</pre></div>
+</div>
+<p>Keep the exported private key outside the checkout. Central needs the public
+key to verify signatures; see <a class="reference external" href="https://central.sonatype.org/publish/requirements/gpg/">https://central.sonatype.org/publish/requirements/gpg/</a>.</p>
+</li>
+<li><p>Make the following GitHub organization Actions secrets available to this
+repository (or configure repository secrets with the same names):</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">CENTRAL_SONATYPE_TOKEN_USERNAME</span></code>: generated Central Portal token username.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CENTRAL_SONATYPE_TOKEN_PASSWORD</span></code>: generated Central Portal token password.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GPG_PRIVATE_KEY</span></code>: entire ASCII-armored exported private key.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GPG_PASSPHRASE</span></code>: signing key passphrase.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GPG_KEY_ID</span></code>: signing key ID or fingerprint.</p></li>
+</ul>
+</li>
+</ol>
+<p>The release job imports the private key through <code class="docutils literal notranslate"><span class="pre">actions/setup-java</span></code>. Maven’s
+GPG signer selects <code class="docutils literal notranslate"><span class="pre">GPG_KEY_ID</span></code> and reads the passphrase from the
+<code class="docutils literal notranslate"><span class="pre">MAVEN_GPG_PASSPHRASE</span></code> environment variable. The Central token is mapped to the
+<code class="docutils literal notranslate"><span class="pre">central</span></code> server in <code class="docutils literal notranslate"><span class="pre">.github/maven-settings.xml</span></code>. Secrets are used only in the
+publication job, after the reusable build succeeds. No extra GitHub token
+permission is required beyond <code class="docutils literal notranslate"><span class="pre">contents:</span> <span class="pre">read</span></code>.</p>
+<p>For example, after all versions are updated to <code class="docutils literal notranslate"><span class="pre">11.1.0</span></code> and the C repository
+has <code class="docutils literal notranslate"><span class="pre">11.1.0</span></code>, push the Java release tag:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span><span class="m">11</span>.1.0<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;Cyclone DDS Java 11.1.0&quot;</span>
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span><span class="m">11</span>.1.0
+</pre></div>
+</div>
+<p>Local deployment dry run (requires an imported GPG signing key and
+<code class="docutils literal notranslate"><span class="pre">MAVEN_GPG_PASSPHRASE</span></code> in the environment, but no
+Central credentials and <strong>does not upload</strong>):</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>mvn<span class="w"> </span>--settings<span class="w"> </span>.github/maven-settings.xml<span class="w"> </span>-f<span class="w"> </span>maven/pom.xml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-Prelease-artifacts,central-release<span class="w"> </span>-DskipUpload<span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-Dgpg.keyname<span class="o">=</span>YOUR_KEY_ID<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-Dcyclonedds.runtime.jar<span class="o">=</span>/absolute/path/to/verified-runtime.jar<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-Dcyclonedds.idlc.verifiedJar<span class="o">=</span>/absolute/path/to/verified-compiler.jar<span class="w"> </span>deploy
+</pre></div>
+</div>
+<p>The bundle is written to <code class="docutils literal notranslate"><span class="pre">maven/target/central-publishing/central-bundle.zip</span></code>.
+Use Maven 3.9.9 and JDK 17, matching the release job. The CI retains the signed
+bundle as the <code class="docutils literal notranslate"><span class="pre">maven-central-deployment</span></code> workflow artifact for diagnostics.
+The publishing extension is configured according to
+<a class="reference external" href="https://central.sonatype.org/publish/publish-portal-maven/">https://central.sonatype.org/publish/publish-portal-maven/</a>.</p>
+</section>
+<section id="validation">
+<h2>Validation<a class="headerlink" href="#validation" title="Permalink to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">-DBUILD_MAVEN_TESTING=ON</span></code> enables the independent Maven consumer test. It checks
+a clean build, compiler repository resolution, offline rebuilding, includes,
+defines, error handling and stale-source removal. It also checks that the runtime
+JAR contains no compiler/Maven classes, the compiler has no runtime-Java classes,
+and the Maven-packaged compiler is executable without Maven on its classpath.
+<code class="docutils literal notranslate"><span class="pre">idlc-bundle</span></code> tests native compiler execution and runtime loading separately.
+<code class="docutils literal notranslate"><span class="pre">universal-assembly</span></code> checks archive separation, completeness, checksums and
+host selection. Synthetic foreign fixtures are never executed or distributed.
+Local execution is verified on macOS ARM64; CI supplies other host checks.</p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+    
+        <div id="show_right_sidebar">
+            <p><a class="toggle_right_sidebar" href="#"><span class="icon"><</span><span>Page contents<span></a></p>
+        </div>
+
+        <div id="right_sidebar">
+            <p><a class="toggle_right_sidebar" href="#"><span class="icon">></span><span>Page contents:<span></a></p>
+            <div class="page_toc">
+                <ul>
+<li><a class="reference internal" href="#">Maven: runtime and IDL compiler</a><ul>
+<li><a class="reference internal" href="#application-setup">Application setup</a></li>
+<li><a class="reference internal" href="#what-is-in-each-file">What is in each file</a></li>
+<li><a class="reference internal" href="#platform-selection-and-cross-platform-builds">Platform selection and cross-platform builds</a></li>
+<li><a class="reference internal" href="#incremental-builds-and-configuration">Incremental builds and configuration</a></li>
+<li><a class="reference internal" href="#maintainer-packaging">Maintainer packaging</a></li>
+<li><a class="reference internal" href="#publishing-a-release">Publishing a release</a></li>
+<li><a class="reference internal" href="#validation">Validation</a></li>
+</ul>
+</li>
+</ul>
+
+            </div>
+        </div>
+    
+
+      <div class="clearer"></div>
+    </div>
+    <div class="button_nav_wrapper">
+        <div class="button_nav">
+            <div class="left">
+                
+                <a href="idljava.html">
+                    <span class="icon"><</span><span>IDL compiler</span></a>
+                
+            </div>
+
+            <div class="right">
+                
+                    <a href="howto.html"><span>How-to guides</span><span class="icon">></span></a>
+                
+            </div>
+        </div>
+    </div>
+
+
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Cyclone DDS Java contributors.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 6.0.0.
+    </div>
+
+<p id="theme_credit">Styled using the <a href="https://github.com/piccolo-orm/piccolo_theme">Piccolo Theme</a></p>
+  </body>
+</html>
