@@ -1,0 +1,71 @@
+#
+# Copyright(c) 2022 ZettaScale Technology and others
+#
+# This program and the accompanying materials are made available under the
+# terms of the Eclipse Public License v. 2.0 which is available at
+# http://www.eclipse.org/legal/epl-2.0, or the Eclipse Distribution License
+# v. 1.0 which is available at
+# http://www.eclipse.org/org/documents/edl-v10.php.
+#
+# SPDX-License-Identifier: EPL-2.0 OR BSD-3-Clause
+#
+
+name: Build and publish website
+
+on:
+  schedule:
+    - cron: "0 0 * * *"   # Midnight refresh
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: website-publish
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'eclipse-cyclonedds/eclipse-cyclonedds.github.io'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: master
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install project dependencies
+        run: |
+          set -ex
+          sudo apt-get update
+          sudo apt-get install -y doxygen
+          pip install --upgrade poetry
+          poetry install
+
+      - name: Run site build
+        run: |
+          set -ex
+          mkdir repos
+          git clone https://github.com/eclipse-cyclonedds/cyclonedds repos/cyclonedds
+          git clone https://github.com/eclipse-cyclonedds/cyclonedds-cxx repos/cyclonedds-cxx
+          git clone https://github.com/eclipse-cyclonedds/cyclonedds-python repos/cyclonedds-python
+          git clone https://github.com/eclipse-cyclonedds/cyclonedds-insight repos/cyclonedds-insight
+          poetry run builder --commit-if-updated --repos ./repos
+
+      - name: Publish
+        # was-updated is written by the builder if there are updates
+        if: hashFiles('was-updated') != ''
+        run: |
+          set -ex
+          git config --local user.name "github-actions[bot]"
+          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # push builder's commit (pushed with GITHUB_TOKEN via actions/checkout credentials)
+          git push origin master
+          # let ghp-import handle the gh-pages sync
+          poetry run ghp-import --no-jekyll --cname=cyclonedds.io \
+            --message="GitHub Actions run ${GITHUB_RUN_ID} for commit $(git rev-parse --verify HEAD)" \
+            --no-history pages/
+          git push -f origin gh-pages
