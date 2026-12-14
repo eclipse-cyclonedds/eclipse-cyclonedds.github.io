@@ -6,7 +6,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
 
-    <title>Loaning &#8212; Eclipse Cyclone DDS, 11.0.1</title>
+    <title>Loaning &#8212; Eclipse Cyclone DDS, 11.1.0</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
     <link rel="stylesheet" type="text/css" href="../_static/basic_mod.css?v=0.7.0-1" />
     <link rel="stylesheet" type="text/css" href="../_static/css/helpers.css" />
@@ -29,7 +29,7 @@
         <p id="toggle_sidebar">
             <a href="#" title="Toggle sidebar">|||</a>
         </p>
-        <h1><a href="../index.html" title="Go to homepage">Eclipse Cyclone DDS, 11.0.1</a></h1>
+        <h1><a href="../index.html" title="Go to homepage">Eclipse Cyclone DDS, 11.1.0</a></h1>
 
         <a id="mode_toggle" href="#" @click.prevent="handleClick" :title="mode">
     <template v-if="mode == 'light'">
@@ -204,7 +204,7 @@
 <dd><p>Return loaned samples to a reader or writer</p>
 <p>Used to release middleware-owned samples returned by a read/take operation and samples borrowed from the writer using <a class="reference internal" href="#group__loan_1ga8181368a8a6a651fd0a55a99abdbebb7"><span class="std std-ref">dds_request_loan</span></a>. </p>
 <p>For reader loans, the <a class="reference internal" href="sub.html#group__reading_1gaf63eb369dc6e7d78896abbbc58d9f7fc"><span class="std std-ref">dds_read</span></a> and <a class="reference internal" href="sub.html#group__reading_1ga0dec2431770c3af7d4e7e3528badfa88"><span class="std std-ref">dds_take</span></a> operations implicitly return outstanding loans referenced by the sample array passed in. Looping until no data is returned therefore often eliminates the need for calling this function.</p>
-<p>For writer loans, a <a class="reference internal" href="pub.html#group__writing_1ga781eb275c5194b48ee52fbe16a8088fd"><span class="std std-ref">dds_write</span></a> operation takes over the loan. Consequently, this function is only needed in the exceptional case where a loan is taken but ultimately not used to publish data.</p>
+<p>A write, write-dispose, dispose or unregister operation on the lending writer takes ownership of the sample once it has validated the writer and source timestamp. This includes writes discarded by the writer’s topic filter and writes that subsequently fail during serialization or delivery. Use this function to return a loan that is still outstanding.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">

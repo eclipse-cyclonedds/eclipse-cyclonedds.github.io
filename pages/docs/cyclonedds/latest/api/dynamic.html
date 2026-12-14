@@ -6,7 +6,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
 
-    <title>Dynamic Type API &#8212; Eclipse Cyclone DDS, 11.0.1</title>
+    <title>Dynamic Type API &#8212; Eclipse Cyclone DDS, 11.1.0</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
     <link rel="stylesheet" type="text/css" href="../_static/basic_mod.css?v=0.7.0-1" />
     <link rel="stylesheet" type="text/css" href="../_static/css/helpers.css" />
@@ -29,7 +29,7 @@
         <p id="toggle_sidebar">
             <a href="#" title="Toggle sidebar">|||</a>
         </p>
-        <h1><a href="../index.html" title="Go to homepage">Eclipse Cyclone DDS, 11.0.1</a></h1>
+        <h1><a href="../index.html" title="Go to homepage">Eclipse Cyclone DDS, 11.1.0</a></h1>
 
         <a id="mode_toggle" href="#" @click.prevent="handleClick" :title="mode">
     <template v-if="mode == 'light'">
@@ -168,14 +168,17 @@
 <dl class="c macro">
 <dt class="sig sig-object c" id="c.DDS_DYNAMIC_MEMBER_ID_INVALID">
 <span class="target" id="group__dynamic__type_1ga40f4d3cb456ff3c1424f76fc139c35c2"></span><span class="sig-name descname"><span class="n"><span class="pre">DDS_DYNAMIC_MEMBER_ID_INVALID</span></span></span> <span class="pre">0xf0000000u</span><a class="headerlink" href="#c.DDS_DYNAMIC_MEMBER_ID_INVALID" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>Invalid member ID. When adding a member, DDS_DYNAMIC_MEMBER_ID_AUTO can be used to indicate that the member should get the id (m+1) where m is the highest member id in the current set of members. A valid member id has the 4 most significant bits set to 0 (because of usage in the EMHEADER), so also when hashed-id are used, the hash member id will never be set to the invalid member id.</p>
+<dd><p>Invalid member ID. A valid member ID has the four most significant bits set to zero (because of usage in the EMHEADER), so a hash member ID cannot equal this value.</p>
+<p>When adding a member with DDS_DYNAMIC_TYPE_AUTOID_SEQUENTIAL, DDS_DYNAMIC_MEMBER_ID_AUTO follows the DynamicType contract for MemberDescriptor.id = MEMBER_ID_INVALID in DDS-XTypes 1.3, clause 7.5.2.7.5: use the maximum existing member ID plus one, including inherited members, independently of the insertion index.</p>
+<p>For structs, DDS_DYNAMIC_MEMBER_ID_SEQUENTIAL instead follows the IDL declaration-order rule in DDS-XTypes 1.3, clause 7.3.1.2.1.1: use the ID of the member preceding the insertion index plus one, including inherited members, or zero if there is no preceding member. For example, appending after IDs [7, 2] gives 3 with SEQUENTIAL and 8 with AUTO. Wrapping modulo 2^28 is a Cyclone/IDLC implementation choice, not a requirement of that clause.</p>
+<p>When adding a member with DDS_DYNAMIC_TYPE_AUTOID_HASH, both selectors instead hash the member’s name; DDS_DYNAMIC_MEMBER_ID_SEQUENTIAL does not force numeric allocation. This HASH override is Cyclone behavior; the DynamicType clause cited above does not define it. Explicit member IDs are used unchanged.</p>
 <p>DDS_DYNAMIC_MEMBER_ID_DISCRIMINATOR selects the discriminator in union member property setters. Passing member id 0 to those setters selects an actual union member with id 0 if present; otherwise it selects the discriminator. </p>
 </dd></dl>
 
 <dl class="c macro">
 <dt class="sig sig-object c" id="c.DDS_DYNAMIC_MEMBER_INDEX_START">
 <span class="target" id="group__dynamic__type_1ga42295669f7251ee2f2ae795ab8c4968e"></span><span class="sig-name descname"><span class="n"><span class="pre">DDS_DYNAMIC_MEMBER_INDEX_START</span></span></span> <span class="pre">0u</span><a class="headerlink" href="#c.DDS_DYNAMIC_MEMBER_INDEX_START" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>When adding members, index 0 is used to indicate that a member should be inserted as the first member. A value higher than the current maximum index can be used to indicate that the member should be added after the other members </p>
+<dd><p>When adding members, index 0 is used to indicate that a member should be inserted as the first member. A value higher than the current maximum index can be used to indicate that the member should be added after the other members. The insertion index controls declaration order independently of the member ID (DDS-XTypes 1.3, clause 7.5.2.7.6, MemberDescriptor.index). For a derived struct, the index refers to its directly declared members; inherited members remain before them. </p>
 </dd></dl>
 
 <dl class="c macro">
@@ -193,7 +196,7 @@
 <p><span class="pre">.index</span> <span class="pre">=</span> <span class="pre">(member_index)</span> <span class="pre">\</span></p>
 <p><span class="pre">})</span></p>
 <a class="headerlink" href="#c.DDS_DYNAMIC_MEMBER_" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>Short notation for struct member descriptor with different sets of commonly used properties </p>
+<dd><p>Initialize a struct member descriptor with an explicit member ID and insertion index. </p>
 </dd></dl>
 
 <dl class="c macro">
@@ -208,7 +211,7 @@
 <p><span class="pre">.default_label</span> <span class="pre">=</span> <span class="pre">(member_is_default)</span> <span class="pre">\</span></p>
 <p><span class="pre">})</span></p>
 <a class="headerlink" href="#c.DDS_DYNAMIC_UNION_MEMBER_" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>Short notation for union member descriptor with different sets of commonly used properties </p>
+<dd><p>Initialize a union member descriptor with an explicit member ID, insertion index and labels. </p>
 </dd></dl>
 
 <dl class="c macro">
@@ -471,13 +474,13 @@
 <dl class="c enumerator">
 <dt class="sig sig-object c" id="c.dds_dynamic_type_autoid.DDS_DYNAMIC_TYPE_AUTOID_SEQUENTIAL">
 <span class="target" id="group__dynamic__type_1gga851768c5e93a1068b351e6efb5881157a53c4019a605d8a07f9cd2b69ea3e9906"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DDS_DYNAMIC_TYPE_AUTOID_SEQUENTIAL</span></span></span><a class="headerlink" href="#c.dds_dynamic_type_autoid.DDS_DYNAMIC_TYPE_AUTOID_SEQUENTIAL" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>The member ID are assigned sequential </p>
+<dd><p>Use the numeric allocation contract selected by DDS_DYNAMIC_MEMBER_ID_AUTO or DDS_DYNAMIC_MEMBER_ID_SEQUENTIAL. </p>
 </dd></dl>
 
 <dl class="c enumerator">
 <dt class="sig sig-object c" id="c.dds_dynamic_type_autoid.DDS_DYNAMIC_TYPE_AUTOID_HASH">
 <span class="target" id="group__dynamic__type_1gga851768c5e93a1068b351e6efb5881157abd251eeb7460f027f2ad5f73c57bfbad"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DDS_DYNAMIC_TYPE_AUTOID_HASH</span></span></span><a class="headerlink" href="#c.dds_dynamic_type_autoid.DDS_DYNAMIC_TYPE_AUTOID_HASH" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>The member ID is the hash of the member’s name </p>
+<dd><p>Both automatic member ID selectors hash the member’s name. Explicit member IDs are unaffected. </p>
 </dd></dl>
 
 </dd></dl>
@@ -909,7 +912,7 @@
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>type</strong> – <strong>[in]</strong> A pointer to the dynamic type to be registered. </p></li>
-<li><p><strong>type_info</strong> – <strong>[out]</strong> A pointer to a pointer to a ddsi_typeinfo structure that holds information about the registered type.</p></li>
+<li><p><strong>type_info</strong> – <strong>[out]</strong> On success, receives the type information for the registered type. The caller must release it with <a class="reference internal" href="builtin.html#group__xtypes_1ga761c550b954097271cb4b3e28ded1d0a"><span class="std std-ref">dds_free_typeinfo</span></a>. On error, <code class="docutils literal notranslate"><span class="pre">*type_info</span></code> retains its original value.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return values<span class="colon">:</span></dt>
@@ -922,6 +925,28 @@
 </dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>dds_return_t Return code.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.dds_dynamic_type_abort">
+<span class="target" id="group__dynamic__type_1ga5ea364951bb4a5b9fee802ccfa33e476"></span><span class="n"><span class="pre">dds_return_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_dynamic_type_abort</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.dds_dynamic_type_t" title="dds_dynamic_type_t"><span class="n"><span class="pre">dds_dynamic_type_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">type</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_dynamic_type_abort" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>Abandon an unfinished Dynamic Type graph</p>
+<p>Invalidates the type and its reachable dependencies that have not been assigned type identifiers by registration. This releases their construction references, including cycles. Registered dependencies remain unchanged. All handles to abandoned types must subsequently be released with dds_dynamic_type_unref; they cannot be used for further construction. </p>
+<p>Unlike construction operations, this function accepts a handle whose ret field already reports an error. It does not change that field. Repeated calls on an abandoned handle are allowed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>type</strong> – <strong>[in]</strong> Dynamic Type whose construction should be abandoned.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return values<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>DDS_RETCODE_OK</strong> – The unfinished graph was abandoned. </p></li>
+<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – The handle is null or does not reference a type. </p></li>
+<li><p><strong>DDS_RETCODE_PRECONDITION_NOT_MET</strong> – The type has already been finalized or assigned an identifier; it and its dependencies are unchanged. </p></li>
+</ul>
 </dd>
 </dl>
 </dd></dl>
@@ -969,6 +994,19 @@
 <p>Dynamic Type. </p>
 <p>Representation of a dynamically created type. This struct has an opaque pointer to the type in the type system. During construction of the type (setting properties and adding members), the internal type has the state ‘CONSTRUCTION’. Once the type is registered, the state is updated to ‘RESOLVED’ and the type cannot be modified.</p>
 <p>The ‘ret’ member of this struct holds the return code of operations performed on this type. In case this value is not DDS_RETCODE_OK, the type cannot be used for further processing (e.g. adding members, registering the type, etc.). </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="c var">
+<dt class="sig sig-object c" id="c.dds_dynamic_type.x">
+<span class="target" id="structdds__dynamic__type_1a2cb9d1138e51a3831673ce560313c2ed"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">x</span></span></span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">2</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#c.dds_dynamic_type.x" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>Private type-system state. <dl class="simple">
+<dt><strong>API stability</strong></dt><dd><p>Unstable. This interface may change between releases. </p>
+</dd>
+</dl>
+</p>
+</dd></dl>
+
+</div>
 </dd></dl>
 
 <dl class="c struct">
@@ -1057,7 +1095,7 @@
 <dl class="c var">
 <dt class="sig sig-object c" id="c.dds_dynamic_member_descriptor.id">
 <span class="target" id="structdds__dynamic__member__descriptor_1a5b782cb60e8be7b33a18e99ffc822373"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">id</span></span></span><a class="headerlink" href="#c.dds_dynamic_member_descriptor.id" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>Identifier of the member, applicable for struct and union members. DDS_DYNAMIC_MEMBER_ID_AUTO can be used to indicate the next available id (current max + 1) should be used. </p>
+<dd><p>Explicit member ID, or DDS_DYNAMIC_MEMBER_ID_AUTO for the DynamicType allocation contract. Structs also accept DDS_DYNAMIC_MEMBER_ID_SEQUENTIAL for the IDL declaration-order contract. Both selectors honor the type’s HASH policy. </p>
 </dd></dl>
 
 <dl class="c var">

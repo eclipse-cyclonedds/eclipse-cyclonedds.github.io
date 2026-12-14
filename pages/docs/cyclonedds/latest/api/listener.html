@@ -6,7 +6,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
 
-    <title>Listener &#8212; Eclipse Cyclone DDS, 11.0.1</title>
+    <title>Listener &#8212; Eclipse Cyclone DDS, 11.1.0</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
     <link rel="stylesheet" type="text/css" href="../_static/basic_mod.css?v=0.7.0-1" />
     <link rel="stylesheet" type="text/css" href="../_static/css/helpers.css" />
@@ -29,7 +29,7 @@
         <p id="toggle_sidebar">
             <a href="#" title="Toggle sidebar">|||</a>
         </p>
-        <h1><a href="../index.html" title="Go to homepage">Eclipse Cyclone DDS, 11.0.1</a></h1>
+        <h1><a href="../index.html" title="Go to homepage">Eclipse Cyclone DDS, 11.1.0</a></h1>
 
         <a id="mode_toggle" href="#" @click.prevent="handleClick" :title="mode">
     <template v-if="mode == 'light'">
@@ -169,6 +169,17 @@
 <span class="target" id="group__listener"></span><em><span class="pre">group</span></em> <span class="sig-name descname"><span class="pre">listener</span></span></dt>
 <dd><p>This defines the public API of listeners in the Eclipse Cyclone DDS C language binding. </p>
 <div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-defines">Defines</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.DDS_LUNSET">
+<span class="target" id="group__listener_1ga1eff6d9d09533882ff2a2703541d6d27"></span><span class="sig-name descname"><span class="n"><span class="pre">DDS_LUNSET</span></span></span> <span class="pre">((void</span> <span class="pre">*)</span> <span class="pre">0)</span><a class="headerlink" href="#c.DDS_LUNSET" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>Null function pointer returned for an unset listener callback. </p>
+<p><span class="target" id="group__listener_1DDS_LUNSET"></span></p>
+<p>A new or reset listener leaves its callbacks unset. Passing DDS_LUNSET to a callback setter explicitly sets that callback to NULL. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-typedefs">Typedefs</p>
 <dl class="c type">
 <dt class="sig sig-object c" id="c.dds_listener_t">
@@ -182,7 +193,7 @@
 <dl class="c function">
 <dt class="sig sig-object c" id="c.dds_create_listener">
 <span class="target" id="group__listener_1ga0afe644225ac2874269877816eca7e33"></span><a class="reference internal" href="#c.dds_listener_t" title="dds_listener_t"><span class="n"><span class="pre">dds_listener_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dds_create_listener</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">arg</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_create_listener" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>Allocate memory and initializes to default values (<a class="reference internal" href="internal.html#group__internal_1DDS_LUNSET"><span class="std std-ref">DDS_LUNSET</span></a>) of a listener. </p>
+<dd><p>Allocate memory and initializes to default values (<a class="reference internal" href="#group__listener_1DDS_LUNSET"><span class="std std-ref">DDS_LUNSET</span></a>) of a listener. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -211,7 +222,7 @@
 <dl class="c function">
 <dt class="sig sig-object c" id="c.dds_reset_listener">
 <span class="target" id="group__listener_1ga63df5d862c81b8a7c146107d6db7ebd7"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_reset_listener</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.dds_listener_t" title="dds_listener_t"><span class="n"><span class="pre">dds_listener_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">listener</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_reset_listener" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>Reset the listener structure contents to <a class="reference internal" href="internal.html#group__internal_1DDS_LUNSET"><span class="std std-ref">DDS_LUNSET</span></a>. </p>
+<dd><p>Reset the listener structure contents to <a class="reference internal" href="#group__listener_1DDS_LUNSET"><span class="std std-ref">DDS_LUNSET</span></a>. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -239,7 +250,7 @@
 <dt class="sig sig-object c" id="c.dds_merge_listener">
 <span class="target" id="group__listener_1gaf96d05a4f6cce39a03fbefc88828aacd"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_merge_listener</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.dds_listener_t" title="dds_listener_t"><span class="n"><span class="pre">dds_listener_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dst</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#c.dds_listener_t" title="dds_listener_t"><span class="n"><span class="pre">dds_listener_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">src</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_merge_listener" title="Permalink to this definition">¶</a><br /></dt>
 <dd><p>Copy the listener callbacks from source to destination, unless already set. </p>
-<p>Any listener callbacks already set in <code class="docutils literal notranslate"><span class="pre">dst</span></code> (including NULL) are skipped, only those set to DDS_LUNSET are copied from <code class="docutils literal notranslate"><span class="pre">src</span></code>.</p>
+<p>For each unset callback in <code class="docutils literal notranslate"><span class="pre">dst</span></code>, copy the corresponding setting from <code class="docutils literal notranslate"><span class="pre">src</span></code>, including its argument, reset_on_invoke setting and whether it was inherited. An explicitly set NULL counts as a setting in either listener.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -384,7 +395,7 @@
 
 <dl class="c var">
 <dt class="sig sig-object c" id="c.dds_offered_deadline_missed_status.last_instance_handle">
-<span class="target" id="structdds__offered__deadline__missed__status_1ac5ffedf847b390c4606662528df97238"></span><a class="reference internal" href="internal.html#c.dds_instance_handle_t" title="dds_instance_handle_t"><span class="n"><span class="pre">dds_instance_handle_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">last_instance_handle</span></span></span><a class="headerlink" href="#c.dds_offered_deadline_missed_status.last_instance_handle" title="Permalink to this definition">¶</a><br /></dt>
+<span class="target" id="structdds__offered__deadline__missed__status_1ac5ffedf847b390c4606662528df97238"></span><a class="reference internal" href="instance_handles.html#c.dds_instance_handle_t" title="dds_instance_handle_t"><span class="n"><span class="pre">dds_instance_handle_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">last_instance_handle</span></span></span><a class="headerlink" href="#c.dds_offered_deadline_missed_status.last_instance_handle" title="Permalink to this definition">¶</a><br /></dt>
 <dd><p>DOC_TODO </p>
 </dd></dl>
 
@@ -414,7 +425,7 @@
 <dl class="c var">
 <dt class="sig sig-object c" id="c.dds_offered_incompatible_qos_status.last_policy_id">
 <span class="target" id="structdds__offered__incompatible__qos__status_1a40b6dbb71c98a14465277a57e483771a"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">last_policy_id</span></span></span><a class="headerlink" href="#c.dds_offered_incompatible_qos_status.last_policy_id" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>DOC_TODO </p>
+<dd><p>The <a class="reference internal" href="qos.html#group__qos_1ga3406ae9ea2ac84cc243f9f023f352d4c"><span class="std std-ref">dds_qos_policy_id_t</span></a> of the last incompatible policy. </p>
 </dd></dl>
 
 </div>
@@ -454,7 +465,7 @@
 
 <dl class="c var">
 <dt class="sig sig-object c" id="c.dds_publication_matched_status.last_subscription_handle">
-<span class="target" id="structdds__publication__matched__status_1a90223d723b7656b01959092490c72efb"></span><a class="reference internal" href="internal.html#c.dds_instance_handle_t" title="dds_instance_handle_t"><span class="n"><span class="pre">dds_instance_handle_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">last_subscription_handle</span></span></span><a class="headerlink" href="#c.dds_publication_matched_status.last_subscription_handle" title="Permalink to this definition">¶</a><br /></dt>
+<span class="target" id="structdds__publication__matched__status_1a90223d723b7656b01959092490c72efb"></span><a class="reference internal" href="instance_handles.html#c.dds_instance_handle_t" title="dds_instance_handle_t"><span class="n"><span class="pre">dds_instance_handle_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">last_subscription_handle</span></span></span><a class="headerlink" href="#c.dds_publication_matched_status.last_subscription_handle" title="Permalink to this definition">¶</a><br /></dt>
 <dd><p>DOC_TODO </p>
 </dd></dl>
 
@@ -518,7 +529,7 @@
 
 <dl class="c var">
 <dt class="sig sig-object c" id="c.dds_subscription_matched_status.last_publication_handle">
-<span class="target" id="structdds__subscription__matched__status_1a88f5e8ad5f65b5b1587a48db288af595"></span><a class="reference internal" href="internal.html#c.dds_instance_handle_t" title="dds_instance_handle_t"><span class="n"><span class="pre">dds_instance_handle_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">last_publication_handle</span></span></span><a class="headerlink" href="#c.dds_subscription_matched_status.last_publication_handle" title="Permalink to this definition">¶</a><br /></dt>
+<span class="target" id="structdds__subscription__matched__status_1a88f5e8ad5f65b5b1587a48db288af595"></span><a class="reference internal" href="instance_handles.html#c.dds_instance_handle_t" title="dds_instance_handle_t"><span class="n"><span class="pre">dds_instance_handle_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">last_publication_handle</span></span></span><a class="headerlink" href="#c.dds_subscription_matched_status.last_publication_handle" title="Permalink to this definition">¶</a><br /></dt>
 <dd><p>DOC_TODO </p>
 </dd></dl>
 
@@ -553,7 +564,7 @@
 
 <dl class="c var">
 <dt class="sig sig-object c" id="c.dds_sample_rejected_status.last_instance_handle">
-<span class="target" id="structdds__sample__rejected__status_1a439ef90eac3530b47b0865126bf52c8f"></span><a class="reference internal" href="internal.html#c.dds_instance_handle_t" title="dds_instance_handle_t"><span class="n"><span class="pre">dds_instance_handle_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">last_instance_handle</span></span></span><a class="headerlink" href="#c.dds_sample_rejected_status.last_instance_handle" title="Permalink to this definition">¶</a><br /></dt>
+<span class="target" id="structdds__sample__rejected__status_1a439ef90eac3530b47b0865126bf52c8f"></span><a class="reference internal" href="instance_handles.html#c.dds_instance_handle_t" title="dds_instance_handle_t"><span class="n"><span class="pre">dds_instance_handle_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">last_instance_handle</span></span></span><a class="headerlink" href="#c.dds_sample_rejected_status.last_instance_handle" title="Permalink to this definition">¶</a><br /></dt>
 <dd><p>DOC_TODO </p>
 </dd></dl>
 
@@ -594,7 +605,7 @@
 
 <dl class="c var">
 <dt class="sig sig-object c" id="c.dds_liveliness_changed_status.last_publication_handle">
-<span class="target" id="structdds__liveliness__changed__status_1a2f290ea601de644f348bc5078489b235"></span><a class="reference internal" href="internal.html#c.dds_instance_handle_t" title="dds_instance_handle_t"><span class="n"><span class="pre">dds_instance_handle_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">last_publication_handle</span></span></span><a class="headerlink" href="#c.dds_liveliness_changed_status.last_publication_handle" title="Permalink to this definition">¶</a><br /></dt>
+<span class="target" id="structdds__liveliness__changed__status_1a2f290ea601de644f348bc5078489b235"></span><a class="reference internal" href="instance_handles.html#c.dds_instance_handle_t" title="dds_instance_handle_t"><span class="n"><span class="pre">dds_instance_handle_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">last_publication_handle</span></span></span><a class="headerlink" href="#c.dds_liveliness_changed_status.last_publication_handle" title="Permalink to this definition">¶</a><br /></dt>
 <dd><p>DOC_TODO </p>
 </dd></dl>
 
@@ -623,7 +634,7 @@
 
 <dl class="c var">
 <dt class="sig sig-object c" id="c.dds_requested_deadline_missed_status.last_instance_handle">
-<span class="target" id="structdds__requested__deadline__missed__status_1a7c62ff68ad502e2100f8804e3f35d2b1"></span><a class="reference internal" href="internal.html#c.dds_instance_handle_t" title="dds_instance_handle_t"><span class="n"><span class="pre">dds_instance_handle_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">last_instance_handle</span></span></span><a class="headerlink" href="#c.dds_requested_deadline_missed_status.last_instance_handle" title="Permalink to this definition">¶</a><br /></dt>
+<span class="target" id="structdds__requested__deadline__missed__status_1a7c62ff68ad502e2100f8804e3f35d2b1"></span><a class="reference internal" href="instance_handles.html#c.dds_instance_handle_t" title="dds_instance_handle_t"><span class="n"><span class="pre">dds_instance_handle_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">last_instance_handle</span></span></span><a class="headerlink" href="#c.dds_requested_deadline_missed_status.last_instance_handle" title="Permalink to this definition">¶</a><br /></dt>
 <dd><p>DOC_TODO </p>
 </dd></dl>
 
@@ -653,7 +664,7 @@
 <dl class="c var">
 <dt class="sig sig-object c" id="c.dds_requested_incompatible_qos_status.last_policy_id">
 <span class="target" id="structdds__requested__incompatible__qos__status_1a38f842646b60203fe6b30dcb900d1de7"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">last_policy_id</span></span></span><a class="headerlink" href="#c.dds_requested_incompatible_qos_status.last_policy_id" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>DOC_TODO </p>
+<dd><p>The <a class="reference internal" href="qos.html#group__qos_1ga3406ae9ea2ac84cc243f9f023f352d4c"><span class="std std-ref">dds_qos_policy_id_t</span></a> of the last incompatible policy. </p>
 </dd></dl>
 
 </div>
@@ -1717,34 +1728,31 @@ Equivalent to calling <a class="reference internal" href="#group__listener__sett
 <dl>
 <dt class="sig sig-object cpp">
 <span class="target" id="group__entity__listener"></span><em><span class="pre">group</span></em> <span class="sig-name descname"><span class="pre">entity_listener</span></span></dt>
-<dd><p>Get or set listener associated with an entity, type of listener provided much match type of entity. </p>
+<dd><p>Get and set the listener callbacks associated with an entity. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-functions">Functions</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.dds_get_listener">
 <span class="target" id="group__entity__listener_1ga3a832d25691829d9eb66c4a2266e9d02"></span><span class="n"><span class="pre">dds_return_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_get_listener</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">entity</span></span>, <a class="reference internal" href="#c.dds_listener_t" title="dds_listener_t"><span class="n"><span class="pre">dds_listener_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">listener</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_get_listener" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>Get entity listeners.</p>
-<p>This operation allows access to the existing listeners attached to the entity. </p>
-<p>
-DOC_TODO: Link to (generic) Listener and status information. </p>
+<dd><p>Copy the effective listener of an entity.</p>
+<p>The result includes both local and inherited callbacks. Editing one callback and passing the listener back to <a class="reference internal" href="#group__entity__listener_1ga7dd49bea1c1c0a091a098d9fc74a8efd"><span class="std std-ref">dds_set_listener</span></a> preserves inheritance for the other callbacks. </p>
+<p><div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="entity.html#group__entity_1entity_handle_errors"><span class="std std-ref">Entity handle errors</span></a></p>
+</div>
+</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>entity</strong> – <strong>[in]</strong> Entity on which to get the listeners. </p></li>
-<li><p><strong>listener</strong> – <strong>[out]</strong> Pointer to the listener structure that returns the set of listener callbacks.</p></li>
+<li><p><strong>entity</strong> – <strong>[in]</strong> Entity whose listener to retrieve. </p></li>
+<li><p><strong>listener</strong> – <strong>[out]</strong> Listener object to receive the callbacks and their settings.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return values<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><strong>DDS_RETCODE_OK</strong> – The listeners of to the entity have been successfully been copied into the specified listener parameter. </p></li>
-<li><p><strong>DDS_RETCODE_ERROR</strong> – An internal error has occurred. </p></li>
-<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – The listener parameter is NULL. </p></li>
-<li><p><strong>DDS_RETCODE_ILLEGAL_OPERATION</strong> – The operation is invoked on an inappropriate object. </p></li>
-<li><p><strong>DDS_RETCODE_ALREADY_DELETED</strong> – The entity has already been deleted.</p></li>
+<li><p><strong>DDS_RETCODE_OK</strong> – The listener was copied. </p></li>
+<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – The <code class="docutils literal notranslate"><span class="pre">listener</span></code> pointer is NULL. </p></li>
 </ul>
-</dd>
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>A dds_return_t indicating success or failure.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1752,14 +1760,25 @@ DOC_TODO: Link to (generic) Listener and status information. </p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.dds_set_listener">
 <span class="target" id="group__entity__listener_1ga7dd49bea1c1c0a091a098d9fc74a8efd"></span><span class="n"><span class="pre">dds_return_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_set_listener</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">entity</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#c.dds_listener_t" title="dds_listener_t"><span class="n"><span class="pre">dds_listener_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">listener</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_set_listener" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>Set entity listeners.</p>
-<p>This operation attaches a dds_listener_t to the dds_entity_t. Only one Listener can be attached to each Entity. If a Listener was already attached, this operation will replace it with the new one. In other words, all related callbacks are replaced (possibly with NULL). </p>
-<p>A call to this operation will immediately invoke any listener callbacks for which the corresponding status flag is set. It may cause spurious invocations, including multiple invocations for one listener. For most cases this is unlikely, but for the DATA_ON_READERS listeners it is quite likely, though not certain.</p>
-<p>When listener parameter is NULL, all listener callbacks that were possibly set on the Entity will be removed.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Not all listener callbacks are related to all entities.</p>
+<dd><p>Replace the listener callbacks configured on an entity.</p>
+<p>A callback set locally takes precedence, including when explicitly set to NULL to suppress it. Each unset callback inherits its function, argument and reset_on_invoke setting from the nearest ancestor that configured it. Descendants of a domain inherit callbacks set on that domain. Once the library is initialized, callbacks set on <a class="reference internal" href="entity.html#group__entity_1DDS_CYCLONEDDS_HANDLE"><span class="std std-ref">DDS_CYCLONEDDS_HANDLE</span></a> are inherited by descendants across all domains in the process. Changes propagate to existing descendants that inherit the callback. Passing NULL as <code class="docutils literal notranslate"><span class="pre">listener</span></code> clears all local settings and restores inheritance. A reader always inherits DATA_ON_READERS from its subscriber. </p>
+<p>Callbacks for pending statuses can run before this function returns. This may result in repeated notifications, particularly for DDS_DATA_ON_READERS_STATUS. Each callback’s reset_on_invoke setting controls whether its status is reset before invocation. The entity’s enabled status mask governs waitset triggering.</p>
+<p><div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="entity.html#group__entity_1entity_handle_errors"><span class="std std-ref">Entity handle errors</span></a></p>
 </div>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>entity</strong> – <strong>[in]</strong> Entity whose listener to replace. </p></li>
+<li><p><strong>listener</strong> – <strong>[in]</strong> Listener to copy, or NULL to clear the local callbacks.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return values<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>DDS_RETCODE_OK</strong> – The listener was updated. </p>
+</dd>
+</dl>
 </dd></dl>
 
 </div>

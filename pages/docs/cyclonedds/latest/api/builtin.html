@@ -6,7 +6,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
 
-    <title>Builtin Topic Support &#8212; Eclipse Cyclone DDS, 11.0.1</title>
+    <title>Builtin Topic Support &#8212; Eclipse Cyclone DDS, 11.1.0</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
     <link rel="stylesheet" type="text/css" href="../_static/basic_mod.css?v=0.7.0-1" />
     <link rel="stylesheet" type="text/css" href="../_static/css/helpers.css" />
@@ -29,7 +29,7 @@
         <p id="toggle_sidebar">
             <a href="#" title="Toggle sidebar">|||</a>
         </p>
-        <h1><a href="../index.html" title="Go to homepage">Eclipse Cyclone DDS, 11.0.1</a></h1>
+        <h1><a href="../index.html" title="Go to homepage">Eclipse Cyclone DDS, 11.1.0</a></h1>
 
         <a id="mode_toggle" href="#" @click.prevent="handleClick" :title="mode">
     <template v-if="mode == 'light'">
@@ -267,33 +267,34 @@
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-functions">Functions</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.dds_get_matched_subscriptions">
-<span class="target" id="group__builtintopic_1ga895bc21f4b56c138a2a0e5a6a30f7c87"></span><span class="n"><span class="pre">dds_return_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_get_matched_subscriptions</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">writer</span></span>, <a class="reference internal" href="internal.html#c.dds_instance_handle_t" title="dds_instance_handle_t"><span class="n"><span class="pre">dds_instance_handle_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">rds</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n"><span class="pre">nrds</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_get_matched_subscriptions" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>Get instance handles of the data readers matching a writer</p>
-<p>This operation fills the provided array with the instance handles of the data readers that match the writer. On successful output, the number of entries of “rds” set is the minimum of the return value and the value of “nrds”. </p>
+<span class="target" id="group__builtintopic_1ga895bc21f4b56c138a2a0e5a6a30f7c87"></span><span class="n"><span class="pre">dds_return_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_get_matched_subscriptions</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">writer</span></span>, <a class="reference internal" href="instance_handles.html#c.dds_instance_handle_t" title="dds_instance_handle_t"><span class="n"><span class="pre">dds_instance_handle_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">rds</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n"><span class="pre">nrds</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_get_matched_subscriptions" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>Get the instance handles of readers matching a writer.</p>
+<p>If more than <code class="docutils literal notranslate"><span class="pre">nrds</span></code> readers match, the call fills the supplied array with the handles of <code class="docutils literal notranslate"><span class="pre">nrds</span></code> arbitrarily selected matched readers. Otherwise it writes all matched readers’ handles and leaves any remaining slots unchanged. Pass a null array and a capacity of zero to request only the count. The current count is also available from <a class="reference internal" href="entity.html#group__dcps__status__getters_1gad602557b20b541fcf7e43017d11db8ec"><span class="std std-ref">dds_get_publication_matched_status</span></a>. </p>
+<p><div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="entity.html#group__entity_1entity_handle_errors"><span class="std std-ref">Entity handle errors</span></a> for errors looking up the <a class="reference internal" href="pub.html#group__writer"><span class="std std-ref">(Writer)</span></a>. </p>
+</div>
+</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>writer</strong> – <strong>[in]</strong> The writer. </p></li>
-<li><p><strong>rds</strong> – <strong>[in]</strong> The array to be filled. </p></li>
-<li><p><strong>nrds</strong> – <strong>[in]</strong> The size of the rds array, at most the first nrds entries will be filled. rds = NULL and nrds = 0 is a valid way of determining the number of matched readers, but inefficient compared to relying on the matched publication status.</p></li>
+<li><p><strong>writer</strong> – <strong>[in]</strong> Writer whose matches to inspect. </p></li>
+<li><p><strong>rds</strong> – <strong>[out]</strong> Array of matching reader handles, or NULL for a count. </p></li>
+<li><p><strong>nrds</strong> – <strong>[in]</strong> Array capacity, from 1 through INT32_MAX if an array is supplied.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return values<span class="colon">:</span></dt>
-<dd class="field-even"><ul class="simple">
-<li><p><strong>&gt;=0</strong> – The number of matching readers. </p></li>
-<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – The entity parameter is not valid or rds = NULL and nrds &gt; 0. </p></li>
-<li><p><strong>DDS_RETCODE_ILLEGAL_OPERATION</strong> – The operation is invoked on an inappropriate object. </p></li>
-</ul>
+<dd class="field-even"><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – The capacity is invalid for the supplied array. </p>
 </dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>A dds_return_t indicating the number of matched readers or failure. The return value may be larger than nrds if there are more matching readers than the array can hold.</p>
+<dd class="field-odd"><p>The total number of matched readers, even when it exceeds <code class="docutils literal notranslate"><span class="pre">nrds</span></code>, or a negative error code. </p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="c function">
 <dt class="sig sig-object c" id="c.dds_get_matched_subscription_data">
-<span class="target" id="group__builtintopic_1ga90cf5e302abf32bdb019b13ca16541fe"></span><a class="reference internal" href="#c.dds_builtintopic_endpoint_t" title="dds_builtintopic_endpoint_t"><span class="n"><span class="pre">dds_builtintopic_endpoint_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dds_get_matched_subscription_data</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">writer</span></span>, <a class="reference internal" href="internal.html#c.dds_instance_handle_t" title="dds_instance_handle_t"><span class="n"><span class="pre">dds_instance_handle_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">ih</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_get_matched_subscription_data" title="Permalink to this definition">¶</a><br /></dt>
+<span class="target" id="group__builtintopic_1ga90cf5e302abf32bdb019b13ca16541fe"></span><a class="reference internal" href="#c.dds_builtintopic_endpoint_t" title="dds_builtintopic_endpoint_t"><span class="n"><span class="pre">dds_builtintopic_endpoint_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dds_get_matched_subscription_data</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">writer</span></span>, <a class="reference internal" href="instance_handles.html#c.dds_instance_handle_t" title="dds_instance_handle_t"><span class="n"><span class="pre">dds_instance_handle_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">ih</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_get_matched_subscription_data" title="Permalink to this definition">¶</a><br /></dt>
 <dd><p>Get a description of a reader matched with the provided writer</p>
 <p>This operation looks up the reader instance handle in the set of readers matched with the specified writer, returning a freshly allocated sample of the DCPSSubscription built-in topic if found, and NULL if not. The caller is responsible for freeing the memory allocated, e.g. using dds_builtintopic_free_endpoint. </p>
 <p>This operation is similar to performing a read of the given instance handle on a reader of the DCPSSubscription built-in topic, but this operation additionally filters on whether the reader is matched by the provided writer.</p>
@@ -318,33 +319,34 @@
 
 <dl class="c function">
 <dt class="sig sig-object c" id="c.dds_get_matched_publications">
-<span class="target" id="group__builtintopic_1ga14fe2dfdd7ba1d8dffc38bb0fc086b46"></span><span class="n"><span class="pre">dds_return_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_get_matched_publications</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">reader</span></span>, <a class="reference internal" href="internal.html#c.dds_instance_handle_t" title="dds_instance_handle_t"><span class="n"><span class="pre">dds_instance_handle_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">wrs</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n"><span class="pre">nwrs</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_get_matched_publications" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>Get instance handles of the data writers matching a reader</p>
-<p>This operation fills the provided array with the instance handles of the data writers that match the reader. On successful output, the number of entries of “wrs” set is the minimum of the return value and the value of “nwrs”. </p>
+<span class="target" id="group__builtintopic_1ga14fe2dfdd7ba1d8dffc38bb0fc086b46"></span><span class="n"><span class="pre">dds_return_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_get_matched_publications</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">reader</span></span>, <a class="reference internal" href="instance_handles.html#c.dds_instance_handle_t" title="dds_instance_handle_t"><span class="n"><span class="pre">dds_instance_handle_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">wrs</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n"><span class="pre">nwrs</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_get_matched_publications" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>Get the instance handles of writers matching a reader.</p>
+<p>If more than <code class="docutils literal notranslate"><span class="pre">nwrs</span></code> writers match, the call fills the supplied array with the handles of <code class="docutils literal notranslate"><span class="pre">nwrs</span></code> arbitrarily selected matched writers. Otherwise it writes all matched writers’ handles and leaves any remaining slots unchanged. Pass a null array and a capacity of zero to request only the count. The current count is also available from <a class="reference internal" href="entity.html#group__dcps__status__getters_1ga319dbe8418924bac901f8d9323e56e9b"><span class="std std-ref">dds_get_subscription_matched_status</span></a>. </p>
+<p><div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="entity.html#group__entity_1entity_handle_errors"><span class="std std-ref">Entity handle errors</span></a> for errors looking up the <a class="reference internal" href="sub.html#group__reader"><span class="std std-ref">(Reader)</span></a>. </p>
+</div>
+</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>reader</strong> – <strong>[in]</strong> The reader. </p></li>
-<li><p><strong>wrs</strong> – <strong>[in]</strong> The array to be filled. </p></li>
-<li><p><strong>nwrs</strong> – <strong>[in]</strong> The size of the wrs array, at most the first nwrs entries will be filled. wrs = NULL and wrds = 0 is a valid way of determining the number of matched readers, but inefficient compared to relying on the matched publication status.</p></li>
+<li><p><strong>reader</strong> – <strong>[in]</strong> Reader whose matches to inspect. </p></li>
+<li><p><strong>wrs</strong> – <strong>[out]</strong> Array of matching writer handles, or NULL for a count. </p></li>
+<li><p><strong>nwrs</strong> – <strong>[in]</strong> Array capacity, from 1 through INT32_MAX if an array is supplied.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return values<span class="colon">:</span></dt>
-<dd class="field-even"><ul class="simple">
-<li><p><strong>&gt;=0</strong> – The number of matching writers. </p></li>
-<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – The entity parameter is not valid or wrs = NULL and nwrs &gt; 0. </p></li>
-<li><p><strong>DDS_RETCODE_ILLEGAL_OPERATION</strong> – The operation is invoked on an inappropriate object. </p></li>
-</ul>
+<dd class="field-even"><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – The capacity is invalid for the supplied array. </p>
 </dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>A dds_return_t indicating the number of matched writers or failure. The return value may be larger than nwrs if there are more matching writers than the array can hold.</p>
+<dd class="field-odd"><p>The total number of matched writers, even when it exceeds <code class="docutils literal notranslate"><span class="pre">nwrs</span></code>, or a negative error code. </p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="c function">
 <dt class="sig sig-object c" id="c.dds_get_matched_publication_data">
-<span class="target" id="group__builtintopic_1ga10521f4e16d313d8a4cbcf1fb561f1e3"></span><a class="reference internal" href="#c.dds_builtintopic_endpoint_t" title="dds_builtintopic_endpoint_t"><span class="n"><span class="pre">dds_builtintopic_endpoint_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dds_get_matched_publication_data</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">reader</span></span>, <a class="reference internal" href="internal.html#c.dds_instance_handle_t" title="dds_instance_handle_t"><span class="n"><span class="pre">dds_instance_handle_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">ih</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_get_matched_publication_data" title="Permalink to this definition">¶</a><br /></dt>
+<span class="target" id="group__builtintopic_1ga10521f4e16d313d8a4cbcf1fb561f1e3"></span><a class="reference internal" href="#c.dds_builtintopic_endpoint_t" title="dds_builtintopic_endpoint_t"><span class="n"><span class="pre">dds_builtintopic_endpoint_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dds_get_matched_publication_data</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">reader</span></span>, <a class="reference internal" href="instance_handles.html#c.dds_instance_handle_t" title="dds_instance_handle_t"><span class="n"><span class="pre">dds_instance_handle_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">ih</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_get_matched_publication_data" title="Permalink to this definition">¶</a><br /></dt>
 <dd><p>Get a description of a writer matched with the provided reader</p>
 <p>This operation looks up the writer instance handle in the set of writers matched with the specified reader, returning a freshly allocated sample of the DCPSPublication built-in topic if found, and NULL if not. The caller is responsible for freeing the memory allocated, e.g. using dds_builtintopic_free_endpoint. </p>
 <p>This operation is similar to performing a read of the given instance handle on a reader of the DCPSPublication built-in topic, but this operation additionally filters on whether the writer is matched by the provided reader.</p>
@@ -370,22 +372,20 @@
 <dl class="c function">
 <dt class="sig sig-object c" id="c.dds_builtintopic_get_endpoint_type_info">
 <span class="target" id="group__builtintopic_1gac9fb2a2ccb48473796565ac71de9d8f9"></span><span class="n"><span class="pre">dds_return_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_builtintopic_get_endpoint_type_info</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.dds_builtintopic_endpoint_t" title="dds_builtintopic_endpoint_t"><span class="n"><span class="pre">dds_builtintopic_endpoint_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">builtintopic_endpoint</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">dds_typeinfo_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">type_info</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_builtintopic_get_endpoint_type_info" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>Gets the type information from endpoint information that was retrieved by dds_get_matched_subscription_data or dds_get_matched_publication_data. </p>
+<dd><p>Borrow type information from a built-in endpoint sample.</p>
+<p>The sample’s QoS owns the result. Keep the sample and its QoS alive while using the type information. Freeing the sample or returning its reader loan ends the borrow. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>builtintopic_endpoint</strong> – <strong>[in]</strong> The builtintopic endpoint struct </p></li>
-<li><p><strong>type_info</strong> – <strong>[out]</strong> Type information that will be allocated by this function in case of success.</p></li>
+<li><p><strong>builtintopic_endpoint</strong> – <strong>[in]</strong> Built-in endpoint sample. </p></li>
+<li><p><strong>type_info</strong> – <strong>[out]</strong> Receives the borrowed pointer, or NULL if the sample has no type information. Unchanged on error.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return values<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><strong>DDS_RETCODE_OK</strong> – The operation was successful. </p></li>
-<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – One or more parameters are invalid </p></li>
+<li><p><strong>DDS_RETCODE_OK</strong> – The output was set, including when type information is absent. </p></li>
+<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – Either argument is null. </p></li>
 </ul>
-</dd>
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>A dds_return_t indicating success or failure.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -393,12 +393,12 @@
 <dl class="c function">
 <dt class="sig sig-object c" id="c.dds_builtintopic_free_endpoint">
 <span class="target" id="group__builtintopic_1ga58fa049ed552fcfb4d21053170096559"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_builtintopic_free_endpoint</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.dds_builtintopic_endpoint_t" title="dds_builtintopic_endpoint_t"><span class="n"><span class="pre">dds_builtintopic_endpoint_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">builtintopic_endpoint</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_builtintopic_free_endpoint" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>Free the endpoint information that was retrieved by dds_get_matched_subscription_data or dds_get_matched_publication_data</p>
-<p>This operation deallocates the memory of the fields in a dds_builtintopic_endpoint_t struct and deallocates the struct itself. </p>
+<dd><p>Free a caller-owned built-in endpoint sample.</p>
+<p>Releases the fields and the sample allocation. This includes results of <a class="reference internal" href="#group__builtintopic_1ga90cf5e302abf32bdb019b13ca16541fe"><span class="std std-ref">dds_get_matched_subscription_data</span></a> and <a class="reference internal" href="#group__builtintopic_1ga10521f4e16d313d8a4cbcf1fb561f1e3"><span class="std std-ref">dds_get_matched_publication_data</span></a>. Use <a class="reference internal" href="loan.html#group__loan_1ga0ed544785f99a2856b7d81f9e7219b4e"><span class="std std-ref">dds_return_loan</span></a> for loaned reader samples. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>builtintopic_endpoint</strong> – <strong>[in]</strong> The builtintopic endpoint struct </p></li>
+<li><p><strong>builtintopic_endpoint</strong> – <strong>[in]</strong> Non-null, caller-owned heap allocation. </p></li>
 </ul>
 </dd>
 </dl>
@@ -407,12 +407,12 @@
 <dl class="c function">
 <dt class="sig sig-object c" id="c.dds_builtintopic_free_topic">
 <span class="target" id="group__builtintopic_1ga2ac2d50b83334dc7d4815d950e8670b0"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_builtintopic_free_topic</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.dds_builtintopic_topic_t" title="dds_builtintopic_topic_t"><span class="n"><span class="pre">dds_builtintopic_topic_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">builtintopic_topic</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_builtintopic_free_topic" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>Free the provided topic information</p>
-<p>This operation deallocates the memory of the fields in a dds_builtintopic_topic_t struct and deallocates the struct itself. </p>
+<dd><p>Free a caller-owned built-in topic sample.</p>
+<p>Releases the fields and the sample allocation. Use <a class="reference internal" href="loan.html#group__loan_1ga0ed544785f99a2856b7d81f9e7219b4e"><span class="std std-ref">dds_return_loan</span></a> for loaned reader samples. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>builtintopic_topic</strong> – <strong>[in]</strong> The builtintopic topic struct </p></li>
+<li><p><strong>builtintopic_topic</strong> – <strong>[in]</strong> Non-null, caller-owned heap allocation. </p></li>
 </ul>
 </dd>
 </dl>
@@ -421,12 +421,12 @@
 <dl class="c function">
 <dt class="sig sig-object c" id="c.dds_builtintopic_free_participant">
 <span class="target" id="group__builtintopic_1ga19364c35c2e7328cfd8c45fdc7866027"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_builtintopic_free_participant</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.dds_builtintopic_participant_t" title="dds_builtintopic_participant_t"><span class="n"><span class="pre">dds_builtintopic_participant_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">builtintopic_participant</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_builtintopic_free_participant" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>Free the provided participant information</p>
-<p>This operation deallocates the memory of the fields in a dds_builtintopic_participant_t struct and deallocates the struct itself. </p>
+<dd><p>Free a caller-owned built-in participant sample.</p>
+<p>Releases the fields and the sample allocation. Use <a class="reference internal" href="loan.html#group__loan_1ga0ed544785f99a2856b7d81f9e7219b4e"><span class="std std-ref">dds_return_loan</span></a> for loaned reader samples. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>builtintopic_participant</strong> – <strong>[in]</strong> The builtintopic participant struct </p></li>
+<li><p><strong>builtintopic_participant</strong> – <strong>[in]</strong> Non-null, caller-owned heap allocation. </p></li>
 </ul>
 </dd>
 </dl>
@@ -530,7 +530,7 @@
 
 <dl class="c var">
 <dt class="sig sig-object c" id="c.dds_builtintopic_endpoint.participant_instance_handle">
-<span class="target" id="structdds__builtintopic__endpoint_1ad8d770703a748b36a1d56e237a1678af"></span><a class="reference internal" href="internal.html#c.dds_instance_handle_t" title="dds_instance_handle_t"><span class="n"><span class="pre">dds_instance_handle_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">participant_instance_handle</span></span></span><a class="headerlink" href="#c.dds_builtintopic_endpoint.participant_instance_handle" title="Permalink to this definition">¶</a><br /></dt>
+<span class="target" id="structdds__builtintopic__endpoint_1ad8d770703a748b36a1d56e237a1678af"></span><a class="reference internal" href="instance_handles.html#c.dds_instance_handle_t" title="dds_instance_handle_t"><span class="n"><span class="pre">dds_instance_handle_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">participant_instance_handle</span></span></span><a class="headerlink" href="#c.dds_builtintopic_endpoint.participant_instance_handle" title="Permalink to this definition">¶</a><br /></dt>
 <dd><p>The instance handle the participant assigned to this enpoint. </p>
 </dd></dl>
 
@@ -583,27 +583,31 @@
 <dl class="c function">
 <dt class="sig sig-object c" id="c.dds_get_typeobj">
 <span class="target" id="group__xtypes_1gaf207cd40a5e7bf2541e422c33aec609e"></span><span class="n"><span class="pre">dds_return_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_get_typeobj</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">entity</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">dds_typeid_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">type_id</span></span>, <span class="n"><span class="pre">dds_duration_t</span></span><span class="w"> </span><span class="n"><span class="pre">timeout</span></span>, <span class="n"><span class="pre">dds_typeobj_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">type_obj</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_get_typeobj" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>This function resolves the type for the provided type identifier, which can e.g. be retrieved from endpoint or topic discovery data. </p>
+<dd><p>Resolve a type identifier and return its type object.</p>
+<p>The identifier must already be known to the entity’s domain, for example from a local topic or a discovered endpoint. If the type is unresolved, the operation can request it through type discovery and wait for it to arrive. </p>
+<p><div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="entity.html#group__entity_1entity_handle_errors"><span class="std std-ref">Entity handle errors</span></a> for errors looking up the <a class="reference internal" href="entity.html#group__entity"><span class="std std-ref">(Entities)</span></a>. </p>
+</div>
+</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>entity</strong> – <strong>[in]</strong> A domain entity or an entity bound to a domain, such as a participant, reader or writer. </p></li>
-<li><p><strong>type_id</strong> – <strong>[in]</strong> Type identifier </p></li>
-<li><p><strong>timeout</strong> – <strong>[in]</strong> Timeout for waiting for requested type information to be available </p></li>
-<li><p><strong>type_obj</strong> – <strong>[out]</strong> The type information, untouched if type is not resolved</p></li>
+<li><p><strong>entity</strong> – <strong>[in]</strong> Domain or an entity associated with a domain. </p></li>
+<li><p><strong>type_id</strong> – <strong>[in]</strong> Hash-based type identifier of the requested type. </p></li>
+<li><p><strong>timeout</strong> – <strong>[in]</strong> Maximum wait in nanoseconds. Use zero to poll or <code class="docutils literal notranslate"><span class="pre">DDS_INFINITY</span></code> to wait indefinitely. </p></li>
+<li><p><strong>type_obj</strong> – <strong>[out]</strong> Receives a caller-owned type object on success. Release it with <a class="reference internal" href="#group__xtypes_1gab609c72307e34c755b4dc7fb8b071b8a"><span class="std std-ref">dds_free_typeobj</span></a>. Unchanged on error.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return values<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><strong>DDS_RETCODE_OK</strong> – The operation was successful. </p></li>
-<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – The entity parameter is not a valid parameter, type_id or type name is not provided, or the sertype out parameter is NULL </p></li>
-<li><p><strong>DDS_RETCODE_NOT_FOUND</strong> – A type with the provided type_id and type_name was not found </p></li>
-<li><p><strong>DDS_RETCODE_ILLEGAL_OPERATION</strong> – The operation is invoked on an inappropriate object. </p></li>
-<li><p><strong>DDS_RETCODE_UNSUPPORTED</strong> – Cyclone DDS built without type discovery (cf. DDS_HAS_TYPE_DISCOVERY) </p></li>
+<li><p><strong>DDS_RETCODE_OK</strong> – The type object was returned. </p></li>
+<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – <code class="docutils literal notranslate"><span class="pre">type_obj</span></code> or <code class="docutils literal notranslate"><span class="pre">type_id</span></code> is null, the identifier is not hash-based, or the timeout is negative. </p></li>
+<li><p><strong>DDS_RETCODE_PRECONDITION_NOT_MET</strong> – The domain does not know the identifier, or a request for the unresolved type could not be issued. </p></li>
+<li><p><strong>DDS_RETCODE_TIMEOUT</strong> – The known type was still unresolved when the wait expired. </p></li>
+<li><p><strong>DDS_RETCODE_ILLEGAL_OPERATION</strong> – The entity is not associated with a domain. </p></li>
+<li><p><strong>DDS_RETCODE_UNSUPPORTED</strong> – The build lacks type discovery (<code class="docutils literal notranslate"><span class="pre">DDS_HAS_TYPE_DISCOVERY</span></code>). </p></li>
 </ul>
-</dd>
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>A dds_return_t indicating success or failure.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -611,22 +615,19 @@
 <dl class="c function">
 <dt class="sig sig-object c" id="c.dds_free_typeobj">
 <span class="target" id="group__xtypes_1gab609c72307e34c755b4dc7fb8b071b8a"></span><span class="n"><span class="pre">dds_return_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_free_typeobj</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">dds_typeobj_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">type_obj</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_free_typeobj" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>Free the type object that was retrieved using dds_get_typeobj. </p>
+<dd><p>Release a type object returned by <a class="reference internal" href="#group__xtypes_1gaf207cd40a5e7bf2541e422c33aec609e"><span class="std std-ref">dds_get_typeobj</span></a>. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>type_obj</strong> – <strong>[in]</strong> The type object</p></li>
+<li><p><strong>type_obj</strong> – <strong>[in]</strong> Caller-owned type object.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return values<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><strong>DDS_RETCODE_OK</strong> – The operation was successful. </p></li>
-<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – The type_obj parameter is NULL </p></li>
-<li><p><strong>DDS_RETCODE_UNSUPPORTED</strong> – Cyclone DDS built without type discovery (cf. DDS_HAS_TYPE_DISCOVERY) </p></li>
+<li><p><strong>DDS_RETCODE_OK</strong> – The type object was released. </p></li>
+<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – <code class="docutils literal notranslate"><span class="pre">type_obj</span></code> is null. </p></li>
+<li><p><strong>DDS_RETCODE_UNSUPPORTED</strong> – The build lacks type discovery (<code class="docutils literal notranslate"><span class="pre">DDS_HAS_TYPE_DISCOVERY</span></code>). </p></li>
 </ul>
-</dd>
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>A dds_return_t indicating success or failure.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -634,25 +635,26 @@
 <dl class="c function">
 <dt class="sig sig-object c" id="c.dds_get_typeinfo">
 <span class="target" id="group__xtypes_1ga665539ad3bb166118840730d04cae6f7"></span><span class="n"><span class="pre">dds_return_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_get_typeinfo</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">entity</span></span>, <span class="n"><span class="pre">dds_typeinfo_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">type_info</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_get_typeinfo" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>This function gets the type information from the provided topic, reader or writer. </p>
+<dd><p>Get type information for a topic, reader or writer. </p>
+<p><div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="entity.html#group__entity_1entity_handle_errors"><span class="std std-ref">Entity handle errors</span></a> for errors looking up the <a class="reference internal" href="entity.html#group__entity"><span class="std std-ref">(Entities)</span></a>. </p>
+</div>
+</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>entity</strong> – <strong>[in]</strong> A topic/reader/writer entity </p></li>
-<li><p><strong>type_info</strong> – <strong>[out]</strong> The type information, untouched if returncode indicates failure</p></li>
+<li><p><strong>entity</strong> – <strong>[in]</strong> Topic, reader or writer. </p></li>
+<li><p><strong>type_info</strong> – <strong>[out]</strong> Receives caller-owned type information on success. Release it with <a class="reference internal" href="#group__xtypes_1ga761c550b954097271cb4b3e28ded1d0a"><span class="std std-ref">dds_free_typeinfo</span></a>. Unchanged on error.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return values<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><strong>DDS_RETCODE_OK</strong> – The operation was successful. </p></li>
-<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – The type_info parameter is null </p></li>
-<li><p><strong>DDS_RETCODE_NOT_FOUND</strong> – The entity does not have type information set </p></li>
-<li><p><strong>DDS_RETCODE_ILLEGAL_OPERATION</strong> – The operation is invoked on an inappropriate object. </p></li>
-<li><p><strong>DDS_RETCODE_UNSUPPORTED</strong> – Cyclone DDS built without type discovery (cf. DDS_HAS_TYPELIB) </p></li>
+<li><p><strong>DDS_RETCODE_OK</strong> – The type information was returned. </p></li>
+<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – <code class="docutils literal notranslate"><span class="pre">type_info</span></code> is null. </p></li>
+<li><p><strong>DDS_RETCODE_NOT_FOUND</strong> – The entity has no type information. </p></li>
+<li><p><strong>DDS_RETCODE_UNSUPPORTED</strong> – The build lacks the type library (<code class="docutils literal notranslate"><span class="pre">DDS_HAS_TYPELIB</span></code>). </p></li>
 </ul>
-</dd>
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>A dds_return_t indicating success or failure.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -660,22 +662,50 @@
 <dl class="c function">
 <dt class="sig sig-object c" id="c.dds_free_typeinfo">
 <span class="target" id="group__xtypes_1ga761c550b954097271cb4b3e28ded1d0a"></span><span class="n"><span class="pre">dds_return_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_free_typeinfo</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">dds_typeinfo_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">type_info</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_free_typeinfo" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>Free the type information that was retrieved using dds_get_typeinfo. </p>
+<dd><p>Release type information returned by <a class="reference internal" href="#group__xtypes_1ga665539ad3bb166118840730d04cae6f7"><span class="std std-ref">dds_get_typeinfo</span></a>. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>type_info</strong> – <strong>[in]</strong> The type information</p></li>
+<li><p><strong>type_info</strong> – <strong>[in]</strong> Caller-owned type information.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return values<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><strong>DDS_RETCODE_OK</strong> – The operation was successful. </p></li>
-<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – The type_info parameter is NULL </p></li>
-<li><p><strong>DDS_RETCODE_UNSUPPORTED</strong> – Cyclone DDS built without type discovery (cf. DDS_HAS_TYPELIB) </p></li>
+<li><p><strong>DDS_RETCODE_OK</strong> – The type information was released. </p></li>
+<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – <code class="docutils literal notranslate"><span class="pre">type_info</span></code> is null. </p></li>
+<li><p><strong>DDS_RETCODE_UNSUPPORTED</strong> – The build lacks the type library (<code class="docutils literal notranslate"><span class="pre">DDS_HAS_TYPELIB</span></code>). </p></li>
 </ul>
 </dd>
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>A dds_return_t indicating success or failure.</p>
+</dl>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.dds_get_entity_sertype">
+<span class="target" id="group__xtypes_1ga02444d042a347b3faaf818da78f63d42"></span><span class="n"><span class="pre">dds_return_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_get_entity_sertype</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">entity</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">ddsi_sertype</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">sertype</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_get_entity_sertype" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>Borrow the serialization type of a topic, reader or writer. </p>
+<p>
+The returned pointer remains valid at least as long as the supplied entity. The operation does not increment the reference count of the serialization type.<dl class="simple">
+<dt><strong>API stability</strong></dt><dd><p>Unstable. This interface may change between releases.</p>
+</dd>
+</dl>
+</p>
+<p><div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="entity.html#group__entity_1entity_handle_errors"><span class="std std-ref">Entity handle errors</span></a> for errors looking up the <a class="reference internal" href="entity.html#group__entity"><span class="std std-ref">(Entities)</span></a>. </p>
+</div>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>entity</strong> – <strong>[in]</strong> Topic, reader or writer. </p></li>
+<li><p><strong>sertype</strong> – <strong>[out]</strong> Receives the borrowed pointer on success. Unchanged on error.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return values<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>DDS_RETCODE_OK</strong> – The serialization type was returned. </p></li>
+<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – <code class="docutils literal notranslate"><span class="pre">sertype</span></code> is null. </p></li>
+</ul>
 </dd>
 </dl>
 </dd></dl>

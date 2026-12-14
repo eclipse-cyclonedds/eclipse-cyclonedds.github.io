@@ -6,7 +6,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
 
-    <title>WaitSets and Conditions &#8212; Eclipse Cyclone DDS, 11.0.1</title>
+    <title>WaitSets and Conditions &#8212; Eclipse Cyclone DDS, 11.1.0</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
     <link rel="stylesheet" type="text/css" href="../_static/basic_mod.css?v=0.7.0-1" />
     <link rel="stylesheet" type="text/css" href="../_static/css/helpers.css" />
@@ -29,7 +29,7 @@
         <p id="toggle_sidebar">
             <a href="#" title="Toggle sidebar">|||</a>
         </p>
-        <h1><a href="../index.html" title="Go to homepage">Eclipse Cyclone DDS, 11.0.1</a></h1>
+        <h1><a href="../index.html" title="Go to homepage">Eclipse Cyclone DDS, 11.1.0</a></h1>
 
         <a id="mode_toggle" href="#" @click.prevent="handleClick" :title="mode">
     <template v-if="mode == 'light'">
@@ -182,24 +182,23 @@
 <dl class="c function">
 <dt class="sig sig-object c" id="c.dds_create_waitset">
 <span class="target" id="group__waitset_1ga817f1fa5f3e6b06a542b871b5c8de085"></span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_create_waitset</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">owner</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_create_waitset" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>Create a waitset and allocate the resources required</p>
-<p>A WaitSet object allows an application to wait until one or more of the conditions of the attached entities evaluates to TRUE or until the timeout expires. </p>
+<dd><p>Create a waitset.</p>
+<p>A waitset starts empty. Its owner determines which entities can be attached to it with <a class="reference internal" href="#group__waitset_1ga2de9a61e1569c3bb4931ed882738b7ba"><span class="std std-ref">dds_waitset_attach</span></a>. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>owner</strong> – <strong>[in]</strong> Domain participant which the WaitSet contains.</p></li>
+<li><p><strong>owner</strong> – <strong>[in]</strong> Participant, domain or <code class="docutils literal notranslate"><span class="pre">DDS_CYCLONEDDS_HANDLE</span></code>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return values<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><strong>&gt;=0</strong> – A valid waitset handle. </p></li>
-<li><p><strong>DDS_RETCODE_ERROR</strong> – An internal error has occurred. </p></li>
-<li><p><strong>DDS_RETCODE_ILLEGAL_OPERATION</strong> – The operation is invoked on an inappropriate object. </p></li>
-<li><p><strong>DDS_RETCODE_ALREADY_DELETED</strong> – The entity has already been deleted. </p></li>
+<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – The owner handle is invalid or has been deleted. </p></li>
+<li><p><strong>DDS_RETCODE_ILLEGAL_OPERATION</strong> – The owner is of an unsupported entity kind. </p></li>
+<li><p><strong>DDS_RETCODE_ERROR</strong> – The library could not be initialized. </p></li>
 </ul>
 </dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>A valid waitset handle or an error code.</p>
+<dd class="field-odd"><p>A positive waitset handle on success, or a negative error code. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -207,27 +206,23 @@
 <dl class="c function">
 <dt class="sig sig-object c" id="c.dds_waitset_get_entities">
 <span class="target" id="group__waitset_1ga74ff7a03ac17f287ac483e83c1947cbd"></span><span class="n"><span class="pre">dds_return_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_waitset_get_entities</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">waitset</span></span>, <a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">entities</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n"><span class="pre">size</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_waitset_get_entities" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>Acquire previously attached entities.</p>
-<p>This functions takes a pre-allocated list to put the entities in and will return the number of found entities. It is possible that the given size of the list is not the same as the number of found entities. If less entities are found, then the last few entries in the list are untouched. When more entities are found, then only ‘size’ number of entries are inserted into the list, but still the complete count of the found entities is returned. Which entities are returned in the latter case is undefined. </p>
+<dd><p>Get the entities attached to a waitset.</p>
+<p>The call writes the attached entity handles in unspecified order and leaves any unused slots unchanged. If there are more attachments than slots, it fills the array with the handles of <code class="docutils literal notranslate"><span class="pre">size</span></code> arbitrarily selected entities. Pass a null array to get just the count, regardless of <code class="docutils literal notranslate"><span class="pre">size</span></code>. The count includes the waitset itself if it is attached to itself. </p>
+<p><div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="entity.html#group__entity_1entity_handle_errors"><span class="std std-ref">Entity handle errors</span></a> for errors looking up the <a class="reference internal" href="#group__waitset"><span class="std std-ref">(WaitSet)</span></a>. </p>
+</div>
+</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>waitset</strong> – <strong>[in]</strong> Waitset from which to get its attached entities. </p></li>
-<li><p><strong>entities</strong> – <strong>[out]</strong> Pre-allocated array to contain the found entities. </p></li>
-<li><p><strong>size</strong> – <strong>[in]</strong> Size of the pre-allocated entities’ list.</p></li>
+<li><p><strong>waitset</strong> – <strong>[in]</strong> Waitset to inspect. </p></li>
+<li><p><strong>entities</strong> – <strong>[out]</strong> Array of entity handles, or NULL. </p></li>
+<li><p><strong>size</strong> – <strong>[in]</strong> Capacity of the array.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Return values<span class="colon">:</span></dt>
-<dd class="field-even"><ul class="simple">
-<li><p><strong>&gt;=0</strong> – Number of children found (can be larger than ‘size’). </p></li>
-<li><p><strong>DDS_RETCODE_ERROR</strong> – An internal error has occurred. </p></li>
-<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – The entities parameter is NULL, while a size is provided. </p></li>
-<li><p><strong>DDS_RETCODE_ILLEGAL_OPERATION</strong> – The operation is invoked on an inappropriate object. </p></li>
-<li><p><strong>DDS_RETCODE_ALREADY_DELETED</strong> – The waitset has already been deleted. </p></li>
-</ul>
-</dd>
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>A dds_return_t with the number of children or an error code.</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The total number of attachments, even if it exceeds <code class="docutils literal notranslate"><span class="pre">size</span></code>, or a negative error code. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -235,44 +230,28 @@
 <dl class="c function">
 <dt class="sig sig-object c" id="c.dds_waitset_attach">
 <span class="target" id="group__waitset_1ga2de9a61e1569c3bb4931ed882738b7ba"></span><span class="n"><span class="pre">dds_return_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_waitset_attach</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">waitset</span></span>, <a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">entity</span></span>, <a class="reference internal" href="#c.dds_attach_t" title="dds_attach_t"><span class="n"><span class="pre">dds_attach_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">x</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_waitset_attach" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>This operation attaches an Entity to the WaitSet.</p>
-<p>This operation attaches an Entity to the WaitSet. The <a class="reference internal" href="#group__waitset_1gae4748b6fd6f3eb86f66b890f69feead4"><span class="std std-ref">dds_waitset_wait()</span></a> will block when none of the attached entities are triggered. ‘Triggered’ (<a class="reference internal" href="entity.html#group__entity_1ga471b8ec0d763d88a0e4fd18502bc0bf7"><span class="std std-ref">dds_triggered()</span></a>) doesn’t mean the same for every entity: </p>
-<p><ul class="simple">
-<li><p>Reader/Writer/Publisher/Subscriber/Topic/Participant<ul>
-<li><p>These are triggered when their status changed.</p></li>
-</ul>
-</p></li>
-<li><p>WaitSet<ul>
-<li><p>Triggered when trigger value was set to true by the application. It stays triggered until application sets the trigger value to false (<a class="reference internal" href="#group__waitset_1gac85a4dd23c10b19dc9fa9b7e99f2d109"><span class="std std-ref">dds_waitset_set_trigger()</span></a>). This can be used to wake up an waitset for different reasons (f.i. termination) than the ‘normal’ status change (like new data).</p></li>
-</ul>
-</p></li>
-<li><p>ReadCondition/QueryCondition<ul>
-<li><p>Triggered when data is available on the related Reader that matches the Condition.</p></li>
-</ul>
-</p></li>
-</ul>
+<dd><p>Attach an entity and its application-supplied value to a waitset.</p>
+<p>The entity must be the owner of the waitset or a descendant of that owner. A waitset can be attached to itself. An entity may be attached to multiple waitsets, once per waitset. </p>
+<p>A read or query condition triggers while matching samples are available. A guard condition or waitset triggers while its application-controlled trigger value is true. Other entities trigger when an enabled status is set.</p>
+<p><div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="entity.html#group__entity_1entity_handle_errors"><span class="std std-ref">Entity handle errors</span></a> for errors looking up either <a class="reference internal" href="entity.html#group__entity"><span class="std std-ref">(Entities)</span></a>. </p>
+</div>
 </p>
-<p>Multiple entities can be attached to a single waitset. A particular entity can be attached to multiple waitsets. However, a particular entity can not be attached to a particular waitset multiple times.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>waitset</strong> – <strong>[in]</strong> The waitset to attach the given entity to. </p></li>
-<li><p><strong>entity</strong> – <strong>[in]</strong> The entity to attach. </p></li>
-<li><p><strong>x</strong> – <strong>[in]</strong> Blob that will be supplied when the waitset wait is triggered by the given entity.</p></li>
+<li><p><strong>waitset</strong> – <strong>[in]</strong> Waitset to observe the entity. </p></li>
+<li><p><strong>entity</strong> – <strong>[in]</strong> Entity to attach. </p></li>
+<li><p><strong>x</strong> – <strong>[in]</strong> Value returned by a wait on this waitset when the entity triggers.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return values<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><strong>DDS_RETCODE_OK</strong> – Entity attached. </p></li>
-<li><p><strong>DDS_RETCODE_ERROR</strong> – An internal error has occurred. </p></li>
-<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – The given waitset or entity are not valid. </p></li>
-<li><p><strong>DDS_RETCODE_ILLEGAL_OPERATION</strong> – The operation is invoked on an inappropriate object. </p></li>
-<li><p><strong>DDS_RETCODE_ALREADY_DELETED</strong> – The waitset has already been deleted. </p></li>
-<li><p><strong>DDS_RETCODE_PRECONDITION_NOT_MET</strong> – The entity was already attached. </p></li>
+<li><p><strong>DDS_RETCODE_OK</strong> – The entity was attached. </p></li>
+<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – The entity is outside the owner’s scope. </p></li>
+<li><p><strong>DDS_RETCODE_PRECONDITION_NOT_MET</strong> – The entity is already attached. </p></li>
 </ul>
-</dd>
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>A dds_return_t indicating success or failure.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -280,26 +259,24 @@
 <dl class="c function">
 <dt class="sig sig-object c" id="c.dds_waitset_detach">
 <span class="target" id="group__waitset_1ga8bd29f7b6db7f3fc53d93aabe2970885"></span><span class="n"><span class="pre">dds_return_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_waitset_detach</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">waitset</span></span>, <a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">entity</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_waitset_detach" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>This operation detaches an Entity from the WaitSet. </p>
+<dd><p>Detach an entity from a waitset. </p>
+<p><div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="entity.html#group__entity_1entity_handle_errors"><span class="std std-ref">Entity handle errors</span></a> for errors looking up either <a class="reference internal" href="entity.html#group__entity"><span class="std std-ref">(Entities)</span></a>. </p>
+</div>
+</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>waitset</strong> – <strong>[in]</strong> The waitset to detach the given entity from. </p></li>
-<li><p><strong>entity</strong> – <strong>[in]</strong> The entity to detach.</p></li>
+<li><p><strong>waitset</strong> – <strong>[in]</strong> Waitset observing the entity. </p></li>
+<li><p><strong>entity</strong> – <strong>[in]</strong> Entity to detach.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return values<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><strong>DDS_RETCODE_OK</strong> – Entity detached. </p></li>
-<li><p><strong>DDS_RETCODE_ERROR</strong> – An internal error has occurred. </p></li>
-<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – The given waitset or entity are not valid. </p></li>
-<li><p><strong>DDS_RETCODE_ILLEGAL_OPERATION</strong> – The operation is invoked on an inappropriate object. </p></li>
-<li><p><strong>DDS_RETCODE_ALREADY_DELETED</strong> – The waitset has already been deleted. </p></li>
-<li><p><strong>DDS_RETCODE_PRECONDITION_NOT_MET</strong> – The entity is not attached. </p></li>
+<li><p><strong>DDS_RETCODE_OK</strong> – The entity was detached. </p></li>
+<li><p><strong>DDS_RETCODE_PRECONDITION_NOT_MET</strong> – The entity is not attached to this waitset. </p></li>
 </ul>
-</dd>
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>A dds_return_t indicating success or failure.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -307,28 +284,22 @@
 <dl class="c function">
 <dt class="sig sig-object c" id="c.dds_waitset_set_trigger">
 <span class="target" id="group__waitset_1gac85a4dd23c10b19dc9fa9b7e99f2d109"></span><span class="n"><span class="pre">dds_return_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_waitset_set_trigger</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">waitset</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n"><span class="pre">trigger</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_waitset_set_trigger" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>Sets the trigger_value associated with a waitset.</p>
-<p>When the waitset is attached to itself and the trigger value is set to ‘true’, then the waitset will wake up just like with an other status change of the attached entities. </p>
-<p>This can be used to forcefully wake up a waitset, for instance when the application wants to shut down. So, when the trigger value is true, the waitset will wake up or not wait at all.</p>
-<p>The trigger value will remain true until the application sets it false again deliberately.</p>
+<dd><p>Set the trigger value of the waitset itself.</p>
+<p>Setting the trigger to true wakes waitsets observing this waitset, including the waitset itself if it is self-attached. The value persists until reset by the application. </p>
+<p><div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="entity.html#group__entity_1entity_handle_errors"><span class="std std-ref">Entity handle errors</span></a> for errors looking up the <a class="reference internal" href="#group__waitset"><span class="std std-ref">(WaitSet)</span></a>. </p>
+</div>
+</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>waitset</strong> – <strong>[in]</strong> The waitset to set the trigger value on. </p></li>
-<li><p><strong>trigger</strong> – <strong>[in]</strong> The trigger value to set.</p></li>
+<li><p><strong>waitset</strong> – <strong>[in]</strong> Waitset whose trigger value to set. </p></li>
+<li><p><strong>trigger</strong> – <strong>[in]</strong> New trigger value.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return values<span class="colon">:</span></dt>
-<dd class="field-even"><ul class="simple">
-<li><p><strong>DDS_RETCODE_OK</strong> – Trigger value set. </p></li>
-<li><p><strong>DDS_RETCODE_ERROR</strong> – An internal error has occurred. </p></li>
-<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – The given waitset is not valid. </p></li>
-<li><p><strong>DDS_RETCODE_ILLEGAL_OPERATION</strong> – The operation is invoked on an inappropriate object. </p></li>
-<li><p><strong>DDS_RETCODE_ALREADY_DELETED</strong> – The waitset has already been deleted. </p></li>
-</ul>
-</dd>
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>A dds_return_t indicating success or failure.</p>
+<dd class="field-even"><p><strong>DDS_RETCODE_OK</strong> – The trigger value was set. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -336,50 +307,31 @@
 <dl class="c function">
 <dt class="sig sig-object c" id="c.dds_waitset_wait">
 <span class="target" id="group__waitset_1gae4748b6fd6f3eb86f66b890f69feead4"></span><span class="n"><span class="pre">dds_return_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_waitset_wait</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">waitset</span></span>, <a class="reference internal" href="#c.dds_attach_t" title="dds_attach_t"><span class="n"><span class="pre">dds_attach_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">xs</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n"><span class="pre">nxs</span></span>, <span class="n"><span class="pre">dds_duration_t</span></span><span class="w"> </span><span class="n"><span class="pre">reltimeout</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_waitset_wait" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>This operation allows an application thread to wait for the a status change or other trigger on (one of) the entities that are attached to the WaitSet.</p>
-<p>The <a class="reference internal" href="#group__waitset_1gae4748b6fd6f3eb86f66b890f69feead4"><span class="std std-ref">dds_waitset_wait()</span></a> operation blocks until the some of the attached entities have triggered or “reltimeout” has elapsed. ‘Triggered’ (<a class="reference internal" href="entity.html#group__entity_1ga471b8ec0d763d88a0e4fd18502bc0bf7"><span class="std std-ref">dds_triggered()</span></a>) doesn’t mean the same for every entity: </p>
-<p><ul class="simple">
-<li><p>Reader/Writer/Publisher/Subscriber/Topic/Participant<ul>
-<li><p>These are triggered when their status changed.</p></li>
-</ul>
-</p></li>
-<li><p>WaitSet<ul>
-<li><p>Triggered when trigger value was set to true by the application. It stays triggered until application sets the trigger value to false (<a class="reference internal" href="#group__waitset_1gac85a4dd23c10b19dc9fa9b7e99f2d109"><span class="std std-ref">dds_waitset_set_trigger()</span></a>). This can be used to wake up an waitset for different reasons (f.i. termination) than the ‘normal’ status change (like new data).</p></li>
-</ul>
-</p></li>
-<li><p>ReadCondition/QueryCondition<ul>
-<li><p>Triggered when data is available on the related Reader that matches the Condition.</p></li>
-</ul>
-</p></li>
-</ul>
+<dd><p>Wait for attached entities to trigger, with a relative timeout.</p>
+<p>An empty waitset returns zero immediately. Detaching the last entity or deleting the waitset can also wake a blocked call with a count of zero. Multiple threads may wait independently. Waiting leaves the triggers set. </p>
+<p>If more than <code class="docutils literal notranslate"><span class="pre">nxs</span></code> entities trigger, the call fills the supplied array with the attachment values of <code class="docutils literal notranslate"><span class="pre">nxs</span></code> arbitrarily selected triggered entities. Otherwise it writes all triggered entities’ attachment values and leaves any remaining slots unchanged. Pass a null array and zero capacity to obtain just the count.</p>
+<p><div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="entity.html#group__entity_1entity_handle_errors"><span class="std std-ref">Entity handle errors</span></a> for errors looking up the <a class="reference internal" href="#group__waitset"><span class="std std-ref">(WaitSet)</span></a>. </p>
+</div>
 </p>
-<p>This functions takes a pre-allocated list to put the “xs” blobs in (that were provided during the attach of the related entities) and will return the number of triggered entities. It is possible that the given size of the list is not the same as the number of triggered entities. If less entities were triggered, then the last few entries in the list are untouched. When more entities are triggered, then only ‘size’ number of entries are inserted into the list, but still the complete count of the triggered entities is returned. Which “xs” blobs are returned in the latter case is undefined.</p>
-<p>In case of a time out, the return value is 0.</p>
-<p>Deleting the waitset while the application is blocked results in an error code (i.e. &lt; 0) returned by “wait”.</p>
-<p>Multiple threads may block on a single waitset at the same time; the calls are entirely independent.</p>
-<p>An empty waitset never triggers (i.e., dds_waitset_wait on an empty waitset is essentially equivalent to a sleep).</p>
-<p>The “dds_waitset_wait_until” operation is the same as the “dds_waitset_wait” except that it takes an absolute timeout.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>waitset</strong> – <strong>[in]</strong> The waitset to set the trigger value on. </p></li>
-<li><p><strong>xs</strong> – <strong>[out]</strong> Pre-allocated list to store the ‘blobs’ that were provided during the attach of the triggered entities. </p></li>
-<li><p><strong>nxs</strong> – <strong>[in]</strong> The size of the pre-allocated blobs list. </p></li>
-<li><p><strong>reltimeout</strong> – <strong>[in]</strong> Relative timeout</p></li>
+<li><p><strong>waitset</strong> – <strong>[in]</strong> Waitset to wait on. </p></li>
+<li><p><strong>xs</strong> – <strong>[out]</strong> Array for the values supplied to <a class="reference internal" href="#group__waitset_1ga2de9a61e1569c3bb4931ed882738b7ba"><span class="std std-ref">dds_waitset_attach</span></a>. </p></li>
+<li><p><strong>nxs</strong> – <strong>[in]</strong> Capacity of the array. </p></li>
+<li><p><strong>reltimeout</strong> – <strong>[in]</strong> Maximum duration in nanoseconds. Use zero to poll or <code class="docutils literal notranslate"><span class="pre">DDS_INFINITY</span></code> to wait indefinitely.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return values<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><strong>&gt;0</strong> – Number of entities triggered. </p></li>
-<li><p><strong>0</strong> – Time out (no entities were triggered). </p></li>
-<li><p><strong>DDS_RETCODE_ERROR</strong> – An internal error has occurred. </p></li>
-<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – The given waitset is not valid. </p></li>
-<li><p><strong>DDS_RETCODE_ILLEGAL_OPERATION</strong> – The operation is invoked on an inappropriate object. </p></li>
-<li><p><strong>DDS_RETCODE_ALREADY_DELETED</strong> – The waitset has already been deleted. </p></li>
+<li><p><strong>0</strong> – No entities triggered before the wait ended. </p></li>
+<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – The array and capacity do not agree, or the duration is negative. </p></li>
 </ul>
 </dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>A dds_return_t with the number of entities triggered or an error code</p>
+<dd class="field-odd"><p>The total number of triggered entities, or a negative error code. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -387,51 +339,31 @@
 <dl class="c function">
 <dt class="sig sig-object c" id="c.dds_waitset_wait_until">
 <span class="target" id="group__waitset_1ga4db0893598b351975f481a4eaebcee94"></span><span class="n"><span class="pre">dds_return_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_waitset_wait_until</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">waitset</span></span>, <a class="reference internal" href="#c.dds_attach_t" title="dds_attach_t"><span class="n"><span class="pre">dds_attach_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">xs</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n"><span class="pre">nxs</span></span>, <span class="n"><span class="pre">dds_time_t</span></span><span class="w"> </span><span class="n"><span class="pre">abstimeout</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_waitset_wait_until" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>This operation allows an application thread to wait for the a status change or other trigger on (one of) the entities that are attached to the WaitSet.</p>
-<p>The <a class="reference internal" href="#group__waitset_1gae4748b6fd6f3eb86f66b890f69feead4"><span class="std std-ref">dds_waitset_wait()</span></a> operation blocks until the some of the attached entities have triggered or “abstimeout” has been reached. ‘Triggered’ (<a class="reference internal" href="entity.html#group__entity_1ga471b8ec0d763d88a0e4fd18502bc0bf7"><span class="std std-ref">dds_triggered()</span></a>) doesn’t mean the same for every entity: </p>
-<p><ul class="simple">
-<li><p>Reader/Writer/Publisher/Subscriber/Topic/Participant<ul>
-<li><p>These are triggered when their status changed.</p></li>
-</ul>
-</p></li>
-<li><p>WaitSet<ul>
-<li><p>Triggered when trigger value was set to true by the application. It stays triggered until application sets the trigger value to false (<a class="reference internal" href="#group__waitset_1gac85a4dd23c10b19dc9fa9b7e99f2d109"><span class="std std-ref">dds_waitset_set_trigger()</span></a>). This can be used to wake up an waitset for different reasons (f.i. termination) than the ‘normal’ status change (like new data).</p></li>
-</ul>
-</p></li>
-<li><p>ReadCondition/QueryCondition<ul>
-<li><p>Triggered when data is available on the related Reader that matches the Condition.</p></li>
-</ul>
-</p></li>
-</ul>
+<dd><p>Wait for attached entities to trigger, with an absolute deadline.</p>
+<p>An empty waitset returns zero immediately. Detaching the last entity or deleting the waitset can also wake a blocked call with a count of zero. Multiple threads may wait independently. Waiting leaves the triggers set. </p>
+<p>If more than <code class="docutils literal notranslate"><span class="pre">nxs</span></code> entities trigger, the call fills the supplied array with the attachment values of <code class="docutils literal notranslate"><span class="pre">nxs</span></code> arbitrarily selected triggered entities. Otherwise it writes all triggered entities’ attachment values and leaves any remaining slots unchanged. Pass a null array and zero capacity to obtain just the count.</p>
+<p><div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="entity.html#group__entity_1entity_handle_errors"><span class="std std-ref">Entity handle errors</span></a> for errors looking up the <a class="reference internal" href="#group__waitset"><span class="std std-ref">(WaitSet)</span></a>. </p>
+</div>
 </p>
-<p>This functions takes a pre-allocated list to put the “xs” blobs in (that were provided during the attach of the related entities) and will return the number of triggered entities. It is possible that the given size of the list is not the same as the number of triggered entities. If less entities were triggered, then the last few entries in the list are untouched. When more entities are triggered, then only ‘size’ number of entries are inserted into the list, but still the complete count of the triggered entities is returned. Which “xs” blobs are returned in the latter case is undefined.</p>
-<p>In case of a time out, the return value is 0.</p>
-<p>Deleting the waitset while the application is blocked results in an error code (i.e. &lt; 0) returned by “wait”.</p>
-<p>Multiple threads may block on a single waitset at the same time; the calls are entirely independent.</p>
-<p>An empty waitset never triggers (i.e., dds_waitset_wait on an empty waitset is essentially equivalent to a sleep).</p>
-<p>The “dds_waitset_wait” operation is the same as the “dds_waitset_wait_until” except that it takes an relative timeout.</p>
-<p>The “dds_waitset_wait” operation is the same as the “dds_wait” except that it takes an absolute timeout.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>waitset</strong> – <strong>[in]</strong> The waitset to set the trigger value on. </p></li>
-<li><p><strong>xs</strong> – <strong>[out]</strong> Pre-allocated list to store the ‘blobs’ that were provided during the attach of the triggered entities. </p></li>
-<li><p><strong>nxs</strong> – <strong>[in]</strong> The size of the pre-allocated blobs list. </p></li>
-<li><p><strong>abstimeout</strong> – <strong>[in]</strong> Absolute timeout</p></li>
+<li><p><strong>waitset</strong> – <strong>[in]</strong> Waitset to wait on. </p></li>
+<li><p><strong>xs</strong> – <strong>[out]</strong> Array for the values supplied to <a class="reference internal" href="#group__waitset_1ga2de9a61e1569c3bb4931ed882738b7ba"><span class="std std-ref">dds_waitset_attach</span></a>. </p></li>
+<li><p><strong>nxs</strong> – <strong>[in]</strong> Capacity of the array. </p></li>
+<li><p><strong>abstimeout</strong> – <strong>[in]</strong> Absolute wall-clock time in nanoseconds. A past deadline polls immediately.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return values<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><strong>&gt;0</strong> – Number of entities triggered. </p></li>
-<li><p><strong>0</strong> – Time out (no entities were triggered). </p></li>
-<li><p><strong>DDS_RETCODE_ERROR</strong> – An internal error has occurred. </p></li>
-<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – The given waitset is not valid. </p></li>
-<li><p><strong>DDS_RETCODE_ILLEGAL_OPERATION</strong> – The operation is invoked on an inappropriate object. </p></li>
-<li><p><strong>DDS_RETCODE_ALREADY_DELETED</strong> – The waitset has already been deleted. </p></li>
+<li><p><strong>0</strong> – No entities triggered before the wait ended. </p></li>
+<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – The array and capacity do not agree. </p></li>
 </ul>
 </dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>A dds_return_t with the number of entities triggered or an error code.</p>
+<dd class="field-odd"><p>The total number of triggered entities, or a negative error code. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -450,26 +382,26 @@
 <dl class="c function">
 <dt class="sig sig-object c" id="c.dds_get_mask">
 <span class="target" id="group__condition_1gad2d5146fb5c10c2f0bc4abc50e67f7e0"></span><span class="n"><span class="pre">dds_return_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_get_mask</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">condition</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">mask</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_get_mask" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>Get the mask of a condition.</p>
-<p>This operation returns the mask that was used to create the given condition. </p>
+<dd><p>Get the state mask of a read or query condition.</p>
+<p>The result combines the sample, view and instance state bits selected when the condition was created. Other bits in the creation mask are ignored. </p>
+<p><div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="entity.html#group__entity_1entity_handle_errors"><span class="std std-ref">Entity handle errors</span></a></p>
+</div>
+</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>condition</strong> – <strong>[in]</strong> Read or Query condition that has a mask. </p></li>
-<li><p><strong>mask</strong> – <strong>[out]</strong> Where to store the mask of the condition.</p></li>
+<li><p><strong>condition</strong> – <strong>[in]</strong> Read condition or query condition. </p></li>
+<li><p><strong>mask</strong> – <strong>[out]</strong> Where to store the combined state mask.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return values<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><strong>DDS_RETCODE_OK</strong> – Success (given mask is set). </p></li>
-<li><p><strong>DDS_RETCODE_ERROR</strong> – An internal error has occurred. </p></li>
-<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – The mask arg is NULL. </p></li>
-<li><p><strong>DDS_RETCODE_ILLEGAL_OPERATION</strong> – The operation is invoked on an inappropriate object. </p></li>
-<li><p><strong>DDS_RETCODE_ALREADY_DELETED</strong> – The entity has already been deleted. </p></li>
+<li><p><strong>DDS_RETCODE_OK</strong> – The mask was returned. </p></li>
+<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – The <code class="docutils literal notranslate"><span class="pre">mask</span></code> pointer is NULL. </p></li>
+<li><p><strong>DDS_RETCODE_ILLEGAL_OPERATION</strong> – The entity is not a read or query condition. </p></li>
 </ul>
-</dd>
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>A dds_return_t indicating success or failure.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -573,31 +505,25 @@
 <dl class="c function">
 <dt class="sig sig-object c" id="c.dds_create_readcondition">
 <span class="target" id="group__readcondition_1ga6ad0cb634397fd1b45ba1591c45df6b4"></span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_create_readcondition</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">reader</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">mask</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_create_readcondition" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>Creates a readcondition associated to the given reader.</p>
-<p>The readcondition allows specifying which samples are of interest in a data reader’s history, by means of a mask. The mask is or’d with the flags that are dds_sample_state_t, dds_view_state_t and dds_instance_state_t. </p>
-<p>Based on the mask value set, the readcondition gets triggered when data is available on the reader.</p>
-<p>Waitsets allow waiting for an event on some of any set of entities. This means that the readcondition can be used to wake up a waitset when data is in the reader history with states that matches the given mask.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>The parent reader and every of its associated conditions (whether they are readconditions or queryconditions) share the same resources. This means that one of these entities reads or takes data, the states of the data will change for other entities automatically. For instance, if one reads a sample, then the sample state will become ‘read’ for all associated reader/conditions. Or if one takes a sample, then it’s not available to any other associated reader/condition.</p>
+<dd><p>Create a read condition on a reader.</p>
+<p>The condition triggers while the reader history contains samples that match the state mask. Reads and takes through the reader or any of its conditions affect the same history and can change which conditions trigger. </p>
+<p><div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="entity.html#group__entity_1entity_handle_errors"><span class="std std-ref">Entity handle errors</span></a> for errors looking up the <a class="reference internal" href="sub.html#group__reader"><span class="std std-ref">(Reader)</span></a>. </p>
 </div>
+</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>reader</strong> – <strong>[in]</strong> Reader to associate the condition to. </p></li>
-<li><p><strong>mask</strong> – <strong>[in]</strong> Interest (dds_sample_state_t|dds_view_state_t|dds_instance_state_t).</p></li>
+<li><p><strong>reader</strong> – <strong>[in]</strong> Reader that owns the condition. </p></li>
+<li><p><strong>mask</strong> – <strong>[in]</strong> Bitwise OR of sample, view and instance states. Omitting a state category matches any state in that category. Other bits are ignored.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return values<span class="colon">:</span></dt>
-<dd class="field-even"><ul class="simple">
-<li><p><strong>&gt;0</strong> – A valid condition handle </p></li>
-<li><p><strong>DDS_RETCODE_ERROR</strong> – An internal error has occurred. </p></li>
-<li><p><strong>DDS_RETCODE_ILLEGAL_OPERATION</strong> – The operation is invoked on an inappropriate object. </p></li>
-<li><p><strong>DDS_RETCODE_ALREADY_DELETED</strong> – The entity has already been deleted. </p></li>
-</ul>
+<dd class="field-even"><p><strong>DDS_RETCODE_OUT_OF_RESOURCES</strong> – The reader history could not add the condition. </p>
 </dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>A valid condition handle or an error code.</p>
+<dd class="field-odd"><p>A positive condition handle on success, or a negative error code. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -616,7 +542,16 @@
 <dl class="c type">
 <dt class="sig sig-object c" id="c.dds_querycondition_filter_fn">
 <span class="target" id="group__querycondition_1gaf286c5bb4900583471367f999a30de81"></span><span class="k"><span class="pre">typedef</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dds_querycondition_filter_fn</span></span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">(</span></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">sample</span></span><span class="p"><span class="pre">)</span></span><a class="headerlink" href="#c.dds_querycondition_filter_fn" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>Function signature for a querycondition filter. </p>
+<dd><p>Test whether a sample matches a query condition. </p>
+<p>The reader evaluates the predicate on existing samples when the condition is created and as it processes incoming data. The predicate runs with the reader history locked. Calling DDS functions that access that history can deadlock.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param sample<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Temporary sample in application representation, valid only during the call. Copy any values to be retained. For an invalid-data notification only the key is valid. </p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p>True if the sample matches the query. </p>
+</dd>
+</dl>
 </dd></dl>
 
 </div>
@@ -625,32 +560,26 @@
 <dl class="c function">
 <dt class="sig sig-object c" id="c.dds_create_querycondition">
 <span class="target" id="group__querycondition_1ga5780eb47cbcd107b1b5c8dcadf4baba8"></span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_create_querycondition</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">reader</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">mask</span></span>, <a class="reference internal" href="#c.dds_querycondition_filter_fn" title="dds_querycondition_filter_fn"><span class="n"><span class="pre">dds_querycondition_filter_fn</span></span></a><span class="w"> </span><span class="n"><span class="pre">filter</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_create_querycondition" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>Creates a queryondition associated to the given reader.</p>
-<p>The queryondition allows specifying which samples are of interest in a data reader’s history, by means of a mask and a filter. The mask is or’d with the flags that are dds_sample_state_t, dds_view_state_t and dds_instance_state_t. </p>
-<p>Based on the mask value set and data that matches the filter, the querycondition gets triggered when data is available on the reader.</p>
-<p>Waitsets allow waiting for an event on some of any set of entities. This means that the querycondition can be used to wake up a waitset when data is in the reader history with states that matches the given mask and filter.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>The parent reader and every of its associated conditions (whether they are readconditions or queryconditions) share the same resources. This means that one of these entities reads or takes data, the states of the data will change for other entities automatically. For instance, if one reads a sample, then the sample state will become ‘read’ for all associated reader/conditions. Or if one takes a sample, then it’s not available to any other associated reader/condition.</p>
+<dd><p>Create a query condition on a reader.</p>
+<p>The condition triggers while the reader history contains samples that match the state mask and pass the filter. Reads and takes through the reader or any of its conditions affect the same history and can change which conditions trigger. </p>
+<p><div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="entity.html#group__entity_1entity_handle_errors"><span class="std std-ref">Entity handle errors</span></a> for errors looking up the <a class="reference internal" href="sub.html#group__reader"><span class="std std-ref">(Reader)</span></a>. </p>
 </div>
+</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>reader</strong> – <strong>[in]</strong> Reader to associate the condition to. </p></li>
-<li><p><strong>mask</strong> – <strong>[in]</strong> Interest (dds_sample_state_t|dds_view_state_t|dds_instance_state_t). </p></li>
-<li><p><strong>filter</strong> – <strong>[in]</strong> Callback that the application can use to filter specific samples.</p></li>
+<li><p><strong>reader</strong> – <strong>[in]</strong> Reader that owns the condition. </p></li>
+<li><p><strong>mask</strong> – <strong>[in]</strong> Bitwise OR of sample, view and instance states. Omitting a state category matches any state in that category. Other bits are ignored. </p></li>
+<li><p><strong>filter</strong> – <strong>[in]</strong> Non-null predicate applied to the sample.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return values<span class="colon">:</span></dt>
-<dd class="field-even"><ul class="simple">
-<li><p><strong>&gt;=0</strong> – A valid condition handle. </p></li>
-<li><p><strong>DDS_RETCODE_ERROR</strong> – An internal error has occurred. </p></li>
-<li><p><strong>DDS_RETCODE_ILLEGAL_OPERATION</strong> – The operation is invoked on an inappropriate object. </p></li>
-<li><p><strong>DDS_RETCODE_ALREADY_DELETED</strong> – The entity has already been deleted. </p></li>
-</ul>
+<dd class="field-even"><p><strong>DDS_RETCODE_OUT_OF_RESOURCES</strong> – The reader history could not add the condition. The default reader history supports up to 32 query conditions per reader. </p>
 </dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>A valid condition handle or an error code</p>
+<dd class="field-odd"><p>A positive condition handle on success, or a negative error code. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -669,24 +598,23 @@
 <dl class="c function">
 <dt class="sig sig-object c" id="c.dds_create_guardcondition">
 <span class="target" id="group__guardcondition_1ga9792e31e492d3651fdeac6240aaf6a05"></span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_create_guardcondition</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">owner</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_create_guardcondition" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>Creates a guardcondition.</p>
-<p>Waitsets allow waiting for an event on some of any set of entities. This means that the guardcondition can be used to wake up a waitset when data is in the reader history with states that matches the given mask. </p>
+<dd><p>Create a guard condition.</p>
+<p>The application controls its trigger value. It starts false and retains the value set by <a class="reference internal" href="#group__guardcondition_1gabdbe5fc4b2bd6573a09ceb3512e186ad"><span class="std std-ref">dds_set_guardcondition</span></a> until it is set again or taken. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>owner</strong> – <strong>[in]</strong> Participant on which to create the guardcondition.</p></li>
+<li><p><strong>owner</strong> – <strong>[in]</strong> Participant, domain or <code class="docutils literal notranslate"><span class="pre">DDS_CYCLONEDDS_HANDLE</span></code>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return values<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><strong>&gt;0</strong> – A valid condition handle </p></li>
-<li><p><strong>DDS_RETCODE_ERROR</strong> – An internal error has occurred. </p></li>
-<li><p><strong>DDS_RETCODE_ILLEGAL_OPERATION</strong> – The operation is invoked on an inappropriate object. </p></li>
-<li><p><strong>DDS_RETCODE_ALREADY_DELETED</strong> – The entity has already been deleted. </p></li>
+<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – The owner handle is invalid or has been deleted. </p></li>
+<li><p><strong>DDS_RETCODE_ILLEGAL_OPERATION</strong> – The owner is of an unsupported entity kind. </p></li>
+<li><p><strong>DDS_RETCODE_ERROR</strong> – The library could not be initialized. </p></li>
 </ul>
 </dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>A valid condition handle or an error code.</p>
+<dd class="field-odd"><p>A positive guard condition handle on success, or a negative error code. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -694,21 +622,22 @@
 <dl class="c function">
 <dt class="sig sig-object c" id="c.dds_set_guardcondition">
 <span class="target" id="group__guardcondition_1gabdbe5fc4b2bd6573a09ceb3512e186ad"></span><span class="n"><span class="pre">dds_return_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_set_guardcondition</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">guardcond</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n"><span class="pre">triggered</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_set_guardcondition" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>Sets the trigger status of a guardcondition. </p>
+<dd><p>Set the trigger value of a guard condition.</p>
+<p>The transition from false to true wakes waitsets observing the condition. </p>
+<p><div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="entity.html#group__entity_1entity_handle_errors"><span class="std std-ref">Entity handle errors</span></a> for errors looking up the guard <a class="reference internal" href="#group__condition"><span class="std std-ref">(Conditions)</span></a>. </p>
+</div>
+</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>guardcond</strong> – <strong>[in]</strong> Guard condition to set the trigger status of. </p></li>
-<li><p><strong>triggered</strong> – <strong>[in]</strong> The triggered status to set.</p></li>
+<li><p><strong>guardcond</strong> – <strong>[in]</strong> Guard condition. </p></li>
+<li><p><strong>triggered</strong> – <strong>[in]</strong> New trigger value.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return values<span class="colon">:</span></dt>
-<dd class="field-even"><ul class="simple">
-<li><p><strong>DDS_RETCODE_OK</strong> – Operation successful </p></li>
-<li><p><strong>DDS_RETCODE_ERROR</strong> – An internal error has occurred. </p></li>
-<li><p><strong>DDS_RETCODE_ILLEGAL_OPERATION</strong> – The operation is invoked on an inappropriate object. </p></li>
-<li><p><strong>DDS_RETCODE_ALREADY_DELETED</strong> – The entity has already been deleted. </p></li>
-</ul>
+<dd class="field-even"><p><strong>DDS_RETCODE_OK</strong> – Success. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -716,20 +645,24 @@
 <dl class="c function">
 <dt class="sig sig-object c" id="c.dds_read_guardcondition">
 <span class="target" id="group__guardcondition_1ga01af36a3fcdb29a2c553f072616129e1"></span><span class="n"><span class="pre">dds_return_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_read_guardcondition</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">guardcond</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">triggered</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_read_guardcondition" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>Reads the trigger status of a guardcondition. </p>
+<dd><p>Read the trigger value of a guard condition.</p>
+<p>Reading preserves the trigger value. </p>
+<p><div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="entity.html#group__entity_1entity_handle_errors"><span class="std std-ref">Entity handle errors</span></a> for errors looking up the guard <a class="reference internal" href="#group__condition"><span class="std std-ref">(Conditions)</span></a>. </p>
+</div>
+</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>guardcond</strong> – <strong>[in]</strong> Guard condition to read the trigger status of. </p></li>
-<li><p><strong>triggered</strong> – <strong>[out]</strong> The triggered status read from the guard condition.</p></li>
+<li><p><strong>guardcond</strong> – <strong>[in]</strong> Guard condition. </p></li>
+<li><p><strong>triggered</strong> – <strong>[out]</strong> Receives the trigger value on success. Unchanged on error.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return values<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><strong>DDS_RETCODE_OK</strong> – Operation successful </p></li>
-<li><p><strong>DDS_RETCODE_ERROR</strong> – An internal error has occurred. </p></li>
-<li><p><strong>DDS_RETCODE_ILLEGAL_OPERATION</strong> – The operation is invoked on an inappropriate object. </p></li>
-<li><p><strong>DDS_RETCODE_ALREADY_DELETED</strong> – The entity has already been deleted. </p></li>
+<li><p><strong>DDS_RETCODE_OK</strong> – Success. </p></li>
+<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – <code class="docutils literal notranslate"><span class="pre">triggered</span></code> is null. </p></li>
 </ul>
 </dd>
 </dl>
@@ -738,20 +671,24 @@
 <dl class="c function">
 <dt class="sig sig-object c" id="c.dds_take_guardcondition">
 <span class="target" id="group__guardcondition_1ga2882791b660d4da6cb7f19d46bfd575f"></span><span class="n"><span class="pre">dds_return_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_take_guardcondition</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">guardcond</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">triggered</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_take_guardcondition" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>Reads and resets the trigger status of a guardcondition. </p>
+<dd><p>Read and clear the trigger value of a guard condition.</p>
+<p>The operation atomically exchanges the current trigger value for false. </p>
+<p><div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="entity.html#group__entity_1entity_handle_errors"><span class="std std-ref">Entity handle errors</span></a> for errors looking up the guard <a class="reference internal" href="#group__condition"><span class="std std-ref">(Conditions)</span></a>. </p>
+</div>
+</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>guardcond</strong> – <strong>[in]</strong> Guard condition to read and reset the trigger status of. </p></li>
-<li><p><strong>triggered</strong> – <strong>[out]</strong> The triggered status read from the guard condition.</p></li>
+<li><p><strong>guardcond</strong> – <strong>[in]</strong> Guard condition. </p></li>
+<li><p><strong>triggered</strong> – <strong>[out]</strong> Receives the previous trigger value on success. Unchanged on error.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return values<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><strong>DDS_RETCODE_OK</strong> – Operation successful </p></li>
-<li><p><strong>DDS_RETCODE_ERROR</strong> – An internal error has occurred. </p></li>
-<li><p><strong>DDS_RETCODE_ILLEGAL_OPERATION</strong> – The operation is invoked on an inappropriate object. </p></li>
-<li><p><strong>DDS_RETCODE_ALREADY_DELETED</strong> – The entity has already been deleted. </p></li>
+<li><p><strong>DDS_RETCODE_OK</strong> – Success. </p></li>
+<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – <code class="docutils literal notranslate"><span class="pre">triggered</span></code> is null. </p></li>
 </ul>
 </dd>
 </dl>

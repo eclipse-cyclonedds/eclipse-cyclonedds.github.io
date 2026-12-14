@@ -6,7 +6,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
 
-    <title>Deprecated functionality &#8212; Eclipse Cyclone DDS, 11.0.1</title>
+    <title>Deprecated functionality &#8212; Eclipse Cyclone DDS, 11.1.0</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
     <link rel="stylesheet" type="text/css" href="../_static/basic_mod.css?v=0.7.0-1" />
     <link rel="stylesheet" type="text/css" href="../_static/css/helpers.css" />
@@ -29,7 +29,7 @@
         <p id="toggle_sidebar">
             <a href="#" title="Toggle sidebar">|||</a>
         </p>
-        <h1><a href="../index.html" title="Go to homepage">Eclipse Cyclone DDS, 11.0.1</a></h1>
+        <h1><a href="../index.html" title="Go to homepage">Eclipse Cyclone DDS, 11.1.0</a></h1>
 
         <a id="mode_toggle" href="#" @click.prevent="handleClick" :title="mode">
     <template v-if="mode == 'light'">
@@ -168,35 +168,26 @@
 <dl class="c function">
 <dt class="sig sig-object c" id="c.dds_find_topic_scoped">
 <span class="target" id="group__deprecated_1gad016d6e9e38a6ba24f529781288ae80c"></span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_find_topic_scoped</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="topic.html#c.dds_find_scope_t" title="dds_find_scope_t"><span class="n"><span class="pre">dds_find_scope_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">scope</span></span>, <a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">participant</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span>, <span class="n"><span class="pre">dds_duration_t</span></span><span class="w"> </span><span class="n"><span class="pre">timeout</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_find_topic_scoped" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p><dl>
+<dd><p>Find a topic by name. </p>
+<p><dl>
 <dt class="sig sig-object cpp">
 <em><span class="pre">Deprecated:</span></em></dt>
-<dd><p>Finds a locally created or discovered remote topic by topic name</p>
-<p>Use <a class="reference internal" href="topic.html#group__topic_1gad4edcf5979d832c2e9a0276c32d3499e"><span class="std std-ref">dds_find_topic</span></a> instead.</p>
+<dd><p>Use <a class="reference internal" href="topic.html#group__topic_1gad4edcf5979d832c2e9a0276c32d3499e"><span class="std std-ref">dds_find_topic</span></a> with NULL type information.</p>
 </dd></dl>
 
 </p>
-<p>Finds a locally created topic or a discovered remote topic based on the topic name. In case the topic is not found, this function will wait for the topic to become available until the provided time out.</p>
-<p>In case multiple (discovered) topics exist with the provided name, this function will return randomly one of these topic. The caller can decide to read DCPSTopic data and select one of the topic definitions to create the topic.</p>
-<p>The returned topic should be released with dds_delete.</p>
+<p>Equivalent to calling <a class="reference internal" href="topic.html#group__topic_1gad4edcf5979d832c2e9a0276c32d3499e"><span class="std std-ref">dds_find_topic</span></a> with the same scope, participant, name and timeout, and NULL for the type information. It has the same return codes and transfers the same ownership of the returned topic handle.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>scope</strong> – <strong>[in]</strong> The scope used to find the topic </p></li>
-<li><p><strong>participant</strong> – <strong>[in]</strong> The handle of the participant the found topic will be created in </p></li>
-<li><p><strong>name</strong> – <strong>[in]</strong> The name of the topic to find. </p></li>
-<li><p><strong>timeout</strong> – <strong>[in]</strong> The timeout for waiting for the topic to become available</p></li>
+<li><p><strong>scope</strong> – <strong>[in]</strong> Participant, local-domain or global search scope. </p></li>
+<li><p><strong>participant</strong> – <strong>[in]</strong> Participant in which to create the found topic. </p></li>
+<li><p><strong>name</strong> – <strong>[in]</strong> Name of the topic to find. </p></li>
+<li><p><strong>timeout</strong> – <strong>[in]</strong> Maximum duration to wait, or zero to poll.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Return values<span class="colon">:</span></dt>
-<dd class="field-even"><ul class="simple">
-<li><p><strong>&gt;0</strong> – A valid topic handle. </p></li>
-<li><p><strong>0</strong> – No topic of this name existed yet </p></li>
-<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – Participant handle or scope invalid </p></li>
-</ul>
-</dd>
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>A valid topic handle or an error code.</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A new topic handle, zero for a poll with no match, or a negative error code as described by <a class="reference internal" href="topic.html#group__topic_1gad4edcf5979d832c2e9a0276c32d3499e"><span class="std std-ref">dds_find_topic</span></a>. </p>
 </dd>
 </dl>
 </dd></dl>
