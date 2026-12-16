@@ -6,7 +6,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
 
-    <title>Maven: runtime and IDL compiler &#8212; Cyclone DDS: Java API, 11.1.0</title>
+    <title>Maven: runtime and IDL compiler &#8212; Cyclone DDS: Java API, 11.1.1</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
     <link rel="stylesheet" type="text/css" href="_static/basic_mod.css?v=0.7.0-1" />
     <link rel="stylesheet" type="text/css" href="_static/css/helpers.css" />
@@ -29,7 +29,7 @@
         <p id="toggle_sidebar">
             <a href="#" title="Toggle sidebar">|||</a>
         </p>
-        <h1><a href="index.html" title="Go to homepage">Cyclone DDS: Java API, 11.1.0</a></h1>
+        <h1><a href="index.html" title="Go to homepage">Cyclone DDS: Java API, 11.1.1</a></h1>
 
         <a id="mode_toggle" href="#" @click.prevent="handleClick" :title="mode">
     <template v-if="mode == 'light'">
@@ -144,7 +144,7 @@
             
   <section id="maven-runtime-and-idl-compiler">
 <h1>Maven: runtime and IDL compiler<a class="headerlink" href="#maven-runtime-and-idl-compiler" title="Permalink to this heading">¶</a></h1>
-<p>The distribution has two JAR artifacts, both version <code class="docutils literal notranslate"><span class="pre">11.1.0</span></code> in Maven group
+<p>The distribution has two JAR artifacts, both version <code class="docutils literal notranslate"><span class="pre">11.1.1</span></code> in Maven group
 <code class="docutils literal notranslate"><span class="pre">org.eclipse.cyclonedds</span></code>:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">org.eclipse.cyclonedds</span></code>: Java API, provider, DDS core and JNI runtime libraries.</p></li>
@@ -171,7 +171,7 @@ containing them.</p>
 <p>Declare the runtime as a dependency and the compiler as a build tool:</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;properties&gt;</span>
 <span class="w">  </span><span class="nt">&lt;maven.compiler.release&gt;</span>17<span class="nt">&lt;/maven.compiler.release&gt;</span>
-<span class="w">  </span><span class="nt">&lt;cyclonedds.version&gt;</span>11.1.0<span class="nt">&lt;/cyclonedds.version&gt;</span>
+<span class="w">  </span><span class="nt">&lt;cyclonedds.version&gt;</span>11.1.1<span class="nt">&lt;/cyclonedds.version&gt;</span>
 <span class="nt">&lt;/properties&gt;</span>
 <span class="nt">&lt;dependencies&gt;</span>
 <span class="w">  </span><span class="nt">&lt;dependency&gt;</span>
@@ -208,13 +208,13 @@ are needed in the POM. The complete example is in <code class="docutils literal 
 </section>
 <section id="what-is-in-each-file">
 <h2>What is in each file<a class="headerlink" href="#what-is-in-each-file" title="Permalink to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">org.eclipse.cyclonedds-11.1.0.jar</span></code> contains only the Java/runtime components
+<p><code class="docutils literal notranslate"><span class="pre">org.eclipse.cyclonedds-11.1.1.jar</span></code> contains only the Java/runtime components
 needed by applications. At runtime include this JAR and the application classes;
 Maven and the compiler are not needed.</p>
-<p><code class="docutils literal notranslate"><span class="pre">org.eclipse.cyclonedds.idlc-11.1.0.jar</span></code> contains the CLI, compilers and their
+<p><code class="docutils literal notranslate"><span class="pre">org.eclipse.cyclonedds.idlc-11.1.1.jar</span></code> contains the CLI, compilers and their
 native dependencies. Its Maven APIs are declared <code class="docutils literal notranslate"><span class="pre">provided</span></code>; they are supplied
 by Maven and are not bundled. The CLI can run without Maven libraries:</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>java<span class="w"> </span>-jar<span class="w"> </span>org.eclipse.cyclonedds.idlc-11.1.0.jar<span class="w"> </span>-o<span class="w"> </span>generated<span class="w"> </span>Message.idl
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>java<span class="w"> </span>-jar<span class="w"> </span>org.eclipse.cyclonedds.idlc-11.1.1.jar<span class="w"> </span>-o<span class="w"> </span>generated<span class="w"> </span>Message.idl
 </pre></div>
 </div>
 <p>The launcher chooses the host’s Java backend and forwards <code class="docutils literal notranslate"><span class="pre">idlc</span></code> options.
@@ -282,21 +282,21 @@ and is their shared parent POM (<code class="docutils literal notranslate"><span
 published as a POM, not as a third JAR.</p>
 <p>A CMake build creates two distribution JARs:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">org.eclipse.cyclonedds-11.1.0.jar</span></code>: runtime.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">org.eclipse.cyclonedds.idlc-11.1.0.jar</span></code>: compiler toolchain.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">org.eclipse.cyclonedds-11.1.1.jar</span></code>: runtime.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">org.eclipse.cyclonedds.idlc-11.1.1.jar</span></code>: compiler toolchain.</p></li>
 </ul>
 <p>The per-platform files with <code class="docutils literal notranslate"><span class="pre">-&lt;platform&gt;</span></code> suffixes are intermediate assembly
 inputs. <code class="docutils literal notranslate"><span class="pre">UNIVERSAL_BUNDLE_INPUTS</span></code> accepts additional intermediate JARs;
 <code class="docutils literal notranslate"><span class="pre">UNIVERSAL_REQUIRED_PLATFORMS</span></code> lists mandatory platforms and defaults to the
 local host. The assembler emits each kind separately:</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>java<span class="w"> </span>-cp<span class="w"> </span>org.eclipse.cyclonedds.idlc-11.1.0-linux-x86_64.jar<span class="w"> </span><span class="se">\</span>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>java<span class="w"> </span>-cp<span class="w"> </span>org.eclipse.cyclonedds.idlc-11.1.1-linux-x86_64.jar<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>org.eclipse.cyclonedds.idlc.UniversalJar<span class="w"> </span>--kind<span class="w"> </span>runtime<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--output<span class="w"> </span>org.eclipse.cyclonedds-11.1.0.jar<span class="w"> </span>--version<span class="w"> </span><span class="m">11</span>.1.0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output<span class="w"> </span>org.eclipse.cyclonedds-11.1.1.jar<span class="w"> </span>--version<span class="w"> </span><span class="m">11</span>.1.1<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--platforms<span class="w"> </span>linux-x86_64,linux-aarch64,macos-aarch64,windows-x86_64,windows-aarch64<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--input-dir<span class="w"> </span>platform-builds
 </pre></div>
 </div>
-<p>Use <code class="docutils literal notranslate"><span class="pre">--kind</span> <span class="pre">compiler</span></code> and output <code class="docutils literal notranslate"><span class="pre">org.eclipse.cyclonedds.idlc-11.1.0.jar</span></code> for
+<p>Use <code class="docutils literal notranslate"><span class="pre">--kind</span> <span class="pre">compiler</span></code> and output <code class="docutils literal notranslate"><span class="pre">org.eclipse.cyclonedds.idlc-11.1.1.jar</span></code> for
 the compiler package. Inputs are checked for versions, checksums, conflicts and
 required platforms. Compiler classes/resources in a runtime package, and runtime
 classes/resources in a compiler package, are rejected. ZIP order/timestamps are
@@ -307,8 +307,8 @@ normalized; reversed input order produces identical output bytes.</p>
 </div>
 <p>The equivalent explicit invocation is:</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>mvn<span class="w"> </span>-f<span class="w"> </span>maven/pom.xml<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-Dcyclonedds.runtime.jar<span class="o">=</span><span class="s2">&quot;</span><span class="nv">$PWD</span><span class="s2">/build/org.eclipse.cyclonedds-11.1.0.jar&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-Dcyclonedds.idlc.jar<span class="o">=</span><span class="s2">&quot;</span><span class="nv">$PWD</span><span class="s2">/build/org.eclipse.cyclonedds.idlc-11.1.0.jar&quot;</span><span class="w"> </span>install
+<span class="w">  </span>-Dcyclonedds.runtime.jar<span class="o">=</span><span class="s2">&quot;</span><span class="nv">$PWD</span><span class="s2">/build/org.eclipse.cyclonedds-11.1.1.jar&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-Dcyclonedds.idlc.jar<span class="o">=</span><span class="s2">&quot;</span><span class="nv">$PWD</span><span class="s2">/build/org.eclipse.cyclonedds.idlc-11.1.1.jar&quot;</span><span class="w"> </span>install
 </pre></div>
 </div>
 <p>Maven packages the runtime as the main runtime artifact and adds compiler
@@ -327,7 +327,7 @@ before tagging.</p>
 </section>
 <section id="publishing-a-release">
 <h2>Publishing a release<a class="headerlink" href="#publishing-a-release" title="Permalink to this heading">¶</a></h2>
-<p>The Java <code class="docutils literal notranslate"><span class="pre">11.1.0</span></code> release requires the matching Cyclone DDS core <code class="docutils literal notranslate"><span class="pre">11.1.0</span></code>
+<p>The Java <code class="docutils literal notranslate"><span class="pre">11.1.1</span></code> release requires the matching Cyclone DDS core <code class="docutils literal notranslate"><span class="pre">11.1.1</span></code>
 release. Core <code class="docutils literal notranslate"><span class="pre">11.0.1</span></code> lacks the CDR, next-instance collector and IDL APIs used
 by this binding, and lacks native Windows ARM64 stacktrace support. Release
 builds use the unmodified matching core tag on every platform.</p>
@@ -336,7 +336,7 @@ on pushed tags matching <code class="docutils literal notranslate"><span class="
 <code class="docutils literal notranslate"><span class="pre">universal.yml</span></code> workflow for the normal platform builds and tests,
 then automatically publishes to Maven Central after all five universal-JAR host
 checks pass. The existing version check requires <code class="docutils literal notranslate"><span class="pre">X.Y.Z</span></code> (for example
-<code class="docutils literal notranslate"><span class="pre">11.1.0</span></code>), without a suffix or snapshot. The tag version must match the
+<code class="docutils literal notranslate"><span class="pre">11.1.1</span></code>), without a suffix or snapshot. The tag version must match the
 root POM, parent POM, compiler parent version and CMake project version. The C
 repository must contain the <strong>exact same tag</strong>. Tags with a <code class="docutils literal notranslate"><span class="pre">v</span></code> prefix are rejected.
 Pull requests, branch pushes and manual workflow runs never publish.</p>
@@ -384,10 +384,10 @@ GPG signer selects <code class="docutils literal notranslate"><span class="pre">
 <code class="docutils literal notranslate"><span class="pre">central</span></code> server in <code class="docutils literal notranslate"><span class="pre">.github/maven-settings.xml</span></code>. Secrets are used only in the
 publication job, after the reusable build succeeds. No extra GitHub token
 permission is required beyond <code class="docutils literal notranslate"><span class="pre">contents:</span> <span class="pre">read</span></code>.</p>
-<p>For example, after all versions are updated to <code class="docutils literal notranslate"><span class="pre">11.1.0</span></code> and the C repository
-has <code class="docutils literal notranslate"><span class="pre">11.1.0</span></code>, push the Java release tag:</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span><span class="m">11</span>.1.0<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;Cyclone DDS Java 11.1.0&quot;</span>
-git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span><span class="m">11</span>.1.0
+<p>For example, after all versions are updated to <code class="docutils literal notranslate"><span class="pre">11.1.1</span></code> and the C repository
+has <code class="docutils literal notranslate"><span class="pre">11.1.1</span></code>, push the Java release tag:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span><span class="m">11</span>.1.1<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;Cyclone DDS Java 11.1.1&quot;</span>
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span><span class="m">11</span>.1.1
 </pre></div>
 </div>
 <p>Local deployment dry run (requires an imported GPG signing key and
