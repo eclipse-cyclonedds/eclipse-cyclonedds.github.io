@@ -1,0 +1,30 @@
+{% set page = "deep-dives" %}
+{% set title = "Eclipse Cyclone DDS - Deep Dives" %}
+{% extends "_base.html" %}
+
+{# Layout for content/deep-dives.md. The Markdown HTML is reused verbatim; each "###" topic heading
+   starts a numbered card. Anything before the first topic stays in the intro, so no text is dropped. #}
+
+{% block head %}
+{{ super() }}
+<link rel="stylesheet" href="/css/pygments.css">
+<link rel="stylesheet" href="/css/markdown.css">
+<link rel="stylesheet" href="/css/deep-dives.css">
+{% endblock head %}
+
+{% block content %}
+{% set sections = content.html.split('<h4 ') %}
+<main class="deep-dives-page">
+  <header class="deep-dives-intro deep-dives-container">
+    {{ sections[0] | safe }}
+  </header>
+  <div class="deep-dives-topics deep-dives-container">
+    {% for section in sections[1:] -%}
+    <section class="deep-dive-topic">
+      <span class="deep-dive-number" aria-hidden="true">{{ '%02d' | format(loop.index) }}</span>
+      <div class="deep-dive-content">{{ ('<h4 ' + section) | safe }}</div>
+    </section>
+    {% endfor -%}
+  </div>
+</main>
+{% endblock content %}
