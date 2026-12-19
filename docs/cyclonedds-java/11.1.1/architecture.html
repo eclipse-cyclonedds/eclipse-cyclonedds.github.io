@@ -1,0 +1,546 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+
+    <title>Binding architecture &#8212; Cyclone DDS: Java API, 11.1.1</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="_static/basic_mod.css?v=0.7.0-1" />
+    <link rel="stylesheet" type="text/css" href="_static/css/helpers.css" />
+    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+    <script src="_static/doctools.js"></script>
+    <script src="_static/sphinx_highlight.js"></script>
+    <script src="_static/js/helpers.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <script src="_static/js/petite-vue.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="OMG standards coverage" href="standards.html" />
+    <link rel="prev" title="Comparison with RTI Connext and OpenSplice" href="comparison.html" /> 
+  </head><body>
+
+<div id="top_nav">
+    
+
+    <nav>
+        <p id="toggle_sidebar">
+            <a href="#" title="Toggle sidebar">|||</a>
+        </p>
+        <h1><a href="index.html" title="Go to homepage">Cyclone DDS: Java API, 11.1.1</a></h1>
+
+        <a id="mode_toggle" href="#" @click.prevent="handleClick" :title="mode">
+    <template v-if="mode == 'light'">
+        <svg width="100%" height="100%" viewBox="0 0 79 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"><g id="mode_light"><rect id="Bounds" x="0" y="-0" width="78.623" height="79.049" style="fill:none;"/><circle cx="39.311" cy="39.524" r="15.734" style="fill:#fff;"/><g id="beams"><g id="beam"><path id="beam1" serif:id="beam" d="M44.212,4.901c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.9,2.196 -4.9,4.901l-0,9.614c-0,2.705 2.196,4.901 4.9,4.901c2.705,0 4.901,-2.196 4.901,-4.901l0,-9.614Z" style="fill:#fff;"/></g><g id="beam2" serif:id="beam"><path id="beam3" serif:id="beam" d="M67.48,18.073c1.913,-1.912 1.913,-5.018 0,-6.931c-1.912,-1.912 -5.018,-1.912 -6.931,0l-6.798,6.799c-1.912,1.912 -1.912,5.018 0,6.931c1.913,1.912 5.018,1.912 6.931,-0l6.798,-6.799Z" style="fill:#fff;"/></g><g id="beam4" serif:id="beam"><path id="beam5" serif:id="beam" d="M25.728,61.108c1.912,-1.913 1.912,-5.018 -0,-6.931c-1.913,-1.913 -5.019,-1.913 -6.931,-0l-6.799,6.798c-1.912,1.913 -1.912,5.019 0,6.931c1.913,1.913 5.019,1.913 6.931,0l6.799,-6.798Z" style="fill:#fff;"/></g><g id="beam6" serif:id="beam"><path id="beam7" serif:id="beam" d="M60.682,54.177c-1.913,-1.913 -5.018,-1.913 -6.931,-0c-1.912,1.913 -1.912,5.018 0,6.931l6.798,6.798c1.913,1.913 5.019,1.913 6.931,0c1.913,-1.912 1.913,-5.018 0,-6.931l-6.798,-6.798Z" style="fill:#fff;"/></g><g id="beam8" serif:id="beam"><path id="beam9" serif:id="beam" d="M4.901,34.623c-2.705,0 -4.901,2.196 -4.901,4.901c0,2.705 2.196,4.901 4.901,4.901l9.614,0c2.705,0 4.901,-2.196 4.901,-4.901c0,-2.705 -2.196,-4.901 -4.901,-4.901l-9.614,0Z" style="fill:#fff;"/></g><g id="beam10" serif:id="beam"><path id="beam11" serif:id="beam" d="M44.212,64.534c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.9,2.196 -4.9,4.901l-0,9.614c-0,2.705 2.196,4.901 4.9,4.901c2.705,-0 4.901,-2.196 4.901,-4.901l0,-9.614Z" style="fill:#fff;"/></g><g id="beam12" serif:id="beam"><path id="beam13" serif:id="beam" d="M18.929,11.142c-1.912,-1.912 -5.018,-1.912 -6.931,0c-1.912,1.913 -1.912,5.019 0,6.931l6.799,6.799c1.912,1.912 5.018,1.912 6.931,-0c1.912,-1.913 1.912,-5.019 -0,-6.931l-6.799,-6.799Z" style="fill:#fff;"/></g><g id="beam14" serif:id="beam"><path id="beam15" serif:id="beam" d="M64.108,34.623c-2.705,0 -4.901,2.196 -4.901,4.901c-0,2.705 2.196,4.901 4.901,4.901l9.614,0c2.705,0 4.901,-2.196 4.901,-4.901c-0,-2.705 -2.196,-4.901 -4.901,-4.901l-9.614,0Z" style="fill:#fff;"/></g></g></g></svg>
+    </template>
+
+    <template v-if="mode == 'dark'">
+        <svg width="100%" height="100%" viewBox="0 0 79 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"><g id="mode_dark"><rect id="Bounds" x="0" y="-0" width="78.623" height="79.049" style="fill:none;"/><circle cx="39.311" cy="39.524" r="15.734" style="fill:#fff;"/><g id="beams"><g id="beam"><path id="beam1" serif:id="beam" d="M44.212,14.515c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,0 -4.901,2.196 -4.901,4.901c0,2.705 2.197,4.901 4.901,4.901c2.705,0 4.901,-2.196 4.901,-4.901Z" style="fill:#fff;"/></g><g id="beam2" serif:id="beam"><path id="beam3" serif:id="beam" d="M60.662,24.892c1.902,-1.902 1.902,-4.99 0,-6.892l-0.04,-0.039c-1.901,-1.902 -4.989,-1.902 -6.891,-0c-1.901,1.901 -1.901,4.989 0,6.891l0.04,0.04c1.902,1.901 4.989,1.901 6.891,-0Z" style="fill:#fff;"/></g><g id="beam4" serif:id="beam"><path id="beam5" serif:id="beam" d="M25.732,61.103c1.91,-1.91 1.91,-5.011 0,-6.921l-0.009,-0.01c-1.91,-1.91 -5.012,-1.91 -6.921,-0c-1.91,1.91 -1.91,5.011 -0,6.921l0.01,0.01c1.909,1.91 5.011,1.91 6.92,-0Z" style="fill:#fff;"/></g><g id="beam6" serif:id="beam"><path id="beam7" serif:id="beam" d="M60.672,54.167c-1.907,-1.907 -5.004,-1.907 -6.911,0l-0.02,0.02c-1.907,1.907 -1.907,5.004 0,6.911c1.907,1.907 5.004,1.907 6.911,-0l0.02,-0.02c1.907,-1.907 1.907,-5.004 0,-6.911Z" style="fill:#fff;"/></g><g id="beam8" serif:id="beam"><path id="beam9" serif:id="beam" d="M14.52,34.623c-2.702,0 -4.896,2.194 -4.896,4.896l0,0.01c0,2.702 2.194,4.896 4.896,4.896c2.702,0 4.896,-2.194 4.896,-4.896l-0,-0.01c-0,-2.702 -2.194,-4.896 -4.896,-4.896Z" style="fill:#fff;"/></g><g id="beam10" serif:id="beam"><path id="beam11" serif:id="beam" d="M44.212,64.534c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.901,2.196 -4.901,4.901c0,2.704 2.197,4.9 4.901,4.9c2.705,0 4.901,-2.196 4.901,-4.9Z" style="fill:#fff;"/></g><g id="beam12" serif:id="beam"><path id="beam13" serif:id="beam" d="M25.73,17.943c-1.911,-1.911 -5.015,-1.911 -6.926,0l-0.005,0.005c-1.911,1.911 -1.911,5.015 0,6.926c1.911,1.911 5.015,1.911 6.926,0l0.005,-0.005c1.911,-1.911 1.911,-5.014 -0,-6.926Z" style="fill:#fff;"/></g><g id="beam14" serif:id="beam"><path id="beam15" serif:id="beam" d="M64.098,34.623c-2.699,0 -4.891,2.192 -4.891,4.892l-0,0.019c-0,2.699 2.192,4.891 4.891,4.891c2.7,0 4.892,-2.192 4.892,-4.891l0,-0.019c0,-2.7 -2.192,-4.892 -4.892,-4.892Z" style="fill:#fff;"/></g></g></g></svg>
+    </template>
+
+    <template v-if="mode == 'darkest'">
+        <svg width="100%" height="100%" viewBox="0 0 79 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"><g id="mode_darkest"><rect id="Bounds" x="0" y="-0" width="78.623" height="79.049" style="fill:none;"/><path d="M39.315,23.791c8.684,-0 15.734,7.05 15.734,15.733c0,8.684 -7.05,15.734 -15.734,15.734c-8.683,0 -15.733,-7.05 -15.733,-15.734c-0,-8.683 7.05,-15.733 15.733,-15.733Zm0,4.737c6.069,0 10.997,4.927 10.997,10.996c-0,6.069 -4.928,10.996 -10.997,10.996c-6.068,0 -10.996,-4.927 -10.996,-10.996c0,-6.069 4.928,-10.996 10.996,-10.996Z" style="fill:#fff;"/><g id="beams"><g id="beam"><path id="beam1" serif:id="beam" d="M44.216,14.515c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,0 -4.9,2.196 -4.9,4.901c-0,2.705 2.196,4.901 4.9,4.901c2.705,0 4.901,-2.196 4.901,-4.901Z" style="fill:#fff;"/></g><g id="beam2" serif:id="beam"><path id="beam3" serif:id="beam" d="M60.666,24.892c1.902,-1.902 1.902,-4.99 0,-6.892l-0.04,-0.039c-1.901,-1.902 -4.989,-1.902 -6.891,-0c-1.901,1.901 -1.901,4.989 0,6.891l0.04,0.04c1.902,1.901 4.99,1.901 6.891,-0Z" style="fill:#fff;"/></g><g id="beam4" serif:id="beam"><path id="beam5" serif:id="beam" d="M25.737,61.103c1.909,-1.91 1.909,-5.011 -0,-6.921l-0.01,-0.01c-1.91,-1.91 -5.011,-1.91 -6.921,-0c-1.91,1.91 -1.91,5.011 -0,6.921l0.01,0.01c1.91,1.91 5.011,1.91 6.921,-0Z" style="fill:#fff;"/></g><g id="beam6" serif:id="beam"><path id="beam7" serif:id="beam" d="M60.676,54.167c-1.907,-1.907 -5.004,-1.907 -6.911,0l-0.02,0.02c-1.907,1.907 -1.907,5.004 0,6.911c1.907,1.907 5.004,1.907 6.911,-0l0.02,-0.02c1.907,-1.907 1.907,-5.004 0,-6.911Z" style="fill:#fff;"/></g><g id="beam8" serif:id="beam"><path id="beam9" serif:id="beam" d="M14.524,34.623c-2.702,0 -4.896,2.194 -4.896,4.896l0,0.01c0,2.702 2.194,4.896 4.896,4.896c2.702,0 4.896,-2.194 4.896,-4.896l0,-0.01c0,-2.702 -2.194,-4.896 -4.896,-4.896Z" style="fill:#fff;"/></g><g id="beam10" serif:id="beam"><path id="beam11" serif:id="beam" d="M44.216,64.534c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.9,2.196 -4.9,4.901c-0,2.704 2.196,4.9 4.9,4.9c2.705,0 4.901,-2.196 4.901,-4.9Z" style="fill:#fff;"/></g><g id="beam12" serif:id="beam"><path id="beam13" serif:id="beam" d="M25.734,17.943c-1.911,-1.911 -5.015,-1.911 -6.926,0l-0.005,0.005c-1.911,1.911 -1.911,5.015 0,6.926c1.911,1.911 5.015,1.911 6.926,0l0.005,-0.005c1.911,-1.911 1.911,-5.014 0,-6.926Z" style="fill:#fff;"/></g><g id="beam14" serif:id="beam"><path id="beam15" serif:id="beam" d="M64.103,34.623c-2.7,0 -4.892,2.192 -4.892,4.892l-0,0.019c-0,2.699 2.192,4.891 4.892,4.891c2.699,0 4.891,-2.192 4.891,-4.891l0,-0.019c0,-2.7 -2.192,-4.892 -4.891,-4.892Z" style="fill:#fff;"/></g></g></g></svg>
+    </template>
+</a>
+
+<script>
+(function() {
+    const LOCAL_STORAGE_KEY = 'piccoloThemeMode'
+
+    var initialMode = localStorage.getItem(LOCAL_STORAGE_KEY)
+
+    if (initialMode) {
+        // Make sure the value in local storage is valid
+        if (['light', 'dark', 'darkest'].indexOf(initialMode) == -1) {
+            initialMode = 'light'
+            localStorage.setItem(LOCAL_STORAGE_KEY, initialMode)
+        }
+    } else {
+        // Check if the client prefers dark mode
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            initialMode = 'dark'
+        } else {
+            initialMode = 'light'
+        }
+        localStorage.setItem(LOCAL_STORAGE_KEY, initialMode)
+    }
+
+    document.documentElement.dataset.mode = initialMode
+
+    PetiteVue.createApp({
+        'mode': initialMode,
+        handleClick() {
+            let currentMode = this.mode
+
+            if (currentMode == 'light') {
+                this.mode = 'dark'
+            } else if (currentMode == 'dark') {
+                this.mode = 'darkest'
+            } else if (currentMode == 'darkest') {
+                this.mode = 'light'
+            }
+
+            document.documentElement.dataset.mode = this.mode
+            localStorage.setItem(LOCAL_STORAGE_KEY, this.mode)
+
+            console.log(this.mode)
+        }
+    }).mount('#mode_toggle')
+})()
+</script>
+            <p class="mobile_search_link">
+                <a href="search.html" title="Search">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 65 64" fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2">
+                        <path d="M14.873 40.009c-2.315-3.943-3.642-8.532-3.642-13.429C11.231 11.91 23.141 0 37.811 0s26.58 11.91 26.58 26.58-11.91 26.58-26.58 26.58a26.44 26.44 0 0 1-14.277-4.161L9.739 62.794a3.12 3.12 0 0 1-4.413 0L.913 58.382c-1.217-1.218-1.217-3.196 0-4.413l13.96-13.96zM37.811 8.054c10.225 0 18.526 8.301 18.526 18.526s-8.301 18.526-18.526 18.526-18.526-8.301-18.526-18.526S27.586 8.054 37.811 8.054z" fill="#fff" />
+                    </svg>
+                </a>
+            </p>
+        
+
+        <div class="searchbox_wrapper">
+            
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+    </nav>
+</div>
+
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ddsjava.html">Java binding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="idljava.html">IDL compiler</a></li>
+<li class="toctree-l1"><a class="reference internal" href="maven.html">Maven: runtime and IDL compiler</a></li>
+<li class="toctree-l1"><a class="reference internal" href="howto.html">How-to guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Runnable Java examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/index.html">API reference overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="distribution.html">Development distributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="comparison.html">Comparison with RTI Connext and OpenSplice</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Binding architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="standards.html">OMG standards coverage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testing.html">Testing and upstream comparison</a></li>
+<li class="toctree-l1"><a class="reference internal" href="roadmap.html">Implementation progress and remaining work</a></li>
+</ul>
+
+        </div>
+      </div>
+
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="binding-architecture">
+<h1>Binding architecture<a class="headerlink" href="#binding-architecture" title="Permalink to this heading">¶</a></h1>
+<p>The design separates the standard application API, IDL generation, Java CDR
+serialization and the native Cyclone DDS runtime. Application code uses the
+unmodified OMG DDS-Java interfaces. Vendor implementations live under
+<code class="docutils literal notranslate"><span class="pre">org.eclipse.cyclonedds.omg</span></code>.</p>
+<section id="reference-bindings">
+<h2>Reference bindings<a class="headerlink" href="#reference-bindings" title="Permalink to this heading">¶</a></h2>
+<p>These source revisions were inspected while implementing the generator and type
+support. The links are pinned so the comparison remains reproducible.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Repository</p></th>
+<th class="head"><p>Revision</p></th>
+<th class="head"><p>Relevant components</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/eclipse-cyclonedds/cyclonedds-cxx/tree/33d27ffff4d76021d88653f778cc001aa1a2bb7a">C++</a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">33d27ffff4d7</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">src/ddscxx</span></code>, <code class="docutils literal notranslate"><span class="pre">src/idlcxx</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/eclipse-cyclonedds/cyclonedds-python/tree/68b2acfd5ac56bd0f095e51914a9f6c494675327">Python</a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">68b2acfd5ac5</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cyclonedds/idl</span></code>, <code class="docutils literal notranslate"><span class="pre">clayer</span></code>, <code class="docutils literal notranslate"><span class="pre">idlpy</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/eclipse-cyclonedds/cyclonedds-rust/tree/ef0dd5cc1477b29449aba1f717d9496db5953b2a">Rust</a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ef0dd5cc1477</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cyclonedds</span></code>, <code class="docutils literal notranslate"><span class="pre">cyclonedds-sys</span></code>, <code class="docutils literal notranslate"><span class="pre">cyclonedds-macros</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/eclipse-cyclonedds/cyclonedds/tree/3a5526315e64ac1d2a52e6ac1ae7f3e861c593d3">Core</a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3a5526315e64</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ddsc</span></code>, <code class="docutils literal notranslate"><span class="pre">ddsi</span></code>, <code class="docutils literal notranslate"><span class="pre">cdr</span></code>, <code class="docutils literal notranslate"><span class="pre">idlc</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>All three bindings leave discovery, transport, reliability, history and instance
+management in the C core. Their language-specific layers provide entities, type
+metadata and serialization.</p>
+<section id="c-generator-and-runtime">
+<h3>C++ generator and runtime<a class="headerlink" href="#c-generator-and-runtime" title="Permalink to this heading">¶</a></h3>
+<p>The C++ public API lives under <code class="docutils literal notranslate"><span class="pre">dds</span></code>; implementations and delegates live under
+<code class="docutils literal notranslate"><span class="pre">org/eclipse/cyclonedds</span></code>. Its <code class="docutils literal notranslate"><span class="pre">idlcxx</span></code> backend uses Cyclone’s IDL AST to generate
+C++ types, traits and streamers. The C++ runtime implements its own Basic CDR,
+XCDR1 and XCDR2 streams. In <code class="docutils literal notranslate"><span class="pre">src/idlcxx/src/traits.c</span></code>, the compiler configuration’s
+<code class="docutils literal notranslate"><span class="pre">generate_typeinfo_typemap</span></code> callback supplies language-neutral XTypes metadata.</p>
+<p>Java uses that same compiler callback. <code class="docutils literal notranslate"><span class="pre">src/idljava</span></code> is a real <code class="docutils literal notranslate"><span class="pre">idlc</span></code> backend and
+uses the existing parser and preprocessor. It generates Java source files only;
+applications do not compile a C descriptor or load a native library for each type.</p>
+</section>
+<section id="python-serialization-and-type-support">
+<h3>Python serialization and type support<a class="headerlink" href="#python-serialization-and-type-support" title="Permalink to this heading">¶</a></h3>
+<p>Python combines a language-level entity API, <code class="docutils literal notranslate"><span class="pre">ctypes</span></code> and a C extension.
+<code class="docutils literal notranslate"><span class="pre">cyclonedds/idl</span></code> builds serialization and XTypes information from Python types;
+<code class="docutils literal notranslate"><span class="pre">idlpy</span></code> provides an IDL backend. Writers serialize application objects before
+crossing the native boundary.</p>
+<p>The byte-oriented type support in
+<a class="reference external" href="https://github.com/eclipse-cyclonedds/cyclonedds-python/blob/68b2acfd5ac56bd0f095e51914a9f6c494675327/clayer/pysertype.c"><code class="docutils literal notranslate"><span class="pre">clayer/pysertype.c</span></code></a>
+implements DDSI <code class="docutils literal notranslate"><span class="pre">sertype</span></code> and <code class="docutils literal notranslate"><span class="pre">serdata</span></code> callbacks. After registration, its
+<code class="docutils literal notranslate"><span class="pre">init_cdrstream_descriptor</span></code> reconstructs a CDR descriptor from XTypes for validation
+and key extraction. Java follows this runtime approach in <code class="docutils literal notranslate"><span class="pre">typesupport.c</span></code>; the
+original byte-oriented approach is credited above.</p>
+</section>
+<section id="rust-layering">
+<h3>Rust layering<a class="headerlink" href="#rust-layering" title="Permalink to this heading">¶</a></h3>
+<p>Rust separates generated C bindings (<code class="docutils literal notranslate"><span class="pre">cyclonedds-sys</span></code>), the typed API
+(<code class="docutils literal notranslate"><span class="pre">cyclonedds</span></code>) and derive macros (<code class="docutils literal notranslate"><span class="pre">cyclonedds-macros</span></code>). Its <code class="docutils literal notranslate"><span class="pre">Topicable</span></code> trait ties
+together Serde, type names and keys; DDSI operations use <code class="docutils literal notranslate"><span class="pre">cdr-encoding</span></code>. In the
+inspected revision, some XTypes callbacks in <code class="docutils literal notranslate"><span class="pre">internal/sertype.rs</span></code> are commented
+out. The reference bindings therefore provide architectural guidance without
+implying identical coverage or implementation details.</p>
+</section>
+</section>
+<section id="java-application-and-generation-path">
+<h2>Java application and generation path<a class="headerlink" href="#java-application-and-generation-path" title="Permalink to this heading">¶</a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>IDL -&gt; Cyclone idlc + idljava
+          -&gt; Serializable Java classes and enums
+          -&gt; Java CDR codecs
+          -&gt; XTypes TypeInformation and TypeMapping
+
+Application compiled against OMG DDS-Java
+          -&gt; ServiceEnvironment / participant / topic / publisher / subscriber
+          -&gt; typed reader and writer
+          -&gt; generated Java codec
+          -&gt; JNI
+          -&gt; binding-owned DDSI sertype / serdata
+          -&gt; Cyclone DDS core -&gt; RTPS
+</pre></div>
+</div>
+<p>The normative API is the published <code class="docutils literal notranslate"><span class="pre">org.omg.dds:java5-psm:1.0</span></code> dependency.
+Its upstream Apache-2.0 license and notices are extracted from that JAR during
+packaging. CMake installs the checked dependency as <code class="docutils literal notranslate"><span class="pre">omg-dds-api.jar</span></code>.
+<code class="docutils literal notranslate"><span class="pre">CycloneServiceEnvironment</span></code> is selected with the standard
+<code class="docutils literal notranslate"><span class="pre">org.omg.dds.serviceClassName</span></code> property. Factories and type support are concrete
+provider classes; entities are exposed through Java proxies implementing the
+actual OMG interfaces. Dispatch checks supported overloads and rejects unsupported
+operations explicitly.</p>
+<p>The older compact API remains available for internal regression tests. It is a
+vendor API, has different lifecycle behavior in some cases, and is not the
+standards-facing application API. The example and portable API test compile
+without the provider JAR on their compilation classpath. The supported IDL4
+sequence interfaces are packaged separately as <code class="docutils literal notranslate"><span class="pre">idl4-java-api.jar</span></code>.</p>
+<p>Generated structs are serializable classes with private fields, no-argument and
+all-values constructors, and IDL-style <code class="docutils literal notranslate"><span class="pre">get_&lt;member&gt;</span></code> / <code class="docutils literal notranslate"><span class="pre">set_&lt;member&gt;</span></code> accessors. Unions expose validated
+discriminator/branch modifiers and active-member getters.
+Enums expose <code class="docutils literal notranslate"><span class="pre">getValue()</span></code> and <code class="docutils literal notranslate"><span class="pre">valueOf(int)</span></code>. Primitive sequences use typed
+<code class="docutils literal notranslate"><span class="pre">org.omg.type.*Seq</span></code> list interfaces with implementations in the vendor package.
+Generated static codec/type-support methods and short convenience accessors are
+vendor extensions; portable application code uses the standard entry points and
+mapped accessors. <a class="reference internal" href="standards.html"><span class="doc">Standards coverage</span></a> explains the remaining gaps.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Directory</p></th>
+<th class="head"><p>Responsibility</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">src/ddsjava/.../omg</span></code></p></td>
+<td><p>Service provider, entities, supported QoS, values and samples</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">src/idljava</span></code></p></td>
+<td><p>IDL compiler backend</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">src/buildtools</span></code></p></td>
+<td><p>IDL compiler launcher, compiler packaging and Maven integration</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">src/ddsjava/org/omg/type</span></code></p></td>
+<td><p>IDL4-Java primitive sequence interfaces</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">src/ddsjava/.../type/seq</span></code></p></td>
+<td><p>Primitive sequence implementations</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">src/ddsjava/.../core/cdr</span></code></p></td>
+<td><p>Java CDR codec runtime</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">src/jni</span></code></p></td>
+<td><p>JNI calls into Cyclone DDS and generic DDSI type/sample support</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cmake</span></code></p></td>
+<td><p>Generator integration and installed CMake package</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">examples/helloworld</span></code></p></td>
+<td><p>IDL and application source using the OMG API</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tests/portable</span></code></p></td>
+<td><p>Application source compiled against OMG interfaces only</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tests/c</span></code></p></td>
+<td><p>Independent C interoperability peer</p></td>
+</tr>
+</tbody>
+</table>
+<p>The runtime sources (<code class="docutils literal notranslate"><span class="pre">src/ddsjava</span></code> and <code class="docutils literal notranslate"><span class="pre">src/jni</span></code>) sit alongside the compiler
+backend (<code class="docutils literal notranslate"><span class="pre">src/idljava</span></code>) and build tools (<code class="docutils literal notranslate"><span class="pre">src/buildtools</span></code>), following the
+sibling-component layout of the reference bindings. CMake uses these paths
+directly; Maven explicitly configures <code class="docutils literal notranslate"><span class="pre">src/ddsjava</span></code> as its source directory.</p>
+<p><code class="docutils literal notranslate"><span class="pre">src/jni</span></code> is the Java binding’s native integration layer. <code class="docutils literal notranslate"><span class="pre">bridge.c</span></code>
+implements JNI entry points, native entity operations, listeners and filters;
+<code class="docutils literal notranslate"><span class="pre">typesupport.c</span></code> / <code class="docutils literal notranslate"><span class="pre">typesupport.h</span></code> implement DDSI type/sample callbacks,
+XTypes metadata integration and key extraction. Java codecs serialize application
+values. This corresponds to Python’s <code class="docutils literal notranslate"><span class="pre">clayer</span></code> and the native type-support
+integration within C++’s <code class="docutils literal notranslate"><span class="pre">src/ddscxx</span></code>; JNI identifies the Java-specific boundary.</p>
+</section>
+<section id="native-memory-and-resource-ownership">
+<h2>Native memory and resource ownership<a class="headerlink" href="#native-memory-and-resource-ownership" title="Permalink to this heading">¶</a></h2>
+<p>Type support owns copies of the generated XTypes blobs. DDSI serialization callbacks
+do not call into the JVM. Separate listener/filter callbacks retain scoped JNI global
+references: listeners enqueue Java events, while filters execute compiled predicates
+using generated codecs/accessors without calling DDS. DDS reference counts
+control native type lifetime. Equivalent types are interned by metadata; a native
+lock protects initialization of the reconstructed CDR descriptor.</p>
+<p>Serialized samples own padded byte buffers. DDSI callbacks accept fragmented RTPS
+payloads in either XCDR1 or XCDR2, validate a native-order copy and extract keys. The original payload
+is retained for Java try-construct recovery, since core normalization can patch
+strings and enum values in place. Keys are compared in
+native XCDR2 representation. RTPS key hashes use big-endian key serialization and
+MD5 when required. Full samples are distinguished from key-only samples when
+registering or disposing instances, including keys that follow non-key fields.</p>
+<p>Reader operations copy CDR and all native sample-info fields into Java before
+releasing native references. The OMG provider returns standard samples and sample
+iterators. It tracks outstanding iterators and rejects reader/parent closure until
+they close. Topic closure is rejected while a reader or writer still uses that
+topic. Publisher and subscriber objects own real native DDS containers.</p>
+<p>The provider synchronizes native operations with resource closure under the
+participant’s monitor. QoS objects and supported policies are immutable. Unsupported
+QoS policies and dynamic APIs fail explicitly.
+No native capability is presented as implemented merely because its interface is
+available in the normative API JAR.</p>
+<p>Reusable standard reader selectors snapshot their state sets, instance handle and
+batch limit for each operation. JNI forwards state masks and optional instance
+handles to Cyclone’s read/take collector API, including its next-instance variants;
+Java does not fetch and discard nonmatching samples. This follows the native
+selection approach of Python’s <code class="docutils literal notranslate"><span class="pre">DataReader.read/take</span></code> and C++’s reader selectors.
+Empty Java state components are handled before calling C, where a zero component
+would otherwise mean ANY. Closed children are removed from their parent lists so
+repeated endpoint creation does not retain every closed endpoint.</p>
+</section>
+<section id="validation-and-limits">
+<h2>Validation and limits<a class="headerlink" href="#validation-and-limits" title="Permalink to this heading">¶</a></h2>
+<p>The suite checks generated mappings, Java object serialization, wire-format
+vectors, bounds, keyed/keyless samples, native validation and resource lifetime.
+The portable OMG API test exercises bootstrap, factories, supported QoS,
+publish/subscribe, read versus take, metadata, sample iterators, instance operations
+and timestamps. The independent C peer checks Unicode, fragmented 100-kB samples,
+composite keys and disposal notifications.
+The separate portable selector test covers unread/read and new/not-new transitions,
+per-instance removal, empty state components, bounded lists, selector ownership,
+closed readers and invalid-data lifecycle filtering.</p>
+<p>The generator handles final/appendable/mutable structs and unions, optional and
+external members, real Java inheritance, forward/recursive types, compact enums,
+scalar/array aliases, fixed arrays including sequence elements, wide text and
+primitive/constructed/nested sequences. Collection codecs add XCDR2 delimiter headers for non-basic elements.
+Mutable types use member-ID parameter lists: XCDR1 has compact/extended
+parameter headers and a sentinel, while XCDR2 uses a DHEADER and EMHEADERs.
+XCDR1 optional values also use parameter headers. Each XCDR1 member body has
+its own alignment origin, and 64-bit values retain eight-byte alignment.
+Appendable types use plain XCDR1 or delimited XCDR2; nested type framing
+preserves the outer encapsulation. Generated readers propagate known value
+boundaries into tail fields. XCDR1 optional and mutable parameter bodies establish
+independent boundaries; collection elements clear inherited boundary hints.
+Appendable readers consume unknown trailing bytes only within those known
+bounds, so they cannot consume a following parent field. The native validator checks framing against top-level extensibility.
+Generated representation flags combine the core IDL compiler’s restrictions with
+conservative guards for layouts the unmodified native validator cannot process.
+Codec-only decoding support does not override those native endpoint restrictions. It does not yet implement all IDL
+building blocks or all DDS profiles. Neither complete DDS-Java conformance nor
+complete IDL4-Java conformance is claimed. DDSI and compiler plugin interfaces are
+version dependent; use the same Cyclone DDS installation at build time and runtime.</p>
+</section>
+<section id="listener-dispatch-and-filtering">
+<h2>Listener dispatch and filtering<a class="headerlink" href="#listener-dispatch-and-filtering" title="Permalink to this heading">¶</a></h2>
+<p>Native listeners copy status values into serial queues per originating entity.
+Shared daemon workers invoke application listeners outside participant monitors
+and native callbacks. Independent endpoints can dispatch concurrently, and pending
+data-availability notifications are coalesced. Effective masks choose the nearest enabled ancestor listener;
+each event retains its actual source and an immutable status snapshot. Target
+replacement/closure cancels queued delivery, and participant closure clears all
+of its entity queues. In-flight callbacks may finish afterward. Native entity deletion
+quiesces callbacks before JNI global references are freed.</p>
+<p>SQL predicates decode a sample with its generated Java codec and use accessors
+validated when the expression is compiled. Query predicates run in the reader
+cache, so unmatched samples are neither marked read nor removed. The argument-free
+C query callback API is bridged with 64 reusable trampolines. Changing query
+parameters creates a replacement native condition, transfers waitset attachments,
+then deletes the old condition and releases its callback reference. Each waitset
+tracks its actual attached handle to handle concurrent replacement/attachment.
+Filtered topics use separate native topic handles with receiver-side admission
+filters. Changing topic parameters atomically replaces the compiled predicate.
+Key-only lifecycle notifications are retained. See <a class="reference internal" href="howtos/operations.html"><span class="doc">Everyday DDS operations</span></a> for
+SQL and resource restrictions.</p>
+<p><code class="docutils literal notranslate"><span class="pre">getKeyValue</span></code> asks the core instance table for serialized keys. The native CDR
+descriptor reconstructs serialized key values. Generated key-copy methods apply
+only the selected IDL key paths to the Java holder, preserving non-key values even
+when appendable key decoding in the core defaults trailing fields. No per-instance Java object cache
+or application-specific C code is needed.</p>
+</section>
+<section id="waitables-and-distributions">
+<h2>Waitables and distributions<a class="headerlink" href="#waitables-and-distributions" title="Permalink to this heading">¶</a></h2>
+<p>Waitsets and guards are native DDS runtime-owned objects, matching the OMG
+ServiceEnvironment-wide factories without a hidden participant. Waitsets attach
+themselves internally for configuration/shutdown wakeup, and block in
+<code class="docutils literal notranslate"><span class="pre">dds_waitset_wait</span></code> outside Java participant monitors. Conditions retain weak
+references to attached waitsets for deletion notifications. Read conditions belong
+to their reader. Waitset/guard native cleanup uses Cleaner actions that retain
+only native handles; optional AutoCloseable permits deterministic cleanup.</p>
+<p>Policies encode QoS into a single internal JNI configuration containing numeric
+settings, byte arrays and partitions. Participant, topic, container and endpoint
+creation and updates use the same conversion. Byte-data values are copied on
+input and output. Unsupported core profiles are validated before native changes;
+Java QoS views are committed only after native success.</p>
+<p>Creation supplies all applicable settings before the entity is enabled; updates
+call <code class="docutils literal notranslate"><span class="pre">dds_set_qos</span></code>. Core restrictions remain visible as standard exceptions,
+with changed-policy names included for unsupported enabled-entity updates.</p>
+<p>CPack development archives contain the three Java artifacts, generic native
+runtime, compiler backend, installed CMake package, documentation and consumer
+source. An installation integration test runs a downstream Java-only build and
+DDS exchange. JAR resources carry the appropriate project or upstream notices.</p>
+<p>The standalone runtime JAR merges those Java artifacts and embeds the matching
+core/JNI libraries under <code class="docutils literal notranslate"><span class="pre">org/eclipse/cyclonedds/native/&lt;os&gt;-&lt;arch&gt;</span></code>. A generated
+manifest orders native dependencies and records SHA-256 digests. NativeLoader
+validates every extracted file before loading any of them from a private JVM
+temporary directory. Thin JARs retain development-system library loading when no
+bundled platform resources are present.</p>
+<p>The documentation follows the Cyclone C++/Python <code class="docutils literal notranslate"><span class="pre">docs/manual</span></code> Sphinx layout,
+reStructuredText pages, JSON metadata, <code class="docutils literal notranslate"><span class="pre">var-*</span></code> substitutions, Piccolo theme and
+helper assets. Java-specific API overview pages replace their language-specific
+Breathe/autodoc integration. <code class="docutils literal notranslate"><span class="pre">sphinx-build</span> <span class="pre">-W</span></code> validates the manual in CI.</p>
+</section>
+<section id="broader-idl-validation">
+<h2>Broader IDL validation<a class="headerlink" href="#broader-idl-validation" title="Permalink to this heading">¶</a></h2>
+<p>Generated codec dependencies are lazy, allowing recursive SCC schemas without
+static-initialization cycles. Optional/external primitives are boxed Java values;
+optional absence maps to null. Derived codecs flatten inherited members into the
+enclosing representation while their classes extend the mapped base class.
+Class-specific factories prevent Java static method hiding from selecting the
+wrong type support. Runtime framing limits nesting to 128 constructed types and
+rejects heap cycles before they exhaust the Java stack.</p>
+<p>The broader interoperability test exchanges values with an independent C process
+using loopback unicast discovery. It covers mutable/optional/external data,
+inheritance, self/mutual recursion, UTF-16, sequence arrays and several union
+forms. Additional vectors cover endian handling, unknown/missing/reordered
+members, duplicate IDs and must-understand errors. See <a class="reference internal" href="howtos/idl.html"><span class="doc">Richer IDL schemas</span></a> for
+annotation, XCDR1 and core compiler restrictions.</p>
+</section>
+<section id="annotation-generation-and-recovery">
+<h2>Annotation generation and recovery<a class="headerlink" href="#annotation-generation-and-recovery" title="Permalink to this heading">¶</a></h2>
+<p>The backend registers the OMG <code class="docutils literal notranslate"><span class="pre">java_mapping</span></code> annotation with <code class="docutils literal notranslate"><span class="pre">idlc</span></code> and
+resolves options through enclosing scopes. Mapped names are separate from wire
+names. Repeated user annotations use public Group containers; annotated modules
+produce package-info sources. Transient members are removed from the metadata
+view only while generating TypeObjects, with all AST links restored on return.
+Their Java fields remain available, with defaults, and their codecs omit them.</p>
+<p>Generated recovery scopes distinguish construction failures from malformed CDR.
+Bounded sequence readers consume every element while retaining the allowed
+prefix; string readers validate the entire text before trimming. Defaults use
+fresh values and explicit member defaults where supplied. The native validation
+copy allows these rules to see the original bounds and unknown enum values.
+See <a class="reference internal" href="howtos/idl.html"><span class="doc">Richer IDL schemas</span></a> for the supported scope and the TypeObject union-label limit.</p>
+</section>
+<section id="built-in-discovery-data">
+<h2>Built-in discovery data<a class="headerlink" href="#built-in-discovery-data" title="Permalink to this heading">¶</a></h2>
+<p>The participant lazily creates a native built-in subscriber and its four readers.
+The JNI collector retains native samples while collecting, then copies names,
+GUIDs, advertised QoS and sample metadata into Java-owned snapshots after the
+cache callback returns. It releases every native reference and QoS allocation.
+Built-in data therefore uses its native discovery structures rather than an
+application CDR codec. State selectors, conditions, listeners and sample loans
+reuse the normal reader infrastructure; SQL content predicates are rejected.</p>
+<p>Matched endpoint data is copied through the public native discovery APIs.
+Participant/topic discovery inspection uses peek operations so it does not consume
+or mark public built-in reader samples read. Built-in key lookup validates the
+handle against that reader’s cache and retains observed keys until reader closure;
+it never casts arbitrary application instance data to a discovery structure.
+The full 128-bit Cyclone key is preserved in the standard key’s integer array.</p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+    
+        <div id="show_right_sidebar">
+            <p><a class="toggle_right_sidebar" href="#"><span class="icon"><</span><span>Page contents<span></a></p>
+        </div>
+
+        <div id="right_sidebar">
+            <p><a class="toggle_right_sidebar" href="#"><span class="icon">></span><span>Page contents:<span></a></p>
+            <div class="page_toc">
+                <ul>
+<li><a class="reference internal" href="#">Binding architecture</a><ul>
+<li><a class="reference internal" href="#reference-bindings">Reference bindings</a><ul>
+<li><a class="reference internal" href="#c-generator-and-runtime">C++ generator and runtime</a></li>
+<li><a class="reference internal" href="#python-serialization-and-type-support">Python serialization and type support</a></li>
+<li><a class="reference internal" href="#rust-layering">Rust layering</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#java-application-and-generation-path">Java application and generation path</a></li>
+<li><a class="reference internal" href="#native-memory-and-resource-ownership">Native memory and resource ownership</a></li>
+<li><a class="reference internal" href="#validation-and-limits">Validation and limits</a></li>
+<li><a class="reference internal" href="#listener-dispatch-and-filtering">Listener dispatch and filtering</a></li>
+<li><a class="reference internal" href="#waitables-and-distributions">Waitables and distributions</a></li>
+<li><a class="reference internal" href="#broader-idl-validation">Broader IDL validation</a></li>
+<li><a class="reference internal" href="#annotation-generation-and-recovery">Annotation generation and recovery</a></li>
+<li><a class="reference internal" href="#built-in-discovery-data">Built-in discovery data</a></li>
+</ul>
+</li>
+</ul>
+
+            </div>
+        </div>
+    
+
+      <div class="clearer"></div>
+    </div>
+    <div class="button_nav_wrapper">
+        <div class="button_nav">
+            <div class="left">
+                
+                <a href="comparison.html">
+                    <span class="icon"><</span><span>Comparison with RTI Connext and OpenSplice</span></a>
+                
+            </div>
+
+            <div class="right">
+                
+                    <a href="standards.html"><span>OMG standards coverage</span><span class="icon">></span></a>
+                
+            </div>
+        </div>
+    </div>
+
+
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Cyclone DDS Java contributors.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 6.0.0.
+    </div>
+
+<p id="theme_credit">Styled using the <a href="https://github.com/piccolo-orm/piccolo_theme">Piccolo Theme</a></p>
+  </body>
+</html>

@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+
+    <title>Richer IDL schemas &#8212; Cyclone DDS: Java API, 11.1.1</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic_mod.css?v=0.7.0-1" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/helpers.css" />
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/sphinx_highlight.js"></script>
+    <script src="../_static/js/helpers.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/petite-vue.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Runnable Java examples" href="../examples.html" />
+    <link rel="prev" title="Asynchronous data, predicates and listener diagnostics" href="async.html" /> 
+  </head><body>
+
+<div id="top_nav">
+    
+
+    <nav>
+        <p id="toggle_sidebar">
+            <a href="#" title="Toggle sidebar">|||</a>
+        </p>
+        <h1><a href="../index.html" title="Go to homepage">Cyclone DDS: Java API, 11.1.1</a></h1>
+
+        <a id="mode_toggle" href="#" @click.prevent="handleClick" :title="mode">
+    <template v-if="mode == 'light'">
+        <svg width="100%" height="100%" viewBox="0 0 79 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"><g id="mode_light"><rect id="Bounds" x="0" y="-0" width="78.623" height="79.049" style="fill:none;"/><circle cx="39.311" cy="39.524" r="15.734" style="fill:#fff;"/><g id="beams"><g id="beam"><path id="beam1" serif:id="beam" d="M44.212,4.901c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.9,2.196 -4.9,4.901l-0,9.614c-0,2.705 2.196,4.901 4.9,4.901c2.705,0 4.901,-2.196 4.901,-4.901l0,-9.614Z" style="fill:#fff;"/></g><g id="beam2" serif:id="beam"><path id="beam3" serif:id="beam" d="M67.48,18.073c1.913,-1.912 1.913,-5.018 0,-6.931c-1.912,-1.912 -5.018,-1.912 -6.931,0l-6.798,6.799c-1.912,1.912 -1.912,5.018 0,6.931c1.913,1.912 5.018,1.912 6.931,-0l6.798,-6.799Z" style="fill:#fff;"/></g><g id="beam4" serif:id="beam"><path id="beam5" serif:id="beam" d="M25.728,61.108c1.912,-1.913 1.912,-5.018 -0,-6.931c-1.913,-1.913 -5.019,-1.913 -6.931,-0l-6.799,6.798c-1.912,1.913 -1.912,5.019 0,6.931c1.913,1.913 5.019,1.913 6.931,0l6.799,-6.798Z" style="fill:#fff;"/></g><g id="beam6" serif:id="beam"><path id="beam7" serif:id="beam" d="M60.682,54.177c-1.913,-1.913 -5.018,-1.913 -6.931,-0c-1.912,1.913 -1.912,5.018 0,6.931l6.798,6.798c1.913,1.913 5.019,1.913 6.931,0c1.913,-1.912 1.913,-5.018 0,-6.931l-6.798,-6.798Z" style="fill:#fff;"/></g><g id="beam8" serif:id="beam"><path id="beam9" serif:id="beam" d="M4.901,34.623c-2.705,0 -4.901,2.196 -4.901,4.901c0,2.705 2.196,4.901 4.901,4.901l9.614,0c2.705,0 4.901,-2.196 4.901,-4.901c0,-2.705 -2.196,-4.901 -4.901,-4.901l-9.614,0Z" style="fill:#fff;"/></g><g id="beam10" serif:id="beam"><path id="beam11" serif:id="beam" d="M44.212,64.534c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.9,2.196 -4.9,4.901l-0,9.614c-0,2.705 2.196,4.901 4.9,4.901c2.705,-0 4.901,-2.196 4.901,-4.901l0,-9.614Z" style="fill:#fff;"/></g><g id="beam12" serif:id="beam"><path id="beam13" serif:id="beam" d="M18.929,11.142c-1.912,-1.912 -5.018,-1.912 -6.931,0c-1.912,1.913 -1.912,5.019 0,6.931l6.799,6.799c1.912,1.912 5.018,1.912 6.931,-0c1.912,-1.913 1.912,-5.019 -0,-6.931l-6.799,-6.799Z" style="fill:#fff;"/></g><g id="beam14" serif:id="beam"><path id="beam15" serif:id="beam" d="M64.108,34.623c-2.705,0 -4.901,2.196 -4.901,4.901c-0,2.705 2.196,4.901 4.901,4.901l9.614,0c2.705,0 4.901,-2.196 4.901,-4.901c-0,-2.705 -2.196,-4.901 -4.901,-4.901l-9.614,0Z" style="fill:#fff;"/></g></g></g></svg>
+    </template>
+
+    <template v-if="mode == 'dark'">
+        <svg width="100%" height="100%" viewBox="0 0 79 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"><g id="mode_dark"><rect id="Bounds" x="0" y="-0" width="78.623" height="79.049" style="fill:none;"/><circle cx="39.311" cy="39.524" r="15.734" style="fill:#fff;"/><g id="beams"><g id="beam"><path id="beam1" serif:id="beam" d="M44.212,14.515c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,0 -4.901,2.196 -4.901,4.901c0,2.705 2.197,4.901 4.901,4.901c2.705,0 4.901,-2.196 4.901,-4.901Z" style="fill:#fff;"/></g><g id="beam2" serif:id="beam"><path id="beam3" serif:id="beam" d="M60.662,24.892c1.902,-1.902 1.902,-4.99 0,-6.892l-0.04,-0.039c-1.901,-1.902 -4.989,-1.902 -6.891,-0c-1.901,1.901 -1.901,4.989 0,6.891l0.04,0.04c1.902,1.901 4.989,1.901 6.891,-0Z" style="fill:#fff;"/></g><g id="beam4" serif:id="beam"><path id="beam5" serif:id="beam" d="M25.732,61.103c1.91,-1.91 1.91,-5.011 0,-6.921l-0.009,-0.01c-1.91,-1.91 -5.012,-1.91 -6.921,-0c-1.91,1.91 -1.91,5.011 -0,6.921l0.01,0.01c1.909,1.91 5.011,1.91 6.92,-0Z" style="fill:#fff;"/></g><g id="beam6" serif:id="beam"><path id="beam7" serif:id="beam" d="M60.672,54.167c-1.907,-1.907 -5.004,-1.907 -6.911,0l-0.02,0.02c-1.907,1.907 -1.907,5.004 0,6.911c1.907,1.907 5.004,1.907 6.911,-0l0.02,-0.02c1.907,-1.907 1.907,-5.004 0,-6.911Z" style="fill:#fff;"/></g><g id="beam8" serif:id="beam"><path id="beam9" serif:id="beam" d="M14.52,34.623c-2.702,0 -4.896,2.194 -4.896,4.896l0,0.01c0,2.702 2.194,4.896 4.896,4.896c2.702,0 4.896,-2.194 4.896,-4.896l-0,-0.01c-0,-2.702 -2.194,-4.896 -4.896,-4.896Z" style="fill:#fff;"/></g><g id="beam10" serif:id="beam"><path id="beam11" serif:id="beam" d="M44.212,64.534c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.901,2.196 -4.901,4.901c0,2.704 2.197,4.9 4.901,4.9c2.705,0 4.901,-2.196 4.901,-4.9Z" style="fill:#fff;"/></g><g id="beam12" serif:id="beam"><path id="beam13" serif:id="beam" d="M25.73,17.943c-1.911,-1.911 -5.015,-1.911 -6.926,0l-0.005,0.005c-1.911,1.911 -1.911,5.015 0,6.926c1.911,1.911 5.015,1.911 6.926,0l0.005,-0.005c1.911,-1.911 1.911,-5.014 -0,-6.926Z" style="fill:#fff;"/></g><g id="beam14" serif:id="beam"><path id="beam15" serif:id="beam" d="M64.098,34.623c-2.699,0 -4.891,2.192 -4.891,4.892l-0,0.019c-0,2.699 2.192,4.891 4.891,4.891c2.7,0 4.892,-2.192 4.892,-4.891l0,-0.019c0,-2.7 -2.192,-4.892 -4.892,-4.892Z" style="fill:#fff;"/></g></g></g></svg>
+    </template>
+
+    <template v-if="mode == 'darkest'">
+        <svg width="100%" height="100%" viewBox="0 0 79 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"><g id="mode_darkest"><rect id="Bounds" x="0" y="-0" width="78.623" height="79.049" style="fill:none;"/><path d="M39.315,23.791c8.684,-0 15.734,7.05 15.734,15.733c0,8.684 -7.05,15.734 -15.734,15.734c-8.683,0 -15.733,-7.05 -15.733,-15.734c-0,-8.683 7.05,-15.733 15.733,-15.733Zm0,4.737c6.069,0 10.997,4.927 10.997,10.996c-0,6.069 -4.928,10.996 -10.997,10.996c-6.068,0 -10.996,-4.927 -10.996,-10.996c0,-6.069 4.928,-10.996 10.996,-10.996Z" style="fill:#fff;"/><g id="beams"><g id="beam"><path id="beam1" serif:id="beam" d="M44.216,14.515c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,0 -4.9,2.196 -4.9,4.901c-0,2.705 2.196,4.901 4.9,4.901c2.705,0 4.901,-2.196 4.901,-4.901Z" style="fill:#fff;"/></g><g id="beam2" serif:id="beam"><path id="beam3" serif:id="beam" d="M60.666,24.892c1.902,-1.902 1.902,-4.99 0,-6.892l-0.04,-0.039c-1.901,-1.902 -4.989,-1.902 -6.891,-0c-1.901,1.901 -1.901,4.989 0,6.891l0.04,0.04c1.902,1.901 4.99,1.901 6.891,-0Z" style="fill:#fff;"/></g><g id="beam4" serif:id="beam"><path id="beam5" serif:id="beam" d="M25.737,61.103c1.909,-1.91 1.909,-5.011 -0,-6.921l-0.01,-0.01c-1.91,-1.91 -5.011,-1.91 -6.921,-0c-1.91,1.91 -1.91,5.011 -0,6.921l0.01,0.01c1.91,1.91 5.011,1.91 6.921,-0Z" style="fill:#fff;"/></g><g id="beam6" serif:id="beam"><path id="beam7" serif:id="beam" d="M60.676,54.167c-1.907,-1.907 -5.004,-1.907 -6.911,0l-0.02,0.02c-1.907,1.907 -1.907,5.004 0,6.911c1.907,1.907 5.004,1.907 6.911,-0l0.02,-0.02c1.907,-1.907 1.907,-5.004 0,-6.911Z" style="fill:#fff;"/></g><g id="beam8" serif:id="beam"><path id="beam9" serif:id="beam" d="M14.524,34.623c-2.702,0 -4.896,2.194 -4.896,4.896l0,0.01c0,2.702 2.194,4.896 4.896,4.896c2.702,0 4.896,-2.194 4.896,-4.896l0,-0.01c0,-2.702 -2.194,-4.896 -4.896,-4.896Z" style="fill:#fff;"/></g><g id="beam10" serif:id="beam"><path id="beam11" serif:id="beam" d="M44.216,64.534c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.9,2.196 -4.9,4.901c-0,2.704 2.196,4.9 4.9,4.9c2.705,0 4.901,-2.196 4.901,-4.9Z" style="fill:#fff;"/></g><g id="beam12" serif:id="beam"><path id="beam13" serif:id="beam" d="M25.734,17.943c-1.911,-1.911 -5.015,-1.911 -6.926,0l-0.005,0.005c-1.911,1.911 -1.911,5.015 0,6.926c1.911,1.911 5.015,1.911 6.926,0l0.005,-0.005c1.911,-1.911 1.911,-5.014 0,-6.926Z" style="fill:#fff;"/></g><g id="beam14" serif:id="beam"><path id="beam15" serif:id="beam" d="M64.103,34.623c-2.7,0 -4.892,2.192 -4.892,4.892l-0,0.019c-0,2.699 2.192,4.891 4.892,4.891c2.699,0 4.891,-2.192 4.891,-4.891l0,-0.019c0,-2.7 -2.192,-4.892 -4.891,-4.892Z" style="fill:#fff;"/></g></g></g></svg>
+    </template>
+</a>
+
+<script>
+(function() {
+    const LOCAL_STORAGE_KEY = 'piccoloThemeMode'
+
+    var initialMode = localStorage.getItem(LOCAL_STORAGE_KEY)
+
+    if (initialMode) {
+        // Make sure the value in local storage is valid
+        if (['light', 'dark', 'darkest'].indexOf(initialMode) == -1) {
+            initialMode = 'light'
+            localStorage.setItem(LOCAL_STORAGE_KEY, initialMode)
+        }
+    } else {
+        // Check if the client prefers dark mode
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            initialMode = 'dark'
+        } else {
+            initialMode = 'light'
+        }
+        localStorage.setItem(LOCAL_STORAGE_KEY, initialMode)
+    }
+
+    document.documentElement.dataset.mode = initialMode
+
+    PetiteVue.createApp({
+        'mode': initialMode,
+        handleClick() {
+            let currentMode = this.mode
+
+            if (currentMode == 'light') {
+                this.mode = 'dark'
+            } else if (currentMode == 'dark') {
+                this.mode = 'darkest'
+            } else if (currentMode == 'darkest') {
+                this.mode = 'light'
+            }
+
+            document.documentElement.dataset.mode = this.mode
+            localStorage.setItem(LOCAL_STORAGE_KEY, this.mode)
+
+            console.log(this.mode)
+        }
+    }).mount('#mode_toggle')
+})()
+</script>
+            <p class="mobile_search_link">
+                <a href="../search.html" title="Search">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 65 64" fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2">
+                        <path d="M14.873 40.009c-2.315-3.943-3.642-8.532-3.642-13.429C11.231 11.91 23.141 0 37.811 0s26.58 11.91 26.58 26.58-11.91 26.58-26.58 26.58a26.44 26.44 0 0 1-14.277-4.161L9.739 62.794a3.12 3.12 0 0 1-4.413 0L.913 58.382c-1.217-1.218-1.217-3.196 0-4.413l13.96-13.96zM37.811 8.054c10.225 0 18.526 8.301 18.526 18.526s-8.301 18.526-18.526 18.526-18.526-8.301-18.526-18.526S27.586 8.054 37.811 8.054z" fill="#fff" />
+                    </svg>
+                </a>
+            </p>
+        
+
+        <div class="searchbox_wrapper">
+            
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+    </nav>
+</div>
+
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../ddsjava.html">Java binding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../idljava.html">IDL compiler</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../maven.html">Maven: runtime and IDL compiler</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../howto.html">How-to guides</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="exchange.html">Reading data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="waitset.html">Waitsets and conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qos.html">QoS policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="operations.html">Everyday DDS operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="async.html">Asynchronous data, predicates and listener diagnostics</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Richer IDL schemas</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../examples.html">Runnable Java examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API reference overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../distribution.html">Development distributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../comparison.html">Comparison with RTI Connext and OpenSplice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Binding architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../standards.html">OMG standards coverage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../testing.html">Testing and upstream comparison</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../roadmap.html">Implementation progress and remaining work</a></li>
+</ul>
+
+        </div>
+      </div>
+
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="richer-idl-schemas">
+<h1>Richer IDL schemas<a class="headerlink" href="#richer-idl-schemas" title="Permalink to this heading">¶</a></h1>
+<p>Use the same <code class="docutils literal notranslate"><span class="pre">idljava_generate</span></code> command as in <a class="reference internal" href="exchange.html"><span class="doc">Reading data</span></a>. The backend
+continues to generate Java source and XTypes metadata only; application types
+need no C library.</p>
+<section id="optional-and-external-members">
+<h2>Optional and external members<a class="headerlink" href="#optional-and-external-members" title="Permalink to this heading">¶</a></h2>
+<div class="highlight-idl notranslate"><div class="highlight"><pre><span></span>module<span class="w"> </span>Example<span class="w"> </span>{
+<span class="w">  </span>@mutable<span class="w"> </span>struct<span class="w"> </span>Packet<span class="w"> </span>{
+<span class="w">    </span>@id(<span class="mi">1</span>)<span class="w"> </span>@key<span class="w"> </span><span class="nb">long</span><span class="w"> </span>id;
+<span class="w">    </span>@id(<span class="mi">2</span>)<span class="w"> </span>@optional<span class="w"> </span><span class="nb">long</span><span class="w"> </span>count;
+<span class="w">    </span>@id(<span class="mi">3</span>)<span class="w"> </span>@optional<span class="w"> </span><span class="nb">string</span><span class="w"> </span>label;
+<span class="w">    </span>@id(<span class="mi">4</span>)<span class="w"> </span>@external<span class="w"> </span><span class="nb">long</span><span class="w"> </span>state;
+<span class="w">    </span>@id(<span class="mi">5</span>)<span class="w"> </span>wchar<span class="w"> </span>marker;
+<span class="w">    </span>@id(<span class="mi">6</span>)<span class="w"> </span>wstring<span class="o">&lt;</span><span class="mi">32</span><span class="o">&gt;</span><span class="w"> </span>description;
+<span class="w">    </span>@id(<span class="mi">7</span>)<span class="w"> </span>sequence<span class="o">&lt;</span><span class="nb">long</span><span class="o">&gt;</span><span class="w"> </span>batches[<span class="mi">2</span>];
+<span class="w">  </span>};
+};
+</pre></div>
+</div>
+<p>Optional primitives use their boxed Java type: <code class="docutils literal notranslate"><span class="pre">Packet.get_count()</span></code> returns
+<code class="docutils literal notranslate"><span class="pre">Integer</span></code>. Assign null to omit an optional member; absent optionals default to
+null. Other optional types retain their normal Java reference type. External
+primitives are boxed too, and external constructed values use Java references.
+External members retain the ordinary wire representation; they do not add an
+optional presence flag. A required external reference must have a value before
+serialization. External constructed fields default to null to permit recursive
+schema construction.</p>
+<p>The example’s batches map to <code class="docutils literal notranslate"><span class="pre">org.omg.type.IntegerSeq[]</span></code>. Arrays of constructed
+sequences use arrays of <code class="docutils literal notranslate"><span class="pre">List&lt;E&gt;</span></code>; multidimensional arrays are supported too.
+Defaults initialize each array element independently. Array dimensions and
+sequence/string bounds are checked during serialization, as well as in setters.</p>
+</section>
+<section id="inheritance">
+<h2>Inheritance<a class="headerlink" href="#inheritance" title="Permalink to this heading">¶</a></h2>
+<div class="highlight-idl notranslate"><div class="highlight"><pre><span></span>module<span class="w"> </span>Example<span class="w"> </span>{
+<span class="w">  </span>@mutable<span class="w"> </span>struct<span class="w"> </span>Base<span class="w"> </span>{<span class="w"> </span>@id(<span class="mi">1</span>)<span class="w"> </span>@key<span class="w"> </span><span class="nb">long</span><span class="w"> </span>id;<span class="w"> </span>};
+<span class="w">  </span>@mutable<span class="w"> </span>struct<span class="w"> </span>Derived<span class="w"> </span><span class="o">:</span><span class="w"> </span>Base<span class="w"> </span>{<span class="w"> </span>@id(<span class="mi">2</span>)<span class="w"> </span><span class="nb">string</span><span class="w"> </span><span class="nb">text</span>;<span class="w"> </span>};
+};
+</pre></div>
+</div>
+<p>The mapped <code class="docutils literal notranslate"><span class="pre">Derived</span></code> extends <code class="docutils literal notranslate"><span class="pre">Base</span></code>. Its all-values constructor takes the base
+value first, followed by its own members:</p>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kd">var</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Example</span><span class="p">.</span><span class="na">Derived</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Example</span><span class="p">.</span><span class="na">Base</span><span class="p">(</span><span class="mi">42</span><span class="p">),</span><span class="w"> </span><span class="s">&quot;inherited key&quot;</span><span class="p">);</span>
+<span class="k">assert</span><span class="w"> </span><span class="n">value</span><span class="p">.</span><span class="na">get_id</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">42</span><span class="p">;</span>
+<span class="kd">var</span><span class="w"> </span><span class="n">topic</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">participant</span><span class="p">.</span><span class="na">createTopic</span><span class="p">(</span><span class="s">&quot;DerivedValues&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Example</span><span class="p">.</span><span class="na">Derived</span><span class="p">.</span><span class="na">class</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Codecs flatten inherited members in the enclosing wire representation, including
+mutable member IDs. Key reconstruction includes inherited keys and preserves
+non-key holder values. Final, appendable and mutable inheritance are tested
+against C. Cyclone warns that evolving an appendable base is unsafe; use mutable
+inheritance for schemas whose base members must evolve.</p>
+<p>Codec/type-support static methods are vendor conveniences, outside the OMG
+mapping. Every generated type has a class-specific <code class="docutils literal notranslate"><span class="pre">$codec$TypeName()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">$typeSupport$TypeName()</span></code> helper, used internally by generated code and provider
+discovery. Short <code class="docutils literal notranslate"><span class="pre">codec()</span></code> / <code class="docutils literal notranslate"><span class="pre">typeSupport()</span></code> helpers are omitted on classes
+used as a base in the compilation unit, preventing inherited static methods from
+silently selecting a base codec for a derived value. Applications using the OMG
+API need none of these helpers: pass the generated class to <code class="docutils literal notranslate"><span class="pre">createTopic</span></code> or
+the standard type-support factory.</p>
+</section>
+<section id="recursive-values">
+<h2>Recursive values<a class="headerlink" href="#recursive-values" title="Permalink to this heading">¶</a></h2>
+<div class="highlight-idl notranslate"><div class="highlight"><pre><span></span>module<span class="w"> </span>Example<span class="w"> </span>{
+<span class="w">  </span>struct<span class="w"> </span>Node;
+<span class="w">  </span>@appendable<span class="w"> </span>struct<span class="w"> </span>Node<span class="w"> </span>{
+<span class="w">    </span><span class="nb">long</span><span class="w"> </span>value;
+<span class="w">    </span>sequence<span class="o">&lt;</span>Node<span class="o">&gt;</span><span class="w"> </span>children;
+<span class="w">    </span>@optional<span class="w"> </span>Node<span class="w"> </span>next;
+<span class="w">  </span>};
+};
+</pre></div>
+</div>
+<p>Forward declarations, self recursion and mutually recursive schemas resolve
+through lazy codec references and the core’s SCC type metadata. A default
+sequence is empty and an optional reference is null, so default construction
+terminates. Values on the wire must be finite: cyclic Java object graphs are
+rejected, and encoding/decoding is limited to 128 nested constructed types.
+Sharing the same object in separate completed branches is permitted.</p>
+<p>The pinned core supports recursive type metadata. A core configuration that
+explicitly disables <code class="docutils literal notranslate"><span class="pre">Internal/AllowRecursiveTypes</span></code> will reject recursive topic
+registration. This binding does not override application core configuration.</p>
+</section>
+<section id="xcdr-and-schema-evolution">
+<h2>XCDR and schema evolution<a class="headerlink" href="#xcdr-and-schema-evolution" title="Permalink to this heading">¶</a></h2>
+<p>Writers emit little-endian XCDR1 or XCDR2, selected through representation QoS
+(see <a class="reference internal" href="qos.html"><span class="doc">QoS policies</span></a>). Readers support both byte orders and negotiate either or both
+representations. XCDR2 remains the default. Final structs have plain framing;
+XCDR2 appendable structs have a DHEADER, and mutable structs additionally have
+member-ID parameter headers. Mutable unions encode discriminator
+member zero and the selected branch’s member ID. All XCDR2 length-code forms are
+accepted, while writes use an explicit member length.</p>
+<p>Mutable readers accept reordered known members, initialize missing members from
+the generated defaults and skip unknown members. Unknown must-understand members,
+duplicate IDs, truncated members, mismatched encapsulations and missing mutable
+union branches fail explicitly. Appendable readers retain missing-member defaults
+and skip trailing fields. Mutable unions, appendable unions, optional presence,
+wide text and collection framing are verified by an independent native C echo
+peer. Evolution vectors additionally exercise reordering, missing/unknown members,
+must-understand rejection and big-endian mutable input.</p>
+<p>Wide characters map to Java <code class="docutils literal notranslate"><span class="pre">char</span></code> and reject surrogate code units. Wide strings
+map to <code class="docutils literal notranslate"><span class="pre">String</span></code> and use UTF-16 with a byte count, without a terminator. Bounds
+count UTF-16 code units, matching the core; supplementary characters occupy two
+units. Unpaired surrogates and embedded NULs are rejected.</p>
+<p>XCDR1 works through native DDS endpoints, including final and appendable types,
+optional parameter headers, mutable parameter lists and unions. Readers accept
+compact and extended headers; writers use extended headers so large member IDs
+and payloads are supported. Mutable lists terminate with the required sentinel.
+Eight-byte alignment and parameter-relative alignment are preserved, and enums
+occupy four bytes even when their XCDR2 representation is compact. Instance keys
+remain consistent when XCDR1 and XCDR2 writers share a reader.</p>
+<section id="xcdr1-and-the-unmodified-core">
+<h3>XCDR1 and the unmodified core<a class="headerlink" href="#xcdr1-and-the-unmodified-core" title="Permalink to this heading">¶</a></h3>
+<p>Java uses the unmodified Cyclone DDS core. Native tests verify XCDR1 optional
+members, mutable structs with scalar/string members, nested final/mutable types,
+standalone appendable schema evolution and mixed XCDR1/XCDR2 instance identity.
+For example:</p>
+<div class="highlight-idl notranslate"><div class="highlight"><pre><span></span>module<span class="w"> </span>Example<span class="w"> </span>{
+<span class="w">  </span>@mutable<span class="w"> </span>struct<span class="w"> </span>Sample<span class="w"> </span>{
+<span class="w">    </span>@key<span class="w"> </span><span class="nb">long</span><span class="w"> </span>id;
+<span class="w">    </span>@optional<span class="w"> </span><span class="nb">long</span><span class="w"> </span>value;
+<span class="w">    </span><span class="nb">string</span><span class="w"> </span><span class="nb">text</span>;
+<span class="w">  </span>};
+};
+</pre></div>
+</div>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kd">var</span><span class="w"> </span><span class="n">policies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">org</span><span class="p">.</span><span class="na">omg</span><span class="p">.</span><span class="na">dds</span><span class="p">.</span><span class="na">core</span><span class="p">.</span><span class="na">policy</span><span class="p">.</span><span class="na">PolicyFactory</span><span class="p">.</span><span class="na">getPolicyFactory</span><span class="p">(</span><span class="n">participant</span><span class="p">.</span><span class="na">getEnvironment</span><span class="p">());</span>
+<span class="kd">var</span><span class="w"> </span><span class="n">xcdr1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">policies</span><span class="p">.</span><span class="na">Representation</span><span class="p">().</span><span class="na">withValue</span><span class="p">((</span><span class="kt">short</span><span class="p">)</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="kd">var</span><span class="w"> </span><span class="n">topic</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">participant</span><span class="p">.</span><span class="na">createTopic</span><span class="p">(</span><span class="s">&quot;Samples&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Example</span><span class="p">.</span><span class="na">Sample</span><span class="p">.</span><span class="na">class</span><span class="p">);</span>
+<span class="w">     </span><span class="kd">var</span><span class="w"> </span><span class="n">writer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">publisher</span><span class="p">.</span><span class="na">createDataWriter</span><span class="p">(</span><span class="n">topic</span><span class="p">,</span>
+<span class="w">         </span><span class="n">publisher</span><span class="p">.</span><span class="na">getDefaultDataWriterQos</span><span class="p">().</span><span class="na">withPolicy</span><span class="p">(</span><span class="n">xcdr1</span><span class="p">));</span>
+<span class="w">     </span><span class="kd">var</span><span class="w"> </span><span class="n">reader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">subscriber</span><span class="p">.</span><span class="na">createDataReader</span><span class="p">(</span><span class="n">topic</span><span class="p">,</span>
+<span class="w">         </span><span class="n">subscriber</span><span class="p">.</span><span class="na">getDefaultDataReaderQos</span><span class="p">().</span><span class="na">withPolicy</span><span class="p">(</span><span class="n">xcdr1</span><span class="p">)))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">writer</span><span class="p">.</span><span class="na">write</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Example</span><span class="p">.</span><span class="na">Sample</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">42</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;hello&quot;</span><span class="p">));</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Generated type support derives representation restrictions from the IDL compiler,
+following the C++ binding’s approach. The pinned core additionally restricts
+appendable inheritance, compact enums under XCDR1, and several nested appendable
+layouts. Mutable unions and schemas marked as requiring XCDR2 by the compiler
+use XCDR2. Unsupported configurations fail during endpoint creation; no core
+modifications or alternate wire formats are introduced.</p>
+<p>The standalone Java codecs retain broader wire-decoding tests, including bounded
+appendable nesting. Those tests do not imply end-to-end support for layouts the
+unmodified core rejects. Regenerate existing Java types after upgrading so their
+type support includes the representation restrictions.</p>
+</section>
+</section>
+<section id="annotations-and-names">
+<h2>Annotations and names<a class="headerlink" href="#annotations-and-names" title="Permalink to this heading">¶</a></h2>
+<p>The backend supports the following annotations for its implemented type mappings:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&#64;id</span></code> and <code class="docutils literal notranslate"><span class="pre">&#64;autoid</span></code> determine mutable member IDs through Cyclone’s AST.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&#64;final</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;appendable</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;mutable</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;optional</span></code> and <code class="docutils literal notranslate"><span class="pre">&#64;external</span></code> select
+framing and Java member representations.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&#64;key</span></code> and <code class="docutils literal notranslate"><span class="pre">&#64;must_understand</span></code> control keys and mutable member handling.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&#64;default</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;default_literal</span></code> and <code class="docutils literal notranslate"><span class="pre">&#64;value</span></code> determine defaults and enum values.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&#64;min</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;max</span></code> and <code class="docutils literal notranslate"><span class="pre">&#64;range</span></code> validate setters, including unsigned storage
+patterns. <code class="docutils literal notranslate"><span class="pre">&#64;unit</span></code> has no Java representation change.</p></li>
+<li><p>Enum <code class="docutils literal notranslate"><span class="pre">&#64;bit_bound</span></code> selects 8/16/32-bit XCDR2 storage while preserving a Java enum.</p></li>
+<li><p>User-defined scalar/string/enum annotations map to runtime Java annotations on
+classes, fields, accessors, enum constants and module packages. Each annotation
+has a public <code class="docutils literal notranslate"><span class="pre">&lt;Name&gt;Group</span></code> container for Java annotation compatibility.
+The core parser deduplicates identical applications and rejects conflicting
+repetitions; the backend uses only the annotations retained by that parser.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&#64;non_serialized</span></code> retains a transient Java field and its default while omitting
+the field from both the Java wire codec and the generated XTypes schema.
+Applying it to a key or union branch is diagnosed.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&#64;try_construct(USE_DEFAULT)</span></code> and <code class="docutils literal notranslate"><span class="pre">TRIM</span></code> recover bounded strings/sequences;
+<code class="docutils literal notranslate"><span class="pre">USE_DEFAULT</span></code> also handles unknown values of extensible enums. Final enums
+reject unknown values. Recovery consumes the full wire value, preserving the
+following field. Explicit member defaults are honored, and malformed wire
+lengths, invalid text and truncation still fail.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&#64;verbatim(language=&quot;java&quot;,</span> <span class="pre">...)</span></code> and <code class="docutils literal notranslate"><span class="pre">language=&quot;*&quot;</span></code> insert Java text at
+file/declaration positions; struct/union bodies support beginning/end placement.
+The core parser still prints its generic unsupported-verbatim warning, even
+though this backend consumes the retained annotation.</p></li>
+</ul>
+<p>The default naming convention preserves IDL names. <code class="docutils literal notranslate"><span class="pre">&#64;java_mapping</span></code> is a built-in
+annotation supplied by this backend; no separate IDL declaration is required:</p>
+<div class="highlight-idl notranslate"><div class="highlight"><pre><span></span>@java_mapping(apply_naming_convention<span class="o">=</span>JAVA_NAMING_CONVENTION,
+<span class="w">              </span>promote_integer_width<span class="o">=</span>TRUE,
+<span class="w">              </span>string_type<span class="o">=</span><span class="s2">&quot;java.lang.StringBuilder&quot;</span>)
+module<span class="w"> </span>EXAMPLE_TYPES<span class="w"> </span>{
+<span class="w">  </span>@final<span class="w"> </span>struct<span class="w"> </span>sensor_value<span class="w"> </span>{
+<span class="w">    </span>unsigned<span class="w"> </span><span class="nb">long</span><span class="w"> </span>sensor_id;
+<span class="w">    </span>unsigned<span class="w"> </span><span class="nb">long</span><span class="w"> </span><span class="nb">long</span><span class="w"> </span>counter;
+<span class="w">    </span><span class="nb">string</span><span class="o">&lt;</span><span class="mi">80</span><span class="o">&gt;</span><span class="w"> </span>label;
+<span class="w">  </span>};
+};
+</pre></div>
+</div>
+<p>This produces <code class="docutils literal notranslate"><span class="pre">example_types.SensorValue</span></code> with <code class="docutils literal notranslate"><span class="pre">getSensorId()</span></code> /
+<code class="docutils literal notranslate"><span class="pre">setSensorId(long)</span></code>, <code class="docutils literal notranslate"><span class="pre">getCounter()</span></code> returning <code class="docutils literal notranslate"><span class="pre">BigInteger</span></code> and a
+<code class="docutils literal notranslate"><span class="pre">StringBuilder</span></code> label. Unsigned 8/16/32/64-bit integers promote to
+<code class="docutils literal notranslate"><span class="pre">short</span></code> / <code class="docutils literal notranslate"><span class="pre">int</span></code> / <code class="docutils literal notranslate"><span class="pre">long</span></code> / <code class="docutils literal notranslate"><span class="pre">BigInteger</span></code> without changing wire widths.
+Promoted unsigned values are range checked. Primitive sequences use the promoted
+<code class="docutils literal notranslate"><span class="pre">org.omg.type.*Seq</span></code> interface; unsigned 64-bit sequences use
+<code class="docutils literal notranslate"><span class="pre">List&lt;BigInteger&gt;</span></code>. <code class="docutils literal notranslate"><span class="pre">string_type</span></code> supports <code class="docutils literal notranslate"><span class="pre">String</span></code>, <code class="docutils literal notranslate"><span class="pre">StringBuilder</span></code> and
+<code class="docutils literal notranslate"><span class="pre">StringBuffer</span></code> using their fully qualified names. Mutable string values compare
+by text in generated equality and hash methods.</p>
+<p>Options inherit from enclosing scopes; member annotations can override them.
+<code class="docutils literal notranslate"><span class="pre">constants_container=&quot;Numbers&quot;</span></code> places constants in a public final <code class="docutils literal notranslate"><span class="pre">Numbers</span></code>
+class in their mapped package. Java naming lowercases module names, converts type
+names to Pascal Case and enum literals/constants to uppercase, and supplies
+JavaBeans accessors. IDL-style accessors remain available to the provider.
+Filters continue to resolve original IDL field/enum names through generated
+name metadata. Transformed-name collisions are diagnosed before code generation.</p>
+<p>Java keywords and conflicting namespace prefixes are escaped. Generator storage
+uses dollar-prefixed names, which IDL identifiers cannot contain. Convenience
+getters are omitted when they would collide with mandatory accessors, Object
+methods or static codec helpers. Regenerate type JARs after generator upgrades.</p>
+<p>The unmodified core does not reliably support wchar union discriminators or
+negative signed 64-bit union labels. The Java generator rejects these declarations
+with explicit diagnostics. XTypes TypeObjects also restrict union labels to
+signed 32-bit values. Wide scalar/string members remain supported. Wide annotation
+members are rejected by the core parser, and conflicting repeated user annotations
+are rejected rather than patched into the parser. Annotation members must use
+supported scalar/string/enum types.
+Long double, maps, bit sets/masks and other unimplemented IDL
+building blocks remain outside this provider’s supported profile.</p>
+</section>
+<section id="bit-masks">
+<h2>Bit masks<a class="headerlink" href="#bit-masks" title="Permalink to this heading">¶</a></h2>
+<p>IDL bit masks generate immutable Java records backed by a <code class="docutils literal notranslate"><span class="pre">long</span></code> bit pattern.
+Each declared flag is a typed constant; <code class="docutils literal notranslate"><span class="pre">or</span></code>, <code class="docutils literal notranslate"><span class="pre">and</span></code> and <code class="docutils literal notranslate"><span class="pre">contains</span></code> combine
+and test flags, and <code class="docutils literal notranslate"><span class="pre">getValue</span></code>/<code class="docutils literal notranslate"><span class="pre">fromValue</span></code> expose the underlying pattern.
+For a 64-bit mask, the high bit is represented by <code class="docutils literal notranslate"><span class="pre">Long.MIN_VALUE</span></code>. Undefined
+flags are rejected. Widths from 1 through 64 bits use rounded 1/2/4/8-byte storage,
+with XCDR2 collection framing where required. Aliases, arrays, sequences, union
+branches, keys and optional members use the same codecs. The pinned core cannot
+encode optional bitmask members in XCDR1; those schemas advertise XCDR2 only.
+This mapping adds functional bitmask support and does not establish complete
+IDL4-Java conformance.</p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+    
+        <div id="show_right_sidebar">
+            <p><a class="toggle_right_sidebar" href="#"><span class="icon"><</span><span>Page contents<span></a></p>
+        </div>
+
+        <div id="right_sidebar">
+            <p><a class="toggle_right_sidebar" href="#"><span class="icon">></span><span>Page contents:<span></a></p>
+            <div class="page_toc">
+                <ul>
+<li><a class="reference internal" href="#">Richer IDL schemas</a><ul>
+<li><a class="reference internal" href="#optional-and-external-members">Optional and external members</a></li>
+<li><a class="reference internal" href="#inheritance">Inheritance</a></li>
+<li><a class="reference internal" href="#recursive-values">Recursive values</a></li>
+<li><a class="reference internal" href="#xcdr-and-schema-evolution">XCDR and schema evolution</a><ul>
+<li><a class="reference internal" href="#xcdr1-and-the-unmodified-core">XCDR1 and the unmodified core</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#annotations-and-names">Annotations and names</a></li>
+<li><a class="reference internal" href="#bit-masks">Bit masks</a></li>
+</ul>
+</li>
+</ul>
+
+            </div>
+        </div>
+    
+
+      <div class="clearer"></div>
+    </div>
+    <div class="button_nav_wrapper">
+        <div class="button_nav">
+            <div class="left">
+                
+                <a href="async.html">
+                    <span class="icon"><</span><span>Asynchronous data, predicates and listener diagnostics</span></a>
+                
+            </div>
+
+            <div class="right">
+                
+                    <a href="../examples.html"><span>Runnable Java examples</span><span class="icon">></span></a>
+                
+            </div>
+        </div>
+    </div>
+
+
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Cyclone DDS Java contributors.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 6.0.0.
+    </div>
+
+<p id="theme_credit">Styled using the <a href="https://github.com/piccolo-orm/piccolo_theme">Piccolo Theme</a></p>
+  </body>
+</html>
