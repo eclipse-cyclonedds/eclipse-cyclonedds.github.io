@@ -1,0 +1,459 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+
+    <title>IDL compiler &#8212; Cyclone DDS: TypeScript API, 11.1.1</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="_static/basic_mod.css?v=0.7.0-1" />
+    <link rel="stylesheet" type="text/css" href="_static/css/helpers.css" />
+    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+    <script src="_static/doctools.js"></script>
+    <script src="_static/sphinx_highlight.js"></script>
+    <script src="_static/js/helpers.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <script src="_static/js/petite-vue.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="How-to guides" href="howto.html" />
+    <link rel="prev" title="Getting started" href="getting_started.html" /> 
+  </head><body>
+
+<div id="top_nav">
+    
+
+    <nav>
+        <p id="toggle_sidebar">
+            <a href="#" title="Toggle sidebar">|||</a>
+        </p>
+        <h1><a href="index.html" title="Go to homepage">Cyclone DDS: TypeScript API, 11.1.1</a></h1>
+
+        <a id="mode_toggle" href="#" @click.prevent="handleClick" :title="mode">
+    <template v-if="mode == 'light'">
+        <svg width="100%" height="100%" viewBox="0 0 79 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"><g id="mode_light"><rect id="Bounds" x="0" y="-0" width="78.623" height="79.049" style="fill:none;"/><circle cx="39.311" cy="39.524" r="15.734" style="fill:#fff;"/><g id="beams"><g id="beam"><path id="beam1" serif:id="beam" d="M44.212,4.901c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.9,2.196 -4.9,4.901l-0,9.614c-0,2.705 2.196,4.901 4.9,4.901c2.705,0 4.901,-2.196 4.901,-4.901l0,-9.614Z" style="fill:#fff;"/></g><g id="beam2" serif:id="beam"><path id="beam3" serif:id="beam" d="M67.48,18.073c1.913,-1.912 1.913,-5.018 0,-6.931c-1.912,-1.912 -5.018,-1.912 -6.931,0l-6.798,6.799c-1.912,1.912 -1.912,5.018 0,6.931c1.913,1.912 5.018,1.912 6.931,-0l6.798,-6.799Z" style="fill:#fff;"/></g><g id="beam4" serif:id="beam"><path id="beam5" serif:id="beam" d="M25.728,61.108c1.912,-1.913 1.912,-5.018 -0,-6.931c-1.913,-1.913 -5.019,-1.913 -6.931,-0l-6.799,6.798c-1.912,1.913 -1.912,5.019 0,6.931c1.913,1.913 5.019,1.913 6.931,0l6.799,-6.798Z" style="fill:#fff;"/></g><g id="beam6" serif:id="beam"><path id="beam7" serif:id="beam" d="M60.682,54.177c-1.913,-1.913 -5.018,-1.913 -6.931,-0c-1.912,1.913 -1.912,5.018 0,6.931l6.798,6.798c1.913,1.913 5.019,1.913 6.931,0c1.913,-1.912 1.913,-5.018 0,-6.931l-6.798,-6.798Z" style="fill:#fff;"/></g><g id="beam8" serif:id="beam"><path id="beam9" serif:id="beam" d="M4.901,34.623c-2.705,0 -4.901,2.196 -4.901,4.901c0,2.705 2.196,4.901 4.901,4.901l9.614,0c2.705,0 4.901,-2.196 4.901,-4.901c0,-2.705 -2.196,-4.901 -4.901,-4.901l-9.614,0Z" style="fill:#fff;"/></g><g id="beam10" serif:id="beam"><path id="beam11" serif:id="beam" d="M44.212,64.534c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.9,2.196 -4.9,4.901l-0,9.614c-0,2.705 2.196,4.901 4.9,4.901c2.705,-0 4.901,-2.196 4.901,-4.901l0,-9.614Z" style="fill:#fff;"/></g><g id="beam12" serif:id="beam"><path id="beam13" serif:id="beam" d="M18.929,11.142c-1.912,-1.912 -5.018,-1.912 -6.931,0c-1.912,1.913 -1.912,5.019 0,6.931l6.799,6.799c1.912,1.912 5.018,1.912 6.931,-0c1.912,-1.913 1.912,-5.019 -0,-6.931l-6.799,-6.799Z" style="fill:#fff;"/></g><g id="beam14" serif:id="beam"><path id="beam15" serif:id="beam" d="M64.108,34.623c-2.705,0 -4.901,2.196 -4.901,4.901c-0,2.705 2.196,4.901 4.901,4.901l9.614,0c2.705,0 4.901,-2.196 4.901,-4.901c-0,-2.705 -2.196,-4.901 -4.901,-4.901l-9.614,0Z" style="fill:#fff;"/></g></g></g></svg>
+    </template>
+
+    <template v-if="mode == 'dark'">
+        <svg width="100%" height="100%" viewBox="0 0 79 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"><g id="mode_dark"><rect id="Bounds" x="0" y="-0" width="78.623" height="79.049" style="fill:none;"/><circle cx="39.311" cy="39.524" r="15.734" style="fill:#fff;"/><g id="beams"><g id="beam"><path id="beam1" serif:id="beam" d="M44.212,14.515c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,0 -4.901,2.196 -4.901,4.901c0,2.705 2.197,4.901 4.901,4.901c2.705,0 4.901,-2.196 4.901,-4.901Z" style="fill:#fff;"/></g><g id="beam2" serif:id="beam"><path id="beam3" serif:id="beam" d="M60.662,24.892c1.902,-1.902 1.902,-4.99 0,-6.892l-0.04,-0.039c-1.901,-1.902 -4.989,-1.902 -6.891,-0c-1.901,1.901 -1.901,4.989 0,6.891l0.04,0.04c1.902,1.901 4.989,1.901 6.891,-0Z" style="fill:#fff;"/></g><g id="beam4" serif:id="beam"><path id="beam5" serif:id="beam" d="M25.732,61.103c1.91,-1.91 1.91,-5.011 0,-6.921l-0.009,-0.01c-1.91,-1.91 -5.012,-1.91 -6.921,-0c-1.91,1.91 -1.91,5.011 -0,6.921l0.01,0.01c1.909,1.91 5.011,1.91 6.92,-0Z" style="fill:#fff;"/></g><g id="beam6" serif:id="beam"><path id="beam7" serif:id="beam" d="M60.672,54.167c-1.907,-1.907 -5.004,-1.907 -6.911,0l-0.02,0.02c-1.907,1.907 -1.907,5.004 0,6.911c1.907,1.907 5.004,1.907 6.911,-0l0.02,-0.02c1.907,-1.907 1.907,-5.004 0,-6.911Z" style="fill:#fff;"/></g><g id="beam8" serif:id="beam"><path id="beam9" serif:id="beam" d="M14.52,34.623c-2.702,0 -4.896,2.194 -4.896,4.896l0,0.01c0,2.702 2.194,4.896 4.896,4.896c2.702,0 4.896,-2.194 4.896,-4.896l-0,-0.01c-0,-2.702 -2.194,-4.896 -4.896,-4.896Z" style="fill:#fff;"/></g><g id="beam10" serif:id="beam"><path id="beam11" serif:id="beam" d="M44.212,64.534c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.901,2.196 -4.901,4.901c0,2.704 2.197,4.9 4.901,4.9c2.705,0 4.901,-2.196 4.901,-4.9Z" style="fill:#fff;"/></g><g id="beam12" serif:id="beam"><path id="beam13" serif:id="beam" d="M25.73,17.943c-1.911,-1.911 -5.015,-1.911 -6.926,0l-0.005,0.005c-1.911,1.911 -1.911,5.015 0,6.926c1.911,1.911 5.015,1.911 6.926,0l0.005,-0.005c1.911,-1.911 1.911,-5.014 -0,-6.926Z" style="fill:#fff;"/></g><g id="beam14" serif:id="beam"><path id="beam15" serif:id="beam" d="M64.098,34.623c-2.699,0 -4.891,2.192 -4.891,4.892l-0,0.019c-0,2.699 2.192,4.891 4.891,4.891c2.7,0 4.892,-2.192 4.892,-4.891l0,-0.019c0,-2.7 -2.192,-4.892 -4.892,-4.892Z" style="fill:#fff;"/></g></g></g></svg>
+    </template>
+
+    <template v-if="mode == 'darkest'">
+        <svg width="100%" height="100%" viewBox="0 0 79 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"><g id="mode_darkest"><rect id="Bounds" x="0" y="-0" width="78.623" height="79.049" style="fill:none;"/><path d="M39.315,23.791c8.684,-0 15.734,7.05 15.734,15.733c0,8.684 -7.05,15.734 -15.734,15.734c-8.683,0 -15.733,-7.05 -15.733,-15.734c-0,-8.683 7.05,-15.733 15.733,-15.733Zm0,4.737c6.069,0 10.997,4.927 10.997,10.996c-0,6.069 -4.928,10.996 -10.997,10.996c-6.068,0 -10.996,-4.927 -10.996,-10.996c0,-6.069 4.928,-10.996 10.996,-10.996Z" style="fill:#fff;"/><g id="beams"><g id="beam"><path id="beam1" serif:id="beam" d="M44.216,14.515c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,0 -4.9,2.196 -4.9,4.901c-0,2.705 2.196,4.901 4.9,4.901c2.705,0 4.901,-2.196 4.901,-4.901Z" style="fill:#fff;"/></g><g id="beam2" serif:id="beam"><path id="beam3" serif:id="beam" d="M60.666,24.892c1.902,-1.902 1.902,-4.99 0,-6.892l-0.04,-0.039c-1.901,-1.902 -4.989,-1.902 -6.891,-0c-1.901,1.901 -1.901,4.989 0,6.891l0.04,0.04c1.902,1.901 4.99,1.901 6.891,-0Z" style="fill:#fff;"/></g><g id="beam4" serif:id="beam"><path id="beam5" serif:id="beam" d="M25.737,61.103c1.909,-1.91 1.909,-5.011 -0,-6.921l-0.01,-0.01c-1.91,-1.91 -5.011,-1.91 -6.921,-0c-1.91,1.91 -1.91,5.011 -0,6.921l0.01,0.01c1.91,1.91 5.011,1.91 6.921,-0Z" style="fill:#fff;"/></g><g id="beam6" serif:id="beam"><path id="beam7" serif:id="beam" d="M60.676,54.167c-1.907,-1.907 -5.004,-1.907 -6.911,0l-0.02,0.02c-1.907,1.907 -1.907,5.004 0,6.911c1.907,1.907 5.004,1.907 6.911,-0l0.02,-0.02c1.907,-1.907 1.907,-5.004 0,-6.911Z" style="fill:#fff;"/></g><g id="beam8" serif:id="beam"><path id="beam9" serif:id="beam" d="M14.524,34.623c-2.702,0 -4.896,2.194 -4.896,4.896l0,0.01c0,2.702 2.194,4.896 4.896,4.896c2.702,0 4.896,-2.194 4.896,-4.896l0,-0.01c0,-2.702 -2.194,-4.896 -4.896,-4.896Z" style="fill:#fff;"/></g><g id="beam10" serif:id="beam"><path id="beam11" serif:id="beam" d="M44.216,64.534c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.9,2.196 -4.9,4.901c-0,2.704 2.196,4.9 4.9,4.9c2.705,0 4.901,-2.196 4.901,-4.9Z" style="fill:#fff;"/></g><g id="beam12" serif:id="beam"><path id="beam13" serif:id="beam" d="M25.734,17.943c-1.911,-1.911 -5.015,-1.911 -6.926,0l-0.005,0.005c-1.911,1.911 -1.911,5.015 0,6.926c1.911,1.911 5.015,1.911 6.926,0l0.005,-0.005c1.911,-1.911 1.911,-5.014 0,-6.926Z" style="fill:#fff;"/></g><g id="beam14" serif:id="beam"><path id="beam15" serif:id="beam" d="M64.103,34.623c-2.7,0 -4.892,2.192 -4.892,4.892l-0,0.019c-0,2.699 2.192,4.891 4.892,4.891c2.699,0 4.891,-2.192 4.891,-4.891l0,-0.019c0,-2.7 -2.192,-4.892 -4.891,-4.892Z" style="fill:#fff;"/></g></g></g></svg>
+    </template>
+</a>
+
+<script>
+(function() {
+    const LOCAL_STORAGE_KEY = 'piccoloThemeMode'
+
+    var initialMode = localStorage.getItem(LOCAL_STORAGE_KEY)
+
+    if (initialMode) {
+        // Make sure the value in local storage is valid
+        if (['light', 'dark', 'darkest'].indexOf(initialMode) == -1) {
+            initialMode = 'light'
+            localStorage.setItem(LOCAL_STORAGE_KEY, initialMode)
+        }
+    } else {
+        // Check if the client prefers dark mode
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            initialMode = 'dark'
+        } else {
+            initialMode = 'light'
+        }
+        localStorage.setItem(LOCAL_STORAGE_KEY, initialMode)
+    }
+
+    document.documentElement.dataset.mode = initialMode
+
+    PetiteVue.createApp({
+        'mode': initialMode,
+        handleClick() {
+            let currentMode = this.mode
+
+            if (currentMode == 'light') {
+                this.mode = 'dark'
+            } else if (currentMode == 'dark') {
+                this.mode = 'darkest'
+            } else if (currentMode == 'darkest') {
+                this.mode = 'light'
+            }
+
+            document.documentElement.dataset.mode = this.mode
+            localStorage.setItem(LOCAL_STORAGE_KEY, this.mode)
+
+            console.log(this.mode)
+        }
+    }).mount('#mode_toggle')
+})()
+</script>
+            <p class="mobile_search_link">
+                <a href="search.html" title="Search">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 65 64" fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2">
+                        <path d="M14.873 40.009c-2.315-3.943-3.642-8.532-3.642-13.429C11.231 11.91 23.141 0 37.811 0s26.58 11.91 26.58 26.58-11.91 26.58-26.58 26.58a26.44 26.44 0 0 1-14.277-4.161L9.739 62.794a3.12 3.12 0 0 1-4.413 0L.913 58.382c-1.217-1.218-1.217-3.196 0-4.413l13.96-13.96zM37.811 8.054c10.225 0 18.526 8.301 18.526 18.526s-8.301 18.526-18.526 18.526-18.526-8.301-18.526-18.526S27.586 8.054 37.811 8.054z" fill="#fff" />
+                    </svg>
+                </a>
+            </p>
+        
+
+        <div class="searchbox_wrapper">
+            
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+    </nav>
+</div>
+
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ddsts.html">The TypeScript binding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting started</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">IDL compiler</a></li>
+<li class="toctree-l1"><a class="reference internal" href="howto.html">How-to guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/index.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="distribution.html">Distribution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testing.html">Building, testing and benchmarking</a></li>
+</ul>
+
+        </div>
+      </div>
+
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="idl-compiler">
+<h1>IDL compiler<a class="headerlink" href="#idl-compiler" title="Permalink to this heading">¶</a></h1>
+<p id="index-0">The <code class="docutils literal notranslate"><span class="pre">idlts</span></code> launcher invokes the Cyclone DDS <code class="docutils literal notranslate"><span class="pre">idlc</span></code> frontend with the
+TypeScript backend. It writes a typed ES module (<code class="docutils literal notranslate"><span class="pre">.ts</span></code>) and a runnable
+JavaScript module (<code class="docutils literal notranslate"><span class="pre">.mjs</span></code>). Regenerate both when the IDL changes.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>npx<span class="w"> </span>idlts<span class="w"> </span>-I<span class="w"> </span>common<span class="w"> </span>-D<span class="w"> </span>USE_SENSOR<span class="w"> </span>Reading.idl<span class="w"> </span>-o<span class="w"> </span>generated
+</pre></div>
+</div>
+<p>To validate a single input in CI, run <code class="docutils literal notranslate"><span class="pre">npx</span> <span class="pre">idlts</span> <span class="pre">--check</span> <span class="pre">Reading.idl</span></code>.
+This runs generation in a temporary directory, verifies both output files
+and removes the directory. Compiler diagnostics go to the terminal and
+a failed check returns a nonzero exit status. Include the same <code class="docutils literal notranslate"><span class="pre">-I</span></code>,
+<code class="docutils literal notranslate"><span class="pre">-D</span></code> and <code class="docutils literal notranslate"><span class="pre">--lower-bitsets</span></code> options as your normal build. Omit <code class="docutils literal notranslate"><span class="pre">-o</span></code>
+and <code class="docutils literal notranslate"><span class="pre">-b</span></code>. Run <code class="docutils literal notranslate"><span class="pre">npx</span> <span class="pre">idlts</span> <span class="pre">--help</span></code> for launcher options, <code class="docutils literal notranslate"><span class="pre">-h</span></code> for the
+compiler options or <code class="docutils literal notranslate"><span class="pre">--version</span></code> for the binding version.</p>
+<p>The launcher defaults to final extensibility. Use explicit IDL annotations
+when other language bindings share the definition. The frontend resolves
+includes, constants, typedefs and union labels.</p>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-text">Type mapping</span><a class="headerlink" href="#id1" title="Permalink to this table">¶</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>IDL</p></th>
+<th class="head"><p>TypeScript value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Integer up to 32 bits, float, double</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">number</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Signed or unsigned 64-bit integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bigint</span></code>, for example <code class="docutils literal notranslate"><span class="pre">123n</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>String, boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code>, <code class="docutils literal notranslate"><span class="pre">boolean</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wchar</span></code></p></td>
+<td><p>Numeric UTF-16 code unit outside the surrogate range</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">wstring</span></code> or <code class="docutils literal notranslate"><span class="pre">wstring&lt;N&gt;</span></code></p></td>
+<td><p>JavaScript string, bounded in UTF-16 code units</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&#64;external</span></code> member</p></td>
+<td><p>The underlying value, with no pointer or wrapper</p></td>
+</tr>
+<tr class="row-even"><td><p>Sequence or fixed array</p></td>
+<td><p>Array with the declared bounds or dimensions</p></td>
+</tr>
+<tr class="row-odd"><td><p>Bitmask</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">number</span></code> through 32 bits, otherwise <code class="docutils literal notranslate"><span class="pre">bigint</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Enum</p></td>
+<td><p>Named numeric value</p></td>
+</tr>
+<tr class="row-odd"><td><p>Struct</p></td>
+<td><p>Object with named properties</p></td>
+</tr>
+<tr class="row-even"><td><p>Union</p></td>
+<td><p>Object with <code class="docutils literal notranslate"><span class="pre">discriminator</span></code> and the selected branch’s <code class="docutils literal notranslate"><span class="pre">value</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Optional member</p></td>
+<td><p>Optional property, omitted when absent</p></td>
+</tr>
+</tbody>
+</table>
+<p>For octet sequences and fixed octet arrays, generated TypeScript accepts a
+<code class="docutils literal notranslate"><span class="pre">Uint8Array</span></code>, a Node.js <code class="docutils literal notranslate"><span class="pre">Buffer</span></code> or an array of numbers in the range 0 to 255.
+Typed byte inputs use a bulk copy. Recompile existing IDL to update the
+generated TypeScript declarations. Decoding returns independent number arrays.</p>
+<section id="wide-text-and-external-storage">
+<h2>Wide text and external storage<a class="headerlink" href="#wide-text-and-external-storage" title="Permalink to this heading">¶</a></h2>
+<div class="highlight-idl notranslate" id="index-1"><div class="highlight"><pre><span></span>@final<span class="w"> </span>struct<span class="w"> </span>Display<span class="w"> </span>{
+<span class="w">  </span>wchar<span class="w"> </span><span class="nb">symbol</span>;
+<span class="w">  </span>wstring<span class="o">&lt;</span><span class="mi">8</span><span class="o">&gt;</span><span class="w"> </span>title;
+<span class="w">  </span>@external<span class="w"> </span><span class="nb">long</span><span class="w"> </span>count;
+};
+</pre></div>
+</div>
+<div class="highlight-typescript notranslate"><div class="highlight"><pre><span></span><span class="kd">const</span><span class="w"> </span><span class="nx">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">symbol</span><span class="o">:</span><span class="w"> </span><span class="kt">0x03a9</span><span class="p">,</span><span class="w"> </span><span class="nx">title</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;A🌍&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">count</span><span class="o">:</span><span class="w"> </span><span class="kt">42</span><span class="w"> </span><span class="p">};</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">bytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">DisplayType</span><span class="p">.</span><span class="nx">serialize</span><span class="p">(</span><span class="nx">value</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">DisplayType</span><span class="p">.</span><span class="nx">deserialize</span><span class="p">(</span><span class="nx">bytes</span><span class="p">).</span><span class="nx">title</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>The title uses three UTF-16 code units. A supplementary character such as
+the globe occupies two units, so it fits in <code class="docutils literal notranslate"><span class="pre">wstring&lt;2&gt;</span></code> and cannot be a
+single <code class="docutils literal notranslate"><span class="pre">wchar</span></code>. A wide string carries its byte length followed by UTF-16
+in the selected byte order without a terminator. Embedded NUL and malformed
+surrogate pairs are rejected. Ordinary <code class="docutils literal notranslate"><span class="pre">string</span></code> bounds count UTF-8 bytes.
+The Cyclone 11.1 frontend does not preserve <code class="docutils literal notranslate"><span class="pre">wchar</span></code> union case labels
+reliably, so the generator rejects that discriminator.</p>
+<p><code class="docutils literal notranslate"><span class="pre">&#64;external</span></code> affects storage in native mappings. Struct members and union
+branches have the same wire encoding as their underlying values. Only
+<code class="docutils literal notranslate"><span class="pre">&#64;optional</span></code> allows a struct property to be omitted.</p>
+</section>
+<section id="legacy-keys">
+<h2>Legacy keys<a class="headerlink" href="#legacy-keys" title="Permalink to this heading">¶</a></h2>
+<div class="highlight-idl notranslate" id="index-2"><div class="highlight"><pre><span></span>struct<span class="w"> </span>Location<span class="w"> </span>{<span class="w"> </span><span class="nb">long</span><span class="w"> </span>id;<span class="w"> </span><span class="nb">string</span><span class="w"> </span>label;<span class="w"> </span>};
+struct<span class="w"> </span>Report<span class="w"> </span>{<span class="w"> </span>Location<span class="w"> </span>site;<span class="w"> </span><span class="nb">long</span><span class="w"> </span>count;<span class="w"> </span>};
+<span class="o">#</span>pragma<span class="w"> </span>keylist<span class="w"> </span>Report<span class="w"> </span>site.id
+</pre></div>
+</div>
+<p>The frontend resolves the key path before generation. For this example,
+pass <code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">site:</span> <span class="pre">{</span> <span class="pre">id:</span> <span class="pre">5,</span> <span class="pre">label:</span> <span class="pre">'west'</span> <span class="pre">}</span> <span class="pre">}</span></code> to <code class="docutils literal notranslate"><span class="pre">registerInstance()</span></code>.
+Changing <code class="docutils literal notranslate"><span class="pre">label</span></code> preserves the instance. An empty list selects a keyless
+topic. Declare key fields separately because a shared declaration can mark
+all its declarators as keys. Keep legacy pragmas and <code class="docutils literal notranslate"><span class="pre">&#64;key</span></code> in separate
+translation units. Use <code class="docutils literal notranslate"><span class="pre">npx</span> <span class="pre">idlts</span> <span class="pre">-f</span> <span class="pre">keylist</span> <span class="pre">Legacy.idl</span></code> when pragma
+processing must be enabled alongside other annotations.</p>
+<p>Cyclone 11.1’s dynamic descriptor builder excludes wide key fields. The
+binding supplies key offsets for generated flat final structs with scalar
+or string fields and XTypes metadata. For more complex keyed topics use a
+numeric or narrow string key and keep wide text in the payload.</p>
+</section>
+<section id="choose-an-encoding">
+<h2>Choose an encoding<a class="headerlink" href="#choose-an-encoding" title="Permalink to this heading">¶</a></h2>
+<p>The generated type support exposes <code class="docutils literal notranslate"><span class="pre">representations</span></code> and
+<code class="docutils literal notranslate"><span class="pre">defaultRepresentation</span></code>. Final-only graphs default to XCDR1, and
+appendable and mutable graphs default to XCDR2 when available. Explicit
+IDL restrictions apply across the graph. Regenerate older mappings to
+enable the new XCDR1 choices.</p>
+<div class="highlight-typescript notranslate"><div class="highlight"><pre><span></span><span class="kd">const</span><span class="w"> </span><span class="nx">writer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">topic</span><span class="p">.</span><span class="nx">createWriter</span><span class="p">({</span><span class="w"> </span><span class="nx">dataRepresentation</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;xcdr1&#39;</span><span class="w"> </span><span class="p">});</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">frame</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">DisplayType</span><span class="p">.</span><span class="nx">serialize</span><span class="p">(</span><span class="nx">value</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">representation</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;xcdr1&#39;</span><span class="w"> </span><span class="p">});</span>
+</pre></div>
+</div>
+<p>XCDR1 appendable samples use plain CDR. The sample or optional parameter
+supplies the end boundary. Nested appendable members without an independent
+boundary, including collection elements, require XCDR2. XCDR2 prefixes the
+aggregate with a length header. Place new fields at the end of
+appendable types.</p>
+<p>Mutable types use XCDR1 parameter lists or XCDR2 member headers. Use stable
+member IDs. The XCDR1 decoder accepts short and extended headers and the
+encoder emits extended headers. Unknown members marked <code class="docutils literal notranslate"><span class="pre">&#64;must_understand</span></code>
+cause decoding to fail.</p>
+<p>When type library support is enabled, generated mappings include XTypes
+TypeInformation and TypeMapping for discovery. The <code class="docutils literal notranslate"><span class="pre">-t</span></code> flag suppresses
+this metadata. See <a class="reference internal" href="howtos/matching.html"><span class="doc">Match a reader with a writer</span></a> for strict validation.</p>
+</section>
+<section id="typed-vector-buffers">
+<h2>Typed vector buffers<a class="headerlink" href="#typed-vector-buffers" title="Permalink to this heading">¶</a></h2>
+<p id="index-3">Use <code class="docutils literal notranslate"><span class="pre">withTypedVectors()</span></code> on generated type support to select top-level
+numeric arrays or sequences of fixed-layout values. The new mapping uses
+<code class="docutils literal notranslate"><span class="pre">Float64Array</span></code> for the selected fields and XCDR2 for serialization.
+The IDL type name, XTypes metadata and wire layout stay the same.
+A reader using the ordinary object mapping can receive samples from a
+typed-vector writer, and either writer can send to a typed-vector reader.
+Use XCDR2 on the ordinary writer. Cyclone requires consistent topic QoS
+inside a single participant, so use separate participants when the two
+mappings advertise different representation lists.</p>
+<div class="highlight-idl notranslate"><div class="highlight"><pre><span></span>@final<span class="w"> </span>struct<span class="w"> </span><span class="nb">Vector</span><span class="w"> </span>{<span class="w"> </span><span class="nb">double</span><span class="w"> </span>xyz[<span class="mi">3</span>];<span class="w"> </span><span class="nb">float</span><span class="w"> </span>confidence;<span class="w"> </span>octet<span class="w"> </span>category;<span class="w"> </span>};
+@final<span class="w"> </span>struct<span class="w"> </span>Frame<span class="w"> </span>{<span class="w"> </span>unsigned<span class="w"> </span><span class="nb">long</span><span class="w"> </span>frameId;<span class="w"> </span>sequence<span class="o">&lt;</span><span class="nb">Vector</span>,<span class="w"> </span><span class="mi">1024</span><span class="o">&gt;</span><span class="w"> </span>vectors;<span class="w"> </span>};
+</pre></div>
+</div>
+<p>This sequence has five numbers per vector. Flatten each element in IDL field
+order. Fixed multidimensional arrays use row-major order.</p>
+<div class="highlight-typescript notranslate"><div class="highlight"><pre><span></span><span class="kd">const</span><span class="w"> </span><span class="nx">PackedFrameType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">FrameType</span><span class="p">.</span><span class="nx">withTypedVectors</span><span class="p">(</span><span class="s1">&#39;vectors&#39;</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">topic</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">participant</span><span class="p">.</span><span class="nx">createTopic</span><span class="p">(</span><span class="s1">&#39;Frames&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">PackedFrameType</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">writer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">topic</span><span class="p">.</span><span class="nx">createWriter</span><span class="p">();</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">reader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">topic</span><span class="p">.</span><span class="nx">createReader</span><span class="p">();</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">vectors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Float64Array</span><span class="p">(</span><span class="mf">5</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1024</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">receive</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">vectorBuffers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">vectors</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">};</span>
+
+<span class="nx">writer</span><span class="p">.</span><span class="nx">write</span><span class="p">({</span><span class="w"> </span><span class="nx">frameId</span><span class="o">:</span><span class="w"> </span><span class="kt">7</span><span class="p">,</span><span class="w"> </span><span class="nx">vectors</span><span class="o">:</span><span class="w"> </span><span class="kt">Float64Array.of</span><span class="p">(</span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="mf">2</span><span class="p">,</span><span class="w"> </span><span class="mf">3</span><span class="p">,</span><span class="w"> </span><span class="mf">0.75</span><span class="p">,</span><span class="w"> </span><span class="mf">4</span><span class="p">)</span><span class="w"> </span><span class="p">});</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">frame</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">reader</span><span class="p">.</span><span class="nx">takeOne</span><span class="p">(</span><span class="kc">undefined</span><span class="p">,</span><span class="w"> </span><span class="nx">receive</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Each value is checked against its original IDL numeric type when writing,
+including integer range, float overflow and collection bounds. Eligible
+elements contain 8-, 16-, or 32-bit integers, <code class="docutils literal notranslate"><span class="pre">float</span></code> or
+<code class="docutils literal notranslate"><span class="pre">double</span></code>, fixed numeric arrays or final fixed-layout structs. Octet
+collections such as <code class="docutils literal notranslate"><span class="pre">sequence&lt;octet&gt;</span></code> keep their ordinary representation.</p>
+<p>Without <code class="docutils literal notranslate"><span class="pre">vectorBuffers</span></code>, decoded vectors allocate their own storage.
+When a supplied buffer is large enough, the result covers just the
+decoded values and a subsequent take can overwrite them. Use a separate
+buffer for each selected field. If storage is too small or shares the
+serialized input’s backing store, decoding allocates a new array instead.
+Keep input vectors and the CDR destination in separate backing stores
+when using <code class="docutils literal notranslate"><span class="pre">serializeInto</span></code>.</p>
+</section>
+<section id="recursive-types-and-inheritance">
+<h2>Recursive types and inheritance<a class="headerlink" href="#recursive-types-and-inheritance" title="Permalink to this heading">¶</a></h2>
+<p id="index-4">A forward declaration lets a sequence refer back to a named struct or
+union. Use an empty sequence to terminate a branch.</p>
+<div class="highlight-idl notranslate"><div class="highlight"><pre><span></span>module<span class="w"> </span>Graph<span class="w"> </span>{
+<span class="w">  </span>struct<span class="w"> </span>Node;
+<span class="w">  </span>@final<span class="w"> </span>struct<span class="w"> </span>Node<span class="w"> </span>{
+<span class="w">    </span>@key<span class="w"> </span><span class="nb">long</span><span class="w"> </span>id;
+<span class="w">    </span>sequence<span class="o">&lt;</span>Node,<span class="w"> </span><span class="mi">4</span><span class="o">&gt;</span><span class="w"> </span>children;
+<span class="w">  </span>};
+};
+</pre></div>
+</div>
+<div class="highlight-typescript notranslate"><div class="highlight"><pre><span></span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Graph_NodeType</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;./generated/Graph.js&#39;</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">root</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="kt">1</span><span class="p">,</span><span class="w"> </span><span class="nx">children</span><span class="o">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="kt">2</span><span class="p">,</span><span class="w"> </span><span class="nx">children</span><span class="o">:</span><span class="w"> </span><span class="p">[]</span><span class="w"> </span><span class="p">}]</span><span class="w"> </span><span class="p">};</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">Graph_NodeType</span><span class="p">.</span><span class="nx">serialize</span><span class="p">(</span><span class="nx">root</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">copy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">Graph_NodeType</span><span class="p">.</span><span class="nx">deserialize</span><span class="p">(</span><span class="nx">data</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>The key identifies the root instance. The native dynamic type API resolves
+references when constructing keyed descriptors. Recursive type discovery
+requires recursive XTypes support in the core. The codec permits up to
+64 nested recursive references on a path. Cyclic JavaScript objects exceed
+this limit. Recursive paths must cross a sequence or an optional struct member.
+For a linked list, use <code class="docutils literal notranslate"><span class="pre">&#64;external</span> <span class="pre">&#64;optional</span> <span class="pre">Node</span> <span class="pre">next</span></code> and omit <code class="docutils literal notranslate"><span class="pre">next</span></code>
+on the last node.</p>
+<p>Derived structs expose inherited fields on the same object as the declared
+fields. A derived writer accepts the base key in <code class="docutils literal notranslate"><span class="pre">registerInstance()</span></code>.
+The compiler retains the member IDs and generates the XTypes metadata for
+the declared inheritance hierarchy.</p>
+<p>Fixed multidimensional arrays use nested arrays in declaration order.
+For example, <code class="docutils literal notranslate"><span class="pre">long</span> <span class="pre">grid[2][3]</span></code> takes two rows of three numbers. The limit
+of one million elements applies to the product of the dimensions. For
+octets each row can be a Uint8Array. IDL constants for supported numeric,
+boolean, string and enum values are exported with their resolved values.</p>
+</section>
+<section id="bitmasks">
+<h2>Bitmasks<a class="headerlink" href="#bitmasks" title="Permalink to this heading">¶</a></h2>
+<div class="highlight-idl notranslate" id="index-5"><div class="highlight"><pre><span></span>@bit_bound(<span class="mi">10</span>)<span class="w"> </span>bitmask<span class="w"> </span>Options<span class="w"> </span>{<span class="w"> </span>Enabled,<span class="w"> </span>@position(<span class="mi">9</span>)<span class="w"> </span>Fast<span class="w"> </span>};
+@bit_bound(<span class="mi">64</span>)<span class="w"> </span>bitmask<span class="w"> </span>Wide<span class="w"> </span>{<span class="w"> </span>Low,<span class="w"> </span>@position(<span class="mi">63</span>)<span class="w"> </span>High<span class="w"> </span>};
+</pre></div>
+</div>
+<p>The generated <code class="docutils literal notranslate"><span class="pre">Options.Enabled</span></code> and <code class="docutils literal notranslate"><span class="pre">Options.Fast</span></code> values are 1 and
+512. Combine them using <code class="docutils literal notranslate"><span class="pre">Options.Enabled</span> <span class="pre">|</span> <span class="pre">Options.Fast</span></code>. For a 32-bit
+mask use <code class="docutils literal notranslate"><span class="pre">(a</span> <span class="pre">|</span> <span class="pre">b)</span> <span class="pre">&gt;&gt;&gt;</span> <span class="pre">0</span></code> to keep the result unsigned. Bounds above
+32 use bigint, so <code class="docutils literal notranslate"><span class="pre">Wide.High</span></code> equals <code class="docutils literal notranslate"><span class="pre">1n</span> <span class="pre">&lt;&lt;</span> <span class="pre">63n</span></code>. Both encoding and
+decoding reject bits at undeclared positions.</p>
+</section>
+<section id="packed-bitsets">
+<h2>Packed bitsets<a class="headerlink" href="#packed-bitsets" title="Permalink to this heading">¶</a></h2>
+<p id="index-6">Cyclone DDS 11.1 cannot parse native IDL bitsets. The npm launcher offers
+an explicit compatibility mode for applications that can agree on a
+packed unsigned integer. Use one input file per invocation.</p>
+<div class="highlight-idl notranslate"><div class="highlight"><pre><span></span>bitset<span class="w"> </span>Controls<span class="w"> </span>{
+<span class="w">  </span>bitfield<span class="o">&lt;</span><span class="mi">1</span><span class="o">&gt;</span><span class="w"> </span>active;
+<span class="w">  </span>bitfield<span class="o">&lt;</span><span class="mi">3</span>,<span class="w"> </span>int8<span class="o">&gt;</span><span class="w"> </span>delta;
+<span class="w">  </span>bitfield<span class="o">&lt;</span><span class="mi">4</span><span class="o">&gt;</span><span class="w"> </span>channel;
+};
+@final<span class="w"> </span>struct<span class="w"> </span>Packet<span class="w"> </span>{<span class="w"> </span>Controls<span class="w"> </span>bits;<span class="w"> </span>};
+</pre></div>
+</div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>npx<span class="w"> </span>idlts<span class="w"> </span>--lower-bitsets<span class="w"> </span>Packed.idl<span class="w"> </span>-o<span class="w"> </span>generated
+</pre></div>
+</div>
+<div class="highlight-typescript notranslate"><div class="highlight"><pre><span></span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Controls</span><span class="p">,</span><span class="w"> </span><span class="nx">PacketType</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;./generated/Packed.js&#39;</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">bits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">Controls</span><span class="p">.</span><span class="nx">pack</span><span class="p">({</span><span class="w"> </span><span class="nx">active</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="p">,</span><span class="w"> </span><span class="nx">delta</span><span class="o">:</span><span class="w"> </span><span class="o">-</span><span class="mf">2</span><span class="p">,</span><span class="w"> </span><span class="nx">channel</span><span class="o">:</span><span class="w"> </span><span class="kt">7</span><span class="w"> </span><span class="p">});</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">bytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">PacketType</span><span class="p">.</span><span class="nx">serialize</span><span class="p">({</span><span class="w"> </span><span class="nx">bits</span><span class="w"> </span><span class="p">});</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">fields</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">Controls</span><span class="p">.</span><span class="nx">unpack</span><span class="p">(</span><span class="nx">PacketType</span><span class="p">.</span><span class="nx">deserialize</span><span class="p">(</span><span class="nx">bytes</span><span class="p">).</span><span class="nx">bits</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Share <code class="docutils literal notranslate"><span class="pre">generated/Packed.wire.idl</span></code> with other language bindings. This
+file declares the unsigned typedef used for discovery and serialization.
+Peers expecting a native bitset TypeObject will see a different type.
+Direct <code class="docutils literal notranslate"><span class="pre">idlc</span> <span class="pre">-l</span> <span class="pre">ts</span></code> invocation does not perform this conversion.</p>
+<p>Fields occupy successive bits from least to most significant. Unnamed
+fields reserve padding. A previously declared base bitset can supply the
+first fields. The total width must be 1 to 64 bits. Use decimal widths
+after preprocessing. A one-bit field defaults to boolean, other fields
+default to unsigned, and explicit signed integers use two’s complement.
+Fields wider than 32 bits and packed values wider than 32 bits use bigint.</p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+    
+        <div id="show_right_sidebar">
+            <p><a class="toggle_right_sidebar" href="#"><span class="icon"><</span><span>Page contents<span></a></p>
+        </div>
+
+        <div id="right_sidebar">
+            <p><a class="toggle_right_sidebar" href="#"><span class="icon">></span><span>Page contents:<span></a></p>
+            <div class="page_toc">
+                <ul>
+<li><a class="reference internal" href="#">IDL compiler</a><ul>
+<li><a class="reference internal" href="#wide-text-and-external-storage">Wide text and external storage</a></li>
+<li><a class="reference internal" href="#legacy-keys">Legacy keys</a></li>
+<li><a class="reference internal" href="#choose-an-encoding">Choose an encoding</a></li>
+<li><a class="reference internal" href="#typed-vector-buffers">Typed vector buffers</a></li>
+<li><a class="reference internal" href="#recursive-types-and-inheritance">Recursive types and inheritance</a></li>
+<li><a class="reference internal" href="#bitmasks">Bitmasks</a></li>
+<li><a class="reference internal" href="#packed-bitsets">Packed bitsets</a></li>
+</ul>
+</li>
+</ul>
+
+            </div>
+        </div>
+    
+
+      <div class="clearer"></div>
+    </div>
+    <div class="button_nav_wrapper">
+        <div class="button_nav">
+            <div class="left">
+                
+                <a href="getting_started.html">
+                    <span class="icon"><</span><span>Getting started</span></a>
+                
+            </div>
+
+            <div class="right">
+                
+                    <a href="howto.html"><span>How-to guides</span><span class="icon">></span></a>
+                
+            </div>
+        </div>
+    </div>
+
+
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Cyclone DDS TypeScript contributors.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 6.0.0.
+    </div>
+
+<p id="theme_credit">Styled using the <a href="https://github.com/piccolo-orm/piccolo_theme">Piccolo Theme</a></p>
+  </body>
+</html>
