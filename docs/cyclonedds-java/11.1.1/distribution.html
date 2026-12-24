@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+
+    <title>Development distributions &#8212; Cyclone DDS: Java API, 11.1.1</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="_static/basic_mod.css?v=0.7.0-1" />
+    <link rel="stylesheet" type="text/css" href="_static/css/helpers.css" />
+    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+    <script src="_static/doctools.js"></script>
+    <script src="_static/sphinx_highlight.js"></script>
+    <script src="_static/js/helpers.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <script src="_static/js/petite-vue.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Comparison with RTI Connext and OpenSplice" href="comparison.html" />
+    <link rel="prev" title="Subscriber and reader" href="api/sub.html" /> 
+  </head><body>
+
+<div id="top_nav">
+    
+
+    <nav>
+        <p id="toggle_sidebar">
+            <a href="#" title="Toggle sidebar">|||</a>
+        </p>
+        <h1><a href="index.html" title="Go to homepage">Cyclone DDS: Java API, 11.1.1</a></h1>
+
+        <a id="mode_toggle" href="#" @click.prevent="handleClick" :title="mode">
+    <template v-if="mode == 'light'">
+        <svg width="100%" height="100%" viewBox="0 0 79 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"><g id="mode_light"><rect id="Bounds" x="0" y="-0" width="78.623" height="79.049" style="fill:none;"/><circle cx="39.311" cy="39.524" r="15.734" style="fill:#fff;"/><g id="beams"><g id="beam"><path id="beam1" serif:id="beam" d="M44.212,4.901c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.9,2.196 -4.9,4.901l-0,9.614c-0,2.705 2.196,4.901 4.9,4.901c2.705,0 4.901,-2.196 4.901,-4.901l0,-9.614Z" style="fill:#fff;"/></g><g id="beam2" serif:id="beam"><path id="beam3" serif:id="beam" d="M67.48,18.073c1.913,-1.912 1.913,-5.018 0,-6.931c-1.912,-1.912 -5.018,-1.912 -6.931,0l-6.798,6.799c-1.912,1.912 -1.912,5.018 0,6.931c1.913,1.912 5.018,1.912 6.931,-0l6.798,-6.799Z" style="fill:#fff;"/></g><g id="beam4" serif:id="beam"><path id="beam5" serif:id="beam" d="M25.728,61.108c1.912,-1.913 1.912,-5.018 -0,-6.931c-1.913,-1.913 -5.019,-1.913 -6.931,-0l-6.799,6.798c-1.912,1.913 -1.912,5.019 0,6.931c1.913,1.913 5.019,1.913 6.931,0l6.799,-6.798Z" style="fill:#fff;"/></g><g id="beam6" serif:id="beam"><path id="beam7" serif:id="beam" d="M60.682,54.177c-1.913,-1.913 -5.018,-1.913 -6.931,-0c-1.912,1.913 -1.912,5.018 0,6.931l6.798,6.798c1.913,1.913 5.019,1.913 6.931,0c1.913,-1.912 1.913,-5.018 0,-6.931l-6.798,-6.798Z" style="fill:#fff;"/></g><g id="beam8" serif:id="beam"><path id="beam9" serif:id="beam" d="M4.901,34.623c-2.705,0 -4.901,2.196 -4.901,4.901c0,2.705 2.196,4.901 4.901,4.901l9.614,0c2.705,0 4.901,-2.196 4.901,-4.901c0,-2.705 -2.196,-4.901 -4.901,-4.901l-9.614,0Z" style="fill:#fff;"/></g><g id="beam10" serif:id="beam"><path id="beam11" serif:id="beam" d="M44.212,64.534c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.9,2.196 -4.9,4.901l-0,9.614c-0,2.705 2.196,4.901 4.9,4.901c2.705,-0 4.901,-2.196 4.901,-4.901l0,-9.614Z" style="fill:#fff;"/></g><g id="beam12" serif:id="beam"><path id="beam13" serif:id="beam" d="M18.929,11.142c-1.912,-1.912 -5.018,-1.912 -6.931,0c-1.912,1.913 -1.912,5.019 0,6.931l6.799,6.799c1.912,1.912 5.018,1.912 6.931,-0c1.912,-1.913 1.912,-5.019 -0,-6.931l-6.799,-6.799Z" style="fill:#fff;"/></g><g id="beam14" serif:id="beam"><path id="beam15" serif:id="beam" d="M64.108,34.623c-2.705,0 -4.901,2.196 -4.901,4.901c-0,2.705 2.196,4.901 4.901,4.901l9.614,0c2.705,0 4.901,-2.196 4.901,-4.901c-0,-2.705 -2.196,-4.901 -4.901,-4.901l-9.614,0Z" style="fill:#fff;"/></g></g></g></svg>
+    </template>
+
+    <template v-if="mode == 'dark'">
+        <svg width="100%" height="100%" viewBox="0 0 79 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"><g id="mode_dark"><rect id="Bounds" x="0" y="-0" width="78.623" height="79.049" style="fill:none;"/><circle cx="39.311" cy="39.524" r="15.734" style="fill:#fff;"/><g id="beams"><g id="beam"><path id="beam1" serif:id="beam" d="M44.212,14.515c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,0 -4.901,2.196 -4.901,4.901c0,2.705 2.197,4.901 4.901,4.901c2.705,0 4.901,-2.196 4.901,-4.901Z" style="fill:#fff;"/></g><g id="beam2" serif:id="beam"><path id="beam3" serif:id="beam" d="M60.662,24.892c1.902,-1.902 1.902,-4.99 0,-6.892l-0.04,-0.039c-1.901,-1.902 -4.989,-1.902 -6.891,-0c-1.901,1.901 -1.901,4.989 0,6.891l0.04,0.04c1.902,1.901 4.989,1.901 6.891,-0Z" style="fill:#fff;"/></g><g id="beam4" serif:id="beam"><path id="beam5" serif:id="beam" d="M25.732,61.103c1.91,-1.91 1.91,-5.011 0,-6.921l-0.009,-0.01c-1.91,-1.91 -5.012,-1.91 -6.921,-0c-1.91,1.91 -1.91,5.011 -0,6.921l0.01,0.01c1.909,1.91 5.011,1.91 6.92,-0Z" style="fill:#fff;"/></g><g id="beam6" serif:id="beam"><path id="beam7" serif:id="beam" d="M60.672,54.167c-1.907,-1.907 -5.004,-1.907 -6.911,0l-0.02,0.02c-1.907,1.907 -1.907,5.004 0,6.911c1.907,1.907 5.004,1.907 6.911,-0l0.02,-0.02c1.907,-1.907 1.907,-5.004 0,-6.911Z" style="fill:#fff;"/></g><g id="beam8" serif:id="beam"><path id="beam9" serif:id="beam" d="M14.52,34.623c-2.702,0 -4.896,2.194 -4.896,4.896l0,0.01c0,2.702 2.194,4.896 4.896,4.896c2.702,0 4.896,-2.194 4.896,-4.896l-0,-0.01c-0,-2.702 -2.194,-4.896 -4.896,-4.896Z" style="fill:#fff;"/></g><g id="beam10" serif:id="beam"><path id="beam11" serif:id="beam" d="M44.212,64.534c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.901,2.196 -4.901,4.901c0,2.704 2.197,4.9 4.901,4.9c2.705,0 4.901,-2.196 4.901,-4.9Z" style="fill:#fff;"/></g><g id="beam12" serif:id="beam"><path id="beam13" serif:id="beam" d="M25.73,17.943c-1.911,-1.911 -5.015,-1.911 -6.926,0l-0.005,0.005c-1.911,1.911 -1.911,5.015 0,6.926c1.911,1.911 5.015,1.911 6.926,0l0.005,-0.005c1.911,-1.911 1.911,-5.014 -0,-6.926Z" style="fill:#fff;"/></g><g id="beam14" serif:id="beam"><path id="beam15" serif:id="beam" d="M64.098,34.623c-2.699,0 -4.891,2.192 -4.891,4.892l-0,0.019c-0,2.699 2.192,4.891 4.891,4.891c2.7,0 4.892,-2.192 4.892,-4.891l0,-0.019c0,-2.7 -2.192,-4.892 -4.892,-4.892Z" style="fill:#fff;"/></g></g></g></svg>
+    </template>
+
+    <template v-if="mode == 'darkest'">
+        <svg width="100%" height="100%" viewBox="0 0 79 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"><g id="mode_darkest"><rect id="Bounds" x="0" y="-0" width="78.623" height="79.049" style="fill:none;"/><path d="M39.315,23.791c8.684,-0 15.734,7.05 15.734,15.733c0,8.684 -7.05,15.734 -15.734,15.734c-8.683,0 -15.733,-7.05 -15.733,-15.734c-0,-8.683 7.05,-15.733 15.733,-15.733Zm0,4.737c6.069,0 10.997,4.927 10.997,10.996c-0,6.069 -4.928,10.996 -10.997,10.996c-6.068,0 -10.996,-4.927 -10.996,-10.996c0,-6.069 4.928,-10.996 10.996,-10.996Z" style="fill:#fff;"/><g id="beams"><g id="beam"><path id="beam1" serif:id="beam" d="M44.216,14.515c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,0 -4.9,2.196 -4.9,4.901c-0,2.705 2.196,4.901 4.9,4.901c2.705,0 4.901,-2.196 4.901,-4.901Z" style="fill:#fff;"/></g><g id="beam2" serif:id="beam"><path id="beam3" serif:id="beam" d="M60.666,24.892c1.902,-1.902 1.902,-4.99 0,-6.892l-0.04,-0.039c-1.901,-1.902 -4.989,-1.902 -6.891,-0c-1.901,1.901 -1.901,4.989 0,6.891l0.04,0.04c1.902,1.901 4.99,1.901 6.891,-0Z" style="fill:#fff;"/></g><g id="beam4" serif:id="beam"><path id="beam5" serif:id="beam" d="M25.737,61.103c1.909,-1.91 1.909,-5.011 -0,-6.921l-0.01,-0.01c-1.91,-1.91 -5.011,-1.91 -6.921,-0c-1.91,1.91 -1.91,5.011 -0,6.921l0.01,0.01c1.91,1.91 5.011,1.91 6.921,-0Z" style="fill:#fff;"/></g><g id="beam6" serif:id="beam"><path id="beam7" serif:id="beam" d="M60.676,54.167c-1.907,-1.907 -5.004,-1.907 -6.911,0l-0.02,0.02c-1.907,1.907 -1.907,5.004 0,6.911c1.907,1.907 5.004,1.907 6.911,-0l0.02,-0.02c1.907,-1.907 1.907,-5.004 0,-6.911Z" style="fill:#fff;"/></g><g id="beam8" serif:id="beam"><path id="beam9" serif:id="beam" d="M14.524,34.623c-2.702,0 -4.896,2.194 -4.896,4.896l0,0.01c0,2.702 2.194,4.896 4.896,4.896c2.702,0 4.896,-2.194 4.896,-4.896l0,-0.01c0,-2.702 -2.194,-4.896 -4.896,-4.896Z" style="fill:#fff;"/></g><g id="beam10" serif:id="beam"><path id="beam11" serif:id="beam" d="M44.216,64.534c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.9,2.196 -4.9,4.901c-0,2.704 2.196,4.9 4.9,4.9c2.705,0 4.901,-2.196 4.901,-4.9Z" style="fill:#fff;"/></g><g id="beam12" serif:id="beam"><path id="beam13" serif:id="beam" d="M25.734,17.943c-1.911,-1.911 -5.015,-1.911 -6.926,0l-0.005,0.005c-1.911,1.911 -1.911,5.015 0,6.926c1.911,1.911 5.015,1.911 6.926,0l0.005,-0.005c1.911,-1.911 1.911,-5.014 0,-6.926Z" style="fill:#fff;"/></g><g id="beam14" serif:id="beam"><path id="beam15" serif:id="beam" d="M64.103,34.623c-2.7,0 -4.892,2.192 -4.892,4.892l-0,0.019c-0,2.699 2.192,4.891 4.892,4.891c2.699,0 4.891,-2.192 4.891,-4.891l0,-0.019c0,-2.7 -2.192,-4.892 -4.891,-4.892Z" style="fill:#fff;"/></g></g></g></svg>
+    </template>
+</a>
+
+<script>
+(function() {
+    const LOCAL_STORAGE_KEY = 'piccoloThemeMode'
+
+    var initialMode = localStorage.getItem(LOCAL_STORAGE_KEY)
+
+    if (initialMode) {
+        // Make sure the value in local storage is valid
+        if (['light', 'dark', 'darkest'].indexOf(initialMode) == -1) {
+            initialMode = 'light'
+            localStorage.setItem(LOCAL_STORAGE_KEY, initialMode)
+        }
+    } else {
+        // Check if the client prefers dark mode
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            initialMode = 'dark'
+        } else {
+            initialMode = 'light'
+        }
+        localStorage.setItem(LOCAL_STORAGE_KEY, initialMode)
+    }
+
+    document.documentElement.dataset.mode = initialMode
+
+    PetiteVue.createApp({
+        'mode': initialMode,
+        handleClick() {
+            let currentMode = this.mode
+
+            if (currentMode == 'light') {
+                this.mode = 'dark'
+            } else if (currentMode == 'dark') {
+                this.mode = 'darkest'
+            } else if (currentMode == 'darkest') {
+                this.mode = 'light'
+            }
+
+            document.documentElement.dataset.mode = this.mode
+            localStorage.setItem(LOCAL_STORAGE_KEY, this.mode)
+
+            console.log(this.mode)
+        }
+    }).mount('#mode_toggle')
+})()
+</script>
+            <p class="mobile_search_link">
+                <a href="search.html" title="Search">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 65 64" fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2">
+                        <path d="M14.873 40.009c-2.315-3.943-3.642-8.532-3.642-13.429C11.231 11.91 23.141 0 37.811 0s26.58 11.91 26.58 26.58-11.91 26.58-26.58 26.58a26.44 26.44 0 0 1-14.277-4.161L9.739 62.794a3.12 3.12 0 0 1-4.413 0L.913 58.382c-1.217-1.218-1.217-3.196 0-4.413l13.96-13.96zM37.811 8.054c10.225 0 18.526 8.301 18.526 18.526s-8.301 18.526-18.526 18.526-18.526-8.301-18.526-18.526S27.586 8.054 37.811 8.054z" fill="#fff" />
+                    </svg>
+                </a>
+            </p>
+        
+
+        <div class="searchbox_wrapper">
+            
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+    </nav>
+</div>
+
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ddsjava.html">Java binding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="idljava.html">IDL compiler</a></li>
+<li class="toctree-l1"><a class="reference internal" href="maven.html">Maven: runtime and IDL compiler</a></li>
+<li class="toctree-l1"><a class="reference internal" href="howto.html">How-to guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Runnable Java examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/index.html">API reference overview</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Development distributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="comparison.html">Comparison with RTI Connext and OpenSplice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Binding architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="standards.html">OMG standards coverage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testing.html">Testing and upstream comparison</a></li>
+<li class="toctree-l1"><a class="reference internal" href="roadmap.html">Implementation progress and remaining work</a></li>
+</ul>
+
+        </div>
+      </div>
+
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="development-distributions">
+<h1>Development distributions<a class="headerlink" href="#development-distributions" title="Permalink to this heading">¶</a></h1>
+<p>Build and validate the binding before producing archives:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--parallel
+ctest<span class="w"> </span>--test-dir<span class="w"> </span>build<span class="w"> </span>--output-on-failure
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--target<span class="w"> </span>package
+</pre></div>
+</div>
+<p>CPack creates platform-specific <code class="docutils literal notranslate"><span class="pre">org.eclipse.cyclonedds-11.1.1-*.tar.gz</span></code> and <code class="docutils literal notranslate"><span class="pre">.zip</span></code>
+files and accompanying SHA-256 checksum files in the build directory. These are
+experimental development artifacts, not official Eclipse releases. Nothing is
+published by this command. Archive bit-for-bit reproducibility is not established.</p>
+<p>A distribution includes:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">share/java/org.eclipse.cyclonedds-11.1.1.jar</span></code>: API, provider, JNI and native runtimes.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">share/java/org.eclipse.cyclonedds.idlc-11.1.1.jar</span></code>: compiler launcher, compilers and their platform libraries.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">share/java/org.eclipse.cyclonedds-11.1.1-&lt;platform&gt;.jar</span></code>: per-platform runtime assembly input.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">share/java/org.eclipse.cyclonedds.idlc-11.1.1-&lt;platform&gt;.jar</span></code>: per-platform compiler assembly input.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">share/java/omg-dds-api.jar</span></code>: unmodified normative DDS-Java API and Apache notices.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">share/java/idl4-java-api.jar</span></code>: supported sequence interfaces and project license.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">share/java/org.eclipse.cyclonedds.jar</span></code>: provider, codec runtime and project notices.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lib/libcycloneddsjava.*</span></code>: generic JNI runtime.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lib/libcycloneddsidljava.*</span></code>: IDL compiler backend.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lib/cmake/CycloneDDSJava</span></code>: downstream generator/package integration.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">share/doc/org.eclipse.cyclonedds</span></code>: license, README, coverage and usage documentation.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">share/org.eclipse.cyclonedds/consumer-example</span></code>: a standalone Java-only consumer project.</p></li>
+</ul>
+<p>Each runtime/compiler JAR requires JDK 17+ and a platform present in its manifest.
+It extracts only the build host’s compiler or the running application’s native
+libraries, checks SHA-256 digests, and loads dependencies in order. The temporary
+filesystem must allow native code to load/execute.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">org.eclipse.cyclonedds.idlc</span></code> Maven goal generates application types using
+its separate compiler package,
+without a system Cyclone DDS installation, CMake or a C compiler. Building the
+binding itself still requires the matching native core and development tools.
+A local CMake build combines the local platform; <a class="reference internal" href="maven.html"><span class="doc">Maven: runtime and IDL compiler</span></a> describes the
+multi-platform assembly and mandatory release platform checks. Release targets
+are Linux x86-64/ARM64, macOS ARM64 and Windows x86-64/ARM64.</p>
+<section id="verify-an-extracted-archive">
+<h2>Verify an extracted archive<a class="headerlink" href="#verify-an-extracted-archive" title="Permalink to this heading">¶</a></h2>
+<p>Extract it into a fresh directory and configure the included consumer:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>-S<span class="w"> </span>/path/to/distribution/share/org.eclipse.cyclonedds/consumer-example<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-B<span class="w"> </span>consumer-build<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-DCMAKE_PREFIX_PATH<span class="o">=</span><span class="s2">&quot;/path/to/distribution;/path/to/cyclonedds-install&quot;</span>
+cmake<span class="w"> </span>--build<span class="w"> </span>consumer-build<span class="w"> </span>--parallel
+ctest<span class="w"> </span>--test-dir<span class="w"> </span>consumer-build<span class="w"> </span>--output-on-failure
+</pre></div>
+</div>
+<p>The consumer project declares only <code class="docutils literal notranslate"><span class="pre">LANGUAGES</span> <span class="pre">Java</span></code>. It generates an appendable
+keyed type, compiles against the normative API and generated types without the
+provider JAR on its compilation classpath, then loads the bundled provider/core/JNI
+and exchanges data using a native waitset. The root <code class="docutils literal notranslate"><span class="pre">installed-consumer</span></code> test
+performs this install/configure/build/run workflow automatically.</p>
+<p>The provider is selected by:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>-Dorg.omg.dds.serviceClassName=org.eclipse.cyclonedds.omg.CycloneServiceEnvironment
+</pre></div>
+</div>
+<p>At runtime, include only the runtime JAR and generated application JAR
+on the classpath. Application code does not load libraries or set native paths.
+The installed CMake package exposes <code class="docutils literal notranslate"><span class="pre">CycloneDDSJava_BUNDLED_RUNTIME_JAR</span></code> for
+this purpose, alongside the thin API/runtime paths used for compilation.</p>
+</section>
+<section id="maven-and-ci">
+<h2>Maven and CI<a class="headerlink" href="#maven-and-ci" title="Permalink to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">mvn</span> <span class="pre">package</span></code> at the repository root builds the Java runtime. The
+<code class="docutils literal notranslate"><span class="pre">maven/pom.xml</span></code> reactor also builds <code class="docutils literal notranslate"><span class="pre">org.eclipse.cyclonedds.idlc</span></code>, a compiler
+JAR that is both directly executable and usable as a Maven build plugin. There
+is no separate <code class="docutils literal notranslate"><span class="pre">*-maven-plugin</span></code> artifact. Runtime and compiler packages have
+no dependency on one another, and Maven APIs are provided by Maven itself.</p>
+<p>The CMake <code class="docutils literal notranslate"><span class="pre">maven-install</span></code> target installs the assembled runtime JAR and the
+compiler JAR with its Maven integration. Explicit <code class="docutils literal notranslate"><span class="pre">cyclonedds.runtime.jar</span></code> and
+<code class="docutils literal notranslate"><span class="pre">cyclonedds.idlc.jar</span></code> properties supply the packaged native resources. See
+<a class="reference internal" href="maven.html"><span class="doc">Maven: runtime and IDL compiler</span></a> for commands. Nothing is published automatically.</p>
+<p><code class="docutils literal notranslate"><span class="pre">.github/workflows/universal.yml</span></code> builds Linux on ARM64 and x86-64,
+macOS on ARM64, and Windows on x86-64/ARM64,
+aggregates each kind into its own JAR, then verifies the same runtime/compiler
+pair on all five hosts. Each build uses the core selection below. Local validation
+is macOS ARM64; remote workflow results must be checked separately.</p>
+</section>
+<section id="unmodified-core-and-reproducibility">
+<h2>Unmodified core and reproducibility<a class="headerlink" href="#unmodified-core-and-reproducibility" title="Permalink to this heading">¶</a></h2>
+<p>Supply <code class="docutils literal notranslate"><span class="pre">-DCYCLONEDDS_CORE_SOURCE_DIR=/path/to/cyclonedds</span></code> when configuring
+the binding to package notices from the matching core checkout. The root project
+license is reused for the core; compiler packaging extracts the MCPP license
+header from that checkout. OMG API license/notice files come from its Maven JAR.
+No separate source-tree directory of copied dependency licenses is needed.</p>
+<p>Branch and pull-request builds use the latest Cyclone DDS <code class="docutils literal notranslate"><span class="pre">master</span></code>. When the
+Java wrapper is built from a tag, CI requires the exact same tag in the C core
+repository; a missing tag fails the workflow without falling back to master.
+The prepare job resolves the selected ref once, then all desktop jobs
+build that same commit. No core commit is hard-coded in the workflow.
+The separate UBSan workflow follows the same master/tag policy and logs its
+resolved core commit.
+The resolved commit is recorded in the job log. No binding-specific core patches
+are applied, installed or bundled.
+The standalone runtime JAR embeds the matching unmodified core and its original
+license notices. Runtime behavior is verified against independent C peers built
+with the same unmodified installation.</p>
+<p>Core limitations remain explicit: unsupported enabled-reader time-based filter
+updates are rejected, wchar/negative signed 64-bit union labels are diagnosed,
+and generated representation restrictions keep unsupported schemas off XCDR1
+endpoints. Java codec-only vectors do not establish native DDS interoperability.</p>
+</section>
+<section id="local-android-cross-builds">
+<h2>Local Android cross-builds<a class="headerlink" href="#local-android-cross-builds" title="Permalink to this heading">¶</a></h2>
+<p>Android JNI can be built manually for <code class="docutils literal notranslate"><span class="pre">arm64-v8a</span></code>, <code class="docutils literal notranslate"><span class="pre">x86_64</span></code>, <code class="docutils literal notranslate"><span class="pre">armeabi-v7a</span></code>
+and <code class="docutils literal notranslate"><span class="pre">x86</span></code>. There are no Android CI jobs, published Android binaries or Android
+payloads in the universal Maven JARs.</p>
+<p>With CMake 3.21+, Python 3 and Android NDK <code class="docutils literal notranslate"><span class="pre">27.2.12479018</span></code> installed:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>scripts/build-android.py<span class="w"> </span>--ndk<span class="w"> </span>/path/to/android/ndk/27.2.12479018<span class="w"> </span>--abi<span class="w"> </span>arm64-v8a
+</pre></div>
+</div>
+<p>The script targets Android API 28 with 16 KB page support. It builds the C core
+and statically links it into JNI. By default it uses core <code class="docutils literal notranslate"><span class="pre">master</span></code>; supply
+<code class="docutils literal notranslate"><span class="pre">--ref</span> <span class="pre">11.1.1</span></code> for that release, or <code class="docutils literal notranslate"><span class="pre">--source</span> <span class="pre">/path/to/cyclonedds</span></code> to use an
+existing core checkout without fetching it. <code class="docutils literal notranslate"><span class="pre">BUILD_NATIVE_ONLY=ON</span></code> configures
+only JNI, without requiring a host JDK, IDL compiler, examples or JVM tests.</p>
+<p>Output is written to <code class="docutils literal notranslate"><span class="pre">build/android/&lt;abi&gt;/package/</span></code>, containing
+<code class="docutils literal notranslate"><span class="pre">jniLibs/&lt;abi&gt;/libcycloneddsjava.so</span></code>, license notices, an ELF report and build
+metadata with a SHA-256 digest. The script checks architecture, SONAME and LOAD
+segment alignment. It does not run an Android emulator or test Java runtime
+compatibility. The output is a native payload, not an AAR.</p>
+<p>Applications must provide Java 17 API/desugaring compatibility, Android-specific
+native-library loading and packaging, and device or emulator testing. The
+desktop runtime loader is not an Android integration.</p>
+</section>
+<section id="ios">
+<h2>iOS<a class="headerlink" href="#ios" title="Permalink to this heading">¶</a></h2>
+<p>iOS ARM64 (including the simulator) is not configured: the current binding
+requires a JVM with JNI and has no iOS Java/AOT toolchain or static native
+registration. Building the C core for iOS alone would not validate this Java
+provider. Supporting iOS requires a separate runtime integration first.</p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+    
+        <div id="show_right_sidebar">
+            <p><a class="toggle_right_sidebar" href="#"><span class="icon"><</span><span>Page contents<span></a></p>
+        </div>
+
+        <div id="right_sidebar">
+            <p><a class="toggle_right_sidebar" href="#"><span class="icon">></span><span>Page contents:<span></a></p>
+            <div class="page_toc">
+                <ul>
+<li><a class="reference internal" href="#">Development distributions</a><ul>
+<li><a class="reference internal" href="#verify-an-extracted-archive">Verify an extracted archive</a></li>
+<li><a class="reference internal" href="#maven-and-ci">Maven and CI</a></li>
+<li><a class="reference internal" href="#unmodified-core-and-reproducibility">Unmodified core and reproducibility</a></li>
+<li><a class="reference internal" href="#local-android-cross-builds">Local Android cross-builds</a></li>
+<li><a class="reference internal" href="#ios">iOS</a></li>
+</ul>
+</li>
+</ul>
+
+            </div>
+        </div>
+    
+
+      <div class="clearer"></div>
+    </div>
+    <div class="button_nav_wrapper">
+        <div class="button_nav">
+            <div class="left">
+                
+                <a href="api/sub.html">
+                    <span class="icon"><</span><span>Subscriber and reader</span></a>
+                
+            </div>
+
+            <div class="right">
+                
+                    <a href="comparison.html"><span>Comparison with RTI Connext and OpenSplice</span><span class="icon">></span></a>
+                
+            </div>
+        </div>
+    </div>
+
+
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Cyclone DDS Java contributors.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 6.0.0.
+    </div>
+
+<p id="theme_credit">Styled using the <a href="https://github.com/piccolo-orm/piccolo_theme">Piccolo Theme</a></p>
+  </body>
+</html>

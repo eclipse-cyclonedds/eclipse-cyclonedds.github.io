@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+
+    <title>Conditions, WaitSets and listeners &#8212; Cyclone DDS: TypeScript API, 11.1.1</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic_mod.css?v=0.7.0-1" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/helpers.css" />
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/sphinx_highlight.js"></script>
+    <script src="../_static/js/helpers.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/petite-vue.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Loaned samples and shared memory" href="loans.html" />
+    <link rel="prev" title="DataReader" href="sub.html" /> 
+  </head><body>
+
+<div id="top_nav">
+    
+
+    <nav>
+        <p id="toggle_sidebar">
+            <a href="#" title="Toggle sidebar">|||</a>
+        </p>
+        <h1><a href="../index.html" title="Go to homepage">Cyclone DDS: TypeScript API, 11.1.1</a></h1>
+
+        <a id="mode_toggle" href="#" @click.prevent="handleClick" :title="mode">
+    <template v-if="mode == 'light'">
+        <svg width="100%" height="100%" viewBox="0 0 79 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"><g id="mode_light"><rect id="Bounds" x="0" y="-0" width="78.623" height="79.049" style="fill:none;"/><circle cx="39.311" cy="39.524" r="15.734" style="fill:#fff;"/><g id="beams"><g id="beam"><path id="beam1" serif:id="beam" d="M44.212,4.901c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.9,2.196 -4.9,4.901l-0,9.614c-0,2.705 2.196,4.901 4.9,4.901c2.705,0 4.901,-2.196 4.901,-4.901l0,-9.614Z" style="fill:#fff;"/></g><g id="beam2" serif:id="beam"><path id="beam3" serif:id="beam" d="M67.48,18.073c1.913,-1.912 1.913,-5.018 0,-6.931c-1.912,-1.912 -5.018,-1.912 -6.931,0l-6.798,6.799c-1.912,1.912 -1.912,5.018 0,6.931c1.913,1.912 5.018,1.912 6.931,-0l6.798,-6.799Z" style="fill:#fff;"/></g><g id="beam4" serif:id="beam"><path id="beam5" serif:id="beam" d="M25.728,61.108c1.912,-1.913 1.912,-5.018 -0,-6.931c-1.913,-1.913 -5.019,-1.913 -6.931,-0l-6.799,6.798c-1.912,1.913 -1.912,5.019 0,6.931c1.913,1.913 5.019,1.913 6.931,0l6.799,-6.798Z" style="fill:#fff;"/></g><g id="beam6" serif:id="beam"><path id="beam7" serif:id="beam" d="M60.682,54.177c-1.913,-1.913 -5.018,-1.913 -6.931,-0c-1.912,1.913 -1.912,5.018 0,6.931l6.798,6.798c1.913,1.913 5.019,1.913 6.931,0c1.913,-1.912 1.913,-5.018 0,-6.931l-6.798,-6.798Z" style="fill:#fff;"/></g><g id="beam8" serif:id="beam"><path id="beam9" serif:id="beam" d="M4.901,34.623c-2.705,0 -4.901,2.196 -4.901,4.901c0,2.705 2.196,4.901 4.901,4.901l9.614,0c2.705,0 4.901,-2.196 4.901,-4.901c0,-2.705 -2.196,-4.901 -4.901,-4.901l-9.614,0Z" style="fill:#fff;"/></g><g id="beam10" serif:id="beam"><path id="beam11" serif:id="beam" d="M44.212,64.534c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.9,2.196 -4.9,4.901l-0,9.614c-0,2.705 2.196,4.901 4.9,4.901c2.705,-0 4.901,-2.196 4.901,-4.901l0,-9.614Z" style="fill:#fff;"/></g><g id="beam12" serif:id="beam"><path id="beam13" serif:id="beam" d="M18.929,11.142c-1.912,-1.912 -5.018,-1.912 -6.931,0c-1.912,1.913 -1.912,5.019 0,6.931l6.799,6.799c1.912,1.912 5.018,1.912 6.931,-0c1.912,-1.913 1.912,-5.019 -0,-6.931l-6.799,-6.799Z" style="fill:#fff;"/></g><g id="beam14" serif:id="beam"><path id="beam15" serif:id="beam" d="M64.108,34.623c-2.705,0 -4.901,2.196 -4.901,4.901c-0,2.705 2.196,4.901 4.901,4.901l9.614,0c2.705,0 4.901,-2.196 4.901,-4.901c-0,-2.705 -2.196,-4.901 -4.901,-4.901l-9.614,0Z" style="fill:#fff;"/></g></g></g></svg>
+    </template>
+
+    <template v-if="mode == 'dark'">
+        <svg width="100%" height="100%" viewBox="0 0 79 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"><g id="mode_dark"><rect id="Bounds" x="0" y="-0" width="78.623" height="79.049" style="fill:none;"/><circle cx="39.311" cy="39.524" r="15.734" style="fill:#fff;"/><g id="beams"><g id="beam"><path id="beam1" serif:id="beam" d="M44.212,14.515c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,0 -4.901,2.196 -4.901,4.901c0,2.705 2.197,4.901 4.901,4.901c2.705,0 4.901,-2.196 4.901,-4.901Z" style="fill:#fff;"/></g><g id="beam2" serif:id="beam"><path id="beam3" serif:id="beam" d="M60.662,24.892c1.902,-1.902 1.902,-4.99 0,-6.892l-0.04,-0.039c-1.901,-1.902 -4.989,-1.902 -6.891,-0c-1.901,1.901 -1.901,4.989 0,6.891l0.04,0.04c1.902,1.901 4.989,1.901 6.891,-0Z" style="fill:#fff;"/></g><g id="beam4" serif:id="beam"><path id="beam5" serif:id="beam" d="M25.732,61.103c1.91,-1.91 1.91,-5.011 0,-6.921l-0.009,-0.01c-1.91,-1.91 -5.012,-1.91 -6.921,-0c-1.91,1.91 -1.91,5.011 -0,6.921l0.01,0.01c1.909,1.91 5.011,1.91 6.92,-0Z" style="fill:#fff;"/></g><g id="beam6" serif:id="beam"><path id="beam7" serif:id="beam" d="M60.672,54.167c-1.907,-1.907 -5.004,-1.907 -6.911,0l-0.02,0.02c-1.907,1.907 -1.907,5.004 0,6.911c1.907,1.907 5.004,1.907 6.911,-0l0.02,-0.02c1.907,-1.907 1.907,-5.004 0,-6.911Z" style="fill:#fff;"/></g><g id="beam8" serif:id="beam"><path id="beam9" serif:id="beam" d="M14.52,34.623c-2.702,0 -4.896,2.194 -4.896,4.896l0,0.01c0,2.702 2.194,4.896 4.896,4.896c2.702,0 4.896,-2.194 4.896,-4.896l-0,-0.01c-0,-2.702 -2.194,-4.896 -4.896,-4.896Z" style="fill:#fff;"/></g><g id="beam10" serif:id="beam"><path id="beam11" serif:id="beam" d="M44.212,64.534c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.901,2.196 -4.901,4.901c0,2.704 2.197,4.9 4.901,4.9c2.705,0 4.901,-2.196 4.901,-4.9Z" style="fill:#fff;"/></g><g id="beam12" serif:id="beam"><path id="beam13" serif:id="beam" d="M25.73,17.943c-1.911,-1.911 -5.015,-1.911 -6.926,0l-0.005,0.005c-1.911,1.911 -1.911,5.015 0,6.926c1.911,1.911 5.015,1.911 6.926,0l0.005,-0.005c1.911,-1.911 1.911,-5.014 -0,-6.926Z" style="fill:#fff;"/></g><g id="beam14" serif:id="beam"><path id="beam15" serif:id="beam" d="M64.098,34.623c-2.699,0 -4.891,2.192 -4.891,4.892l-0,0.019c-0,2.699 2.192,4.891 4.891,4.891c2.7,0 4.892,-2.192 4.892,-4.891l0,-0.019c0,-2.7 -2.192,-4.892 -4.892,-4.892Z" style="fill:#fff;"/></g></g></g></svg>
+    </template>
+
+    <template v-if="mode == 'darkest'">
+        <svg width="100%" height="100%" viewBox="0 0 79 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"><g id="mode_darkest"><rect id="Bounds" x="0" y="-0" width="78.623" height="79.049" style="fill:none;"/><path d="M39.315,23.791c8.684,-0 15.734,7.05 15.734,15.733c0,8.684 -7.05,15.734 -15.734,15.734c-8.683,0 -15.733,-7.05 -15.733,-15.734c-0,-8.683 7.05,-15.733 15.733,-15.733Zm0,4.737c6.069,0 10.997,4.927 10.997,10.996c-0,6.069 -4.928,10.996 -10.997,10.996c-6.068,0 -10.996,-4.927 -10.996,-10.996c0,-6.069 4.928,-10.996 10.996,-10.996Z" style="fill:#fff;"/><g id="beams"><g id="beam"><path id="beam1" serif:id="beam" d="M44.216,14.515c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,0 -4.9,2.196 -4.9,4.901c-0,2.705 2.196,4.901 4.9,4.901c2.705,0 4.901,-2.196 4.901,-4.901Z" style="fill:#fff;"/></g><g id="beam2" serif:id="beam"><path id="beam3" serif:id="beam" d="M60.666,24.892c1.902,-1.902 1.902,-4.99 0,-6.892l-0.04,-0.039c-1.901,-1.902 -4.989,-1.902 -6.891,-0c-1.901,1.901 -1.901,4.989 0,6.891l0.04,0.04c1.902,1.901 4.99,1.901 6.891,-0Z" style="fill:#fff;"/></g><g id="beam4" serif:id="beam"><path id="beam5" serif:id="beam" d="M25.737,61.103c1.909,-1.91 1.909,-5.011 -0,-6.921l-0.01,-0.01c-1.91,-1.91 -5.011,-1.91 -6.921,-0c-1.91,1.91 -1.91,5.011 -0,6.921l0.01,0.01c1.91,1.91 5.011,1.91 6.921,-0Z" style="fill:#fff;"/></g><g id="beam6" serif:id="beam"><path id="beam7" serif:id="beam" d="M60.676,54.167c-1.907,-1.907 -5.004,-1.907 -6.911,0l-0.02,0.02c-1.907,1.907 -1.907,5.004 0,6.911c1.907,1.907 5.004,1.907 6.911,-0l0.02,-0.02c1.907,-1.907 1.907,-5.004 0,-6.911Z" style="fill:#fff;"/></g><g id="beam8" serif:id="beam"><path id="beam9" serif:id="beam" d="M14.524,34.623c-2.702,0 -4.896,2.194 -4.896,4.896l0,0.01c0,2.702 2.194,4.896 4.896,4.896c2.702,0 4.896,-2.194 4.896,-4.896l0,-0.01c0,-2.702 -2.194,-4.896 -4.896,-4.896Z" style="fill:#fff;"/></g><g id="beam10" serif:id="beam"><path id="beam11" serif:id="beam" d="M44.216,64.534c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.9,2.196 -4.9,4.901c-0,2.704 2.196,4.9 4.9,4.9c2.705,0 4.901,-2.196 4.901,-4.9Z" style="fill:#fff;"/></g><g id="beam12" serif:id="beam"><path id="beam13" serif:id="beam" d="M25.734,17.943c-1.911,-1.911 -5.015,-1.911 -6.926,0l-0.005,0.005c-1.911,1.911 -1.911,5.015 0,6.926c1.911,1.911 5.015,1.911 6.926,0l0.005,-0.005c1.911,-1.911 1.911,-5.014 0,-6.926Z" style="fill:#fff;"/></g><g id="beam14" serif:id="beam"><path id="beam15" serif:id="beam" d="M64.103,34.623c-2.7,0 -4.892,2.192 -4.892,4.892l-0,0.019c-0,2.699 2.192,4.891 4.892,4.891c2.699,0 4.891,-2.192 4.891,-4.891l0,-0.019c0,-2.7 -2.192,-4.892 -4.891,-4.892Z" style="fill:#fff;"/></g></g></g></svg>
+    </template>
+</a>
+
+<script>
+(function() {
+    const LOCAL_STORAGE_KEY = 'piccoloThemeMode'
+
+    var initialMode = localStorage.getItem(LOCAL_STORAGE_KEY)
+
+    if (initialMode) {
+        // Make sure the value in local storage is valid
+        if (['light', 'dark', 'darkest'].indexOf(initialMode) == -1) {
+            initialMode = 'light'
+            localStorage.setItem(LOCAL_STORAGE_KEY, initialMode)
+        }
+    } else {
+        // Check if the client prefers dark mode
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            initialMode = 'dark'
+        } else {
+            initialMode = 'light'
+        }
+        localStorage.setItem(LOCAL_STORAGE_KEY, initialMode)
+    }
+
+    document.documentElement.dataset.mode = initialMode
+
+    PetiteVue.createApp({
+        'mode': initialMode,
+        handleClick() {
+            let currentMode = this.mode
+
+            if (currentMode == 'light') {
+                this.mode = 'dark'
+            } else if (currentMode == 'dark') {
+                this.mode = 'darkest'
+            } else if (currentMode == 'darkest') {
+                this.mode = 'light'
+            }
+
+            document.documentElement.dataset.mode = this.mode
+            localStorage.setItem(LOCAL_STORAGE_KEY, this.mode)
+
+            console.log(this.mode)
+        }
+    }).mount('#mode_toggle')
+})()
+</script>
+            <p class="mobile_search_link">
+                <a href="../search.html" title="Search">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 65 64" fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2">
+                        <path d="M14.873 40.009c-2.315-3.943-3.642-8.532-3.642-13.429C11.231 11.91 23.141 0 37.811 0s26.58 11.91 26.58 26.58-11.91 26.58-26.58 26.58a26.44 26.44 0 0 1-14.277-4.161L9.739 62.794a3.12 3.12 0 0 1-4.413 0L.913 58.382c-1.217-1.218-1.217-3.196 0-4.413l13.96-13.96zM37.811 8.054c10.225 0 18.526 8.301 18.526 18.526s-8.301 18.526-18.526 18.526-18.526-8.301-18.526-18.526S27.586 8.054 37.811 8.054z" fill="#fff" />
+                    </svg>
+                </a>
+            </p>
+        
+
+        <div class="searchbox_wrapper">
+            
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+    </nav>
+</div>
+
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../ddsts.html">The TypeScript binding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../idlts.html">IDL compiler</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../howto.html">How-to guides</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">API reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="core.html">Entities and quality of service</a></li>
+<li class="toctree-l2"><a class="reference internal" href="domain.html">DomainParticipant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="discovery.html">Built-in topics and discovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dynamic.html">Resolve types at runtime</a></li>
+<li class="toctree-l2"><a class="reference internal" href="topic.html">Topic and TypeSupport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pub.html">DataWriter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sub.html">DataReader</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Conditions, WaitSets and listeners</a></li>
+<li class="toctree-l2"><a class="reference internal" href="loans.html">Loaned samples and shared memory</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../distribution.html">Distribution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../testing.html">Building, testing and benchmarking</a></li>
+</ul>
+
+        </div>
+      </div>
+
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="conditions-waitsets-and-listeners">
+<h1>Conditions, WaitSets and listeners<a class="headerlink" href="#conditions-waitsets-and-listeners" title="Permalink to this heading">¶</a></h1>
+<section id="wait-for-unread-samples">
+<span id="index-0"></span><h2>Wait for unread samples<a class="headerlink" href="#wait-for-unread-samples" title="Permalink to this heading">¶</a></h2>
+<p>Create conditions on a reader or participant and attach them to a WaitSet
+from the same participant. A guard condition lets application code wake the
+waiter, for example during shutdown.</p>
+<div class="highlight-typescript notranslate"><div class="highlight"><pre><span></span><span class="kd">const</span><span class="w"> </span><span class="nx">unread</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">reader</span><span class="p">.</span><span class="nx">createReadCondition</span><span class="p">({</span><span class="w"> </span><span class="nx">sampleState</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;not-read&#39;</span><span class="w"> </span><span class="p">});</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">stop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">participant</span><span class="p">.</span><span class="nx">createGuardCondition</span><span class="p">();</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">set</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">participant</span><span class="p">.</span><span class="nx">createWaitSet</span><span class="p">().</span><span class="nx">attach</span><span class="p">(</span><span class="nx">unread</span><span class="p">).</span><span class="nx">attach</span><span class="p">(</span><span class="nx">stop</span><span class="p">);</span>
+<span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">ready</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">set</span><span class="p">.</span><span class="nx">wait</span><span class="p">(</span><span class="mf">5000</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">ready</span><span class="p">.</span><span class="nx">includes</span><span class="p">(</span><span class="nx">unread</span><span class="p">))</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">unread</span><span class="p">.</span><span class="nx">take</span><span class="p">());</span>
+<span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">set</span><span class="p">.</span><span class="nx">close</span><span class="p">();</span>
+<span class="w">  </span><span class="nx">stop</span><span class="p">.</span><span class="nx">close</span><span class="p">();</span>
+<span class="w">  </span><span class="nx">unread</span><span class="p">.</span><span class="nx">close</span><span class="p">();</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Call <code class="docutils literal notranslate"><span class="pre">stop.setTrigger()</span></code> to signal the guard and <code class="docutils literal notranslate"><span class="pre">stop.setTrigger(false)</span></code>
+to clear it. A triggered condition remains ready until the underlying state
+changes. Calling <code class="docutils literal notranslate"><span class="pre">wait()</span></code> leaves all samples in place.</p>
+<p><code class="docutils literal notranslate"><span class="pre">wait(timeoutMs,</span> <span class="pre">signal)</span></code> resolves to the currently triggered conditions.
+Omit the timeout to wait indefinitely, or pass zero for a snapshot.
+Timeout, cancellation, an empty set or closing the set during a wait returns
+an empty array. A closed set rejects new waits. Native waits use bounded
+worker-pool calls of at most 50 ms to recheck cancellation. Many concurrent
+waits share Node’s worker pool. Attach multiple conditions to one set when
+possible. Closing a condition detaches it from every set. Closing a set
+leaves its conditions open.</p>
+</section>
+<section id="select-samples">
+<h2>Select samples<a class="headerlink" href="#select-samples" title="Permalink to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">reader.createReadCondition(filter)</span></code> accepts any combination of the
+following fields. All supplied fields must match.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">sampleState</span></code> is <code class="docutils literal notranslate"><span class="pre">read</span></code> or <code class="docutils literal notranslate"><span class="pre">not-read</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">viewState</span></code> is <code class="docutils literal notranslate"><span class="pre">new</span></code> or <code class="docutils literal notranslate"><span class="pre">not-new</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">instanceState</span></code> is <code class="docutils literal notranslate"><span class="pre">alive</span></code>, <code class="docutils literal notranslate"><span class="pre">disposed</span></code> or <code class="docutils literal notranslate"><span class="pre">no-writers</span></code>.</p></li>
+</ul>
+<p>A read condition offers the same read and take methods as the reader.
+Both operate on the same history. A query condition adds a synchronous
+boolean predicate. Taking from this query leaves nonmatching samples
+available to the reader and other queries.</p>
+<div class="highlight-typescript notranslate"><div class="highlight"><pre><span></span><span class="kd">const</span><span class="w"> </span><span class="nx">hot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">reader</span><span class="p">.</span><span class="nx">createQueryCondition</span><span class="p">(</span>
+<span class="w">  </span><span class="nx">sample</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">sample</span><span class="p">.</span><span class="nx">temperature</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">30</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">sampleState</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;not-read&#39;</span><span class="w"> </span><span class="p">});</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">hot</span><span class="p">.</span><span class="nx">take</span><span class="p">());</span>
+</pre></div>
+</div>
+</section>
+<section id="content-filtered-topics">
+<h2>Content-filtered topics<a class="headerlink" href="#content-filtered-topics" title="Permalink to this heading">¶</a></h2>
+<p>Use a named filtered topic for a reader that should see only matching
+values. Create writers on the original topic.</p>
+<div class="highlight-typescript notranslate"><div class="highlight"><pre><span></span><span class="kd">const</span><span class="w"> </span><span class="nx">north</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">topic</span><span class="p">.</span><span class="nx">createContentFilteredTopic</span><span class="p">(</span><span class="s1">&#39;north&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">s</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">s</span><span class="p">.</span><span class="nx">label</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">&#39;north&#39;</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">northernReader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">north</span><span class="p">.</span><span class="nx">createReader</span><span class="p">({</span><span class="w"> </span><span class="nx">historyDepth</span><span class="o">:</span><span class="w"> </span><span class="kt">64</span><span class="w"> </span><span class="p">});</span>
+</pre></div>
+</div>
+<p>Each filtered reader has independent history. It forwards lifecycle
+notifications for instances whose data passed its filter. Query conditions
+match valid samples only. Use synchronous, side-effect-free predicates.</p>
+<p>Filtering runs on the JavaScript thread after DDS admits data to its history.
+It does not reduce network traffic. A burst can overwrite data in a shallow
+native history before evaluation. Size history for the incoming rate.
+A filtered reader or a reader with a query condition retains selected
+wire buffers locally for subsequent reads. Use resource limits with
+<code class="docutils literal notranslate"><span class="pre">keep-all</span></code>. Closing a filtered topic closes its readers and leaves the
+original topic open.</p>
+</section>
+<section id="monitor-endpoint-status">
+<h2>Monitor endpoint status<a class="headerlink" href="#monitor-endpoint-status" title="Permalink to this heading">¶</a></h2>
+<p>Create one status condition per endpoint. Use <code class="docutils literal notranslate"><span class="pre">changes</span></code> to inspect pending
+changes and <code class="docutils literal notranslate"><span class="pre">take()</span></code> to acknowledge them. Close the condition before
+creating another on that endpoint.</p>
+<div class="highlight-typescript notranslate"><div class="highlight"><pre><span></span><span class="kd">const</span><span class="w"> </span><span class="nx">matches</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">writer</span><span class="p">.</span><span class="nx">createStatusCondition</span><span class="p">([</span><span class="s1">&#39;publicationMatched&#39;</span><span class="p">]);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">set</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">participant</span><span class="p">.</span><span class="nx">createWaitSet</span><span class="p">().</span><span class="nx">attach</span><span class="p">(</span><span class="nx">matches</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="k">await</span><span class="w"> </span><span class="nx">set</span><span class="p">.</span><span class="nx">wait</span><span class="p">(</span><span class="mf">2000</span><span class="p">)).</span><span class="nx">includes</span><span class="p">(</span><span class="nx">matches</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">matches</span><span class="p">.</span><span class="nx">take</span><span class="p">(),</span><span class="w"> </span><span class="nx">writer</span><span class="p">.</span><span class="nx">matchedCount</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="nx">set</span><span class="p">.</span><span class="nx">close</span><span class="p">();</span>
+<span class="nx">matches</span><span class="p">.</span><span class="nx">close</span><span class="p">();</span>
+</pre></div>
+</div>
+<p>For asynchronous handling, pass an object of callbacks to <code class="docutils literal notranslate"><span class="pre">setListener</span></code>.
+Calling it again replaces the callbacks. Call <code class="docutils literal notranslate"><span class="pre">setListener()</span></code> with no
+arguments to unregister. Close the endpoint to release its native subscription.</p>
+<div class="highlight-typescript notranslate"><div class="highlight"><pre><span></span><span class="nx">reader</span><span class="p">.</span><span class="nx">setListener</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">dataAvailable</span><span class="p">(</span><span class="nx">r</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">sample</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">r</span><span class="p">.</span><span class="nx">take</span><span class="p">())</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">sample</span><span class="p">);</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">subscriptionMatched</span><span class="p">(</span><span class="nx">r</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">r</span><span class="p">.</span><span class="nx">matchedCount</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="p">});</span>
+</pre></div>
+</div>
+<p>Reader events include <code class="docutils literal notranslate"><span class="pre">dataAvailable</span></code>, <code class="docutils literal notranslate"><span class="pre">subscriptionMatched</span></code>,
+<code class="docutils literal notranslate"><span class="pre">requestedDeadlineMissed</span></code>, <code class="docutils literal notranslate"><span class="pre">requestedIncompatibleQos</span></code>, <code class="docutils literal notranslate"><span class="pre">sampleLost</span></code>,
+<code class="docutils literal notranslate"><span class="pre">sampleRejected</span></code> and <code class="docutils literal notranslate"><span class="pre">livelinessChanged</span></code>. Writer events include
+<code class="docutils literal notranslate"><span class="pre">publicationMatched</span></code>, <code class="docutils literal notranslate"><span class="pre">offeredDeadlineMissed</span></code>, <code class="docutils literal notranslate"><span class="pre">offeredIncompatibleQos</span></code>
+and <code class="docutils literal notranslate"><span class="pre">livelinessLost</span></code>.</p>
+<p>Notifications are coalesced. Drain available batches or use <code class="docutils literal notranslate"><span class="pre">samples()</span></code>
+for a continuous stream. A listener acknowledges the statuses it handles.
+Avoid competing consumers of the same status or samples. Callbacks run on
+the Node.js event loop and can close or unsubscribe their own endpoint.</p>
+</section>
+<section id="detailed-status-values">
+<h2>Detailed status values<a class="headerlink" href="#detailed-status-values" title="Permalink to this heading">¶</a></h2>
+<p>Status getters return a snapshot and reset the corresponding change
+counters. Totals remain available. Match status includes the current
+count and the handle of the last peer involved.</p>
+<ul class="simple">
+<li><p>Writers expose <code class="docutils literal notranslate"><span class="pre">publicationMatchedStatus()</span></code>, <code class="docutils literal notranslate"><span class="pre">livelinessLostStatus()</span></code>
+and <code class="docutils literal notranslate"><span class="pre">offeredDeadlineMissedStatus()</span></code>.</p></li>
+<li><p>Readers expose <code class="docutils literal notranslate"><span class="pre">subscriptionMatchedStatus()</span></code>, <code class="docutils literal notranslate"><span class="pre">livelinessChangedStatus()</span></code>,
+<code class="docutils literal notranslate"><span class="pre">requestedDeadlineMissedStatus()</span></code>, <code class="docutils literal notranslate"><span class="pre">sampleLostStatus()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">sampleRejectedStatus()</span></code>. The last reports the rejection reason and
+instance handle.</p></li>
+<li><p>Both expose <code class="docutils literal notranslate"><span class="pre">incompatibleQosStatus()</span></code>.</p></li>
+<li><p>Topics expose <code class="docutils literal notranslate"><span class="pre">inconsistentTopicStatus()</span></code> and the <code class="docutils literal notranslate"><span class="pre">inconsistentTopic</span></code>
+event. Explicit subscribers support the <code class="docutils literal notranslate"><span class="pre">dataOnReaders</span></code> event.
+Both events work with status conditions and listeners.</p></li>
+</ul>
+<p>DDS gives the subscriber’s <code class="docutils literal notranslate"><span class="pre">dataOnReaders</span></code> listener precedence over
+<code class="docutils literal notranslate"><span class="pre">dataAvailable</span></code> callbacks on its readers. Drain the readers from that
+listener or remove it before using reader-level listeners or iterators.</p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+    
+        <div id="show_right_sidebar">
+            <p><a class="toggle_right_sidebar" href="#"><span class="icon"><</span><span>Page contents<span></a></p>
+        </div>
+
+        <div id="right_sidebar">
+            <p><a class="toggle_right_sidebar" href="#"><span class="icon">></span><span>Page contents:<span></a></p>
+            <div class="page_toc">
+                <ul>
+<li><a class="reference internal" href="#">Conditions, WaitSets and listeners</a><ul>
+<li><a class="reference internal" href="#wait-for-unread-samples">Wait for unread samples</a></li>
+<li><a class="reference internal" href="#select-samples">Select samples</a></li>
+<li><a class="reference internal" href="#content-filtered-topics">Content-filtered topics</a></li>
+<li><a class="reference internal" href="#monitor-endpoint-status">Monitor endpoint status</a></li>
+<li><a class="reference internal" href="#detailed-status-values">Detailed status values</a></li>
+</ul>
+</li>
+</ul>
+
+            </div>
+        </div>
+    
+
+      <div class="clearer"></div>
+    </div>
+    <div class="button_nav_wrapper">
+        <div class="button_nav">
+            <div class="left">
+                
+                <a href="sub.html">
+                    <span class="icon"><</span><span>DataReader</span></a>
+                
+            </div>
+
+            <div class="right">
+                
+                    <a href="loans.html"><span>Loaned samples and shared memory</span><span class="icon">></span></a>
+                
+            </div>
+        </div>
+    </div>
+
+
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Cyclone DDS TypeScript contributors.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 6.0.0.
+    </div>
+
+<p id="theme_credit">Styled using the <a href="https://github.com/piccolo-orm/piccolo_theme">Piccolo Theme</a></p>
+  </body>
+</html>
