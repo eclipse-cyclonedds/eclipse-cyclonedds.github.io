@@ -15,25 +15,40 @@ Topic View
 
 This view is the default view when starting |var-project|, it shows all discovered DDS Topics in the sidebar on the left side.
 By selecting a Topic, the main area under "details" shows information about the selected Topic, including topic name, type, publishers, subscribers, partitions.
-When you hover or click on a datareader or datawriter, additional information about the selected entity is shown like QoS settings.
+Each datareader and datawriter shows its process, host, addresses, key and partitions. Click a partition to
+mark all matching readers and writers. Point at the info button to preview all information including the QoS
+settings, or click the reader or writer to open it in a window.
 
-Right-click a reader or writer card to create a reader or writer for the selected
+Right-click a reader or writer to create a reader or writer for the selected
 topic. The creation dialog uses the topic's discovered types. For endpoints added
 through Listener or Tester, the menu also offers **Delete endpoint**. Deleting an
 endpoint here also removes it from Listener or Tester, including writer sequence
 references. Endpoints from the Shapes demo or other applications cannot be deleted.
 
-Endpoints managed by Listener or Tester share the same violet accent. A
-**Listener** or **Tester** badge identifies the tab managing each endpoint.
+Endpoints that |var-project| itself has created, in Listener, Tester or the Shapes demo,
+have a violet accent and a **This process** badge.
 These markers are also visible without hovering. QoS mismatch warnings remain
 visible independently of the ownership markers.
+
+Compare two endpoints
+---------------------
+
+If a reader receives no data, compare it with the writer. Select **Compare** at the top right and click the two
+endpoints, or right-click an endpoint, select **Compare with…** and click the second one. The second endpoint can
+be in another topic or domain; select it in the sidebar in between.
+
+The window tells whether the two match and, if not, which settings prevent it. The table shows the differences,
+with the causes in red on top; clear **Only differences** to see all values. If the types differ, the window says
+so in yellow: the endpoints then only match if the types are compatible, which Insight cannot check. Data also needs a working
+network, and a reader with durability Volatile only gets data written after the two have matched. The window shows
+the endpoints as they were when you selected them.
 
 .. image:: ../_static/images/cyclonedds-insight.png
 
 Automatic domain discovery
 --------------------------
 
-Open the **+** menu in the sidebar and select **Automatically discover domains**
+Open the **+** menu next to **Domains** in the sidebar and select **Automatically discover domains**
 to open the discovery popup. Choose **Start search** to begin. The search
 checks each domain ID from 0 to 232 once, in ascending order, with up to eight
 domains checked at once. Each domain is observed for up to 3.8 seconds; a

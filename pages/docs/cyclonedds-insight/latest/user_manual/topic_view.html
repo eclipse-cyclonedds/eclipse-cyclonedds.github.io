@@ -128,6 +128,7 @@
 <li class="toctree-l2"><a class="reference internal" href="statistics.html">Statistics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="split_view.html">Split View</a></li>
 <li class="toctree-l2"><a class="reference internal" href="node_view.html">Node View</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appearance.html">Colors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="proxy_settings.html">Proxy Settings</a></li>
 <li class="toctree-l2"><a class="reference internal" href="config_editor.html">Config Editor</a></li>
 <li class="toctree-l2"><a class="reference internal" href="shapes_demo.html">Shapes Demo</a></li>
@@ -150,20 +151,33 @@
 <h1>Topic View<a class="headerlink" href="#topic-view" title="Permalink to this heading">¶</a></h1>
 <p>This view is the default view when starting Eclipse Cyclone DDS Insight, it shows all discovered DDS Topics in the sidebar on the left side.
 By selecting a Topic, the main area under “details” shows information about the selected Topic, including topic name, type, publishers, subscribers, partitions.
-When you hover or click on a datareader or datawriter, additional information about the selected entity is shown like QoS settings.</p>
-<p>Right-click a reader or writer card to create a reader or writer for the selected
+Each datareader and datawriter shows its process, host, addresses, key and partitions. Click a partition to
+mark all matching readers and writers. Point at the info button to preview all information including the QoS
+settings, or click the reader or writer to open it in a window.</p>
+<p>Right-click a reader or writer to create a reader or writer for the selected
 topic. The creation dialog uses the topic’s discovered types. For endpoints added
 through Listener or Tester, the menu also offers <strong>Delete endpoint</strong>. Deleting an
 endpoint here also removes it from Listener or Tester, including writer sequence
 references. Endpoints from the Shapes demo or other applications cannot be deleted.</p>
-<p>Endpoints managed by Listener or Tester share the same violet accent. A
-<strong>Listener</strong> or <strong>Tester</strong> badge identifies the tab managing each endpoint.
+<p>Endpoints that Eclipse Cyclone DDS Insight itself has created, in Listener, Tester or the Shapes demo,
+have a violet accent and a <strong>This process</strong> badge.
 These markers are also visible without hovering. QoS mismatch warnings remain
 visible independently of the ownership markers.</p>
+<section id="compare-two-endpoints">
+<h2>Compare two endpoints<a class="headerlink" href="#compare-two-endpoints" title="Permalink to this heading">¶</a></h2>
+<p>If a reader receives no data, compare it with the writer. Select <strong>Compare</strong> at the top right and click the two
+endpoints, or right-click an endpoint, select <strong>Compare with…</strong> and click the second one. The second endpoint can
+be in another topic or domain; select it in the sidebar in between.</p>
+<p>The window tells whether the two match and, if not, which settings prevent it. The table shows the differences,
+with the causes in red on top; clear <strong>Only differences</strong> to see all values. If the types differ, the window says
+so in yellow: the endpoints then only match if the types are compatible, which Insight cannot check. Data also needs a working
+network, and a reader with durability Volatile only gets data written after the two have matched. The window shows
+the endpoints as they were when you selected them.</p>
 <img alt="../_images/cyclonedds-insight.png" src="../_images/cyclonedds-insight.png" />
+</section>
 <section id="automatic-domain-discovery">
 <h2>Automatic domain discovery<a class="headerlink" href="#automatic-domain-discovery" title="Permalink to this heading">¶</a></h2>
-<p>Open the <strong>+</strong> menu in the sidebar and select <strong>Automatically discover domains</strong>
+<p>Open the <strong>+</strong> menu next to <strong>Domains</strong> in the sidebar and select <strong>Automatically discover domains</strong>
 to open the discovery popup. Choose <strong>Start search</strong> to begin. The search
 checks each domain ID from 0 to 232 once, in ascending order, with up to eight
 domains checked at once. Each domain is observed for up to 3.8 seconds; a
@@ -216,6 +230,7 @@ You can retry the search or add a known domain ID explicitly.</p>
             <div class="page_toc">
                 <ul>
 <li><a class="reference internal" href="#">Topic View</a><ul>
+<li><a class="reference internal" href="#compare-two-endpoints">Compare two endpoints</a></li>
 <li><a class="reference internal" href="#automatic-domain-discovery">Automatic domain discovery</a></li>
 </ul>
 </li>
