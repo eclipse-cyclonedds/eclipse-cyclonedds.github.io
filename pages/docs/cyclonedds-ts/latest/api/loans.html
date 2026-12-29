@@ -193,7 +193,7 @@ Delivery can be asynchronous. Wait for data before taking from a remote writer.<
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">writeLoaned(value,</span> <span class="pre">capacity)</span></code> requires unkeyed type support with
 <code class="docutils literal notranslate"><span class="pre">serializeInto</span></code>. Capacity is in bytes, including the CDR header and
-padding, from 4 bytes through 16 MiB. An undersized buffer throws before
+padding, and must be at least 4. An undersized buffer throws before
 publication. The encoder must finish synchronously. To reuse your own
 storage, call <code class="docutils literal notranslate"><span class="pre">type.serializeInto(value,</span> <span class="pre">destination)</span></code> and use the
 returned byte count to slice the destination.</p>

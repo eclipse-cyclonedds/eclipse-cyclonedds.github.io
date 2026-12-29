@@ -31,11 +31,6 @@ paths before running the integration tests.
    $env:DDSTS_C_PEER = "$PWD/build/interop/ddsts_c_peer.exe"
    $env:DDSTS_XCDR_PEER = "$PWD/build/interop/ddsts_xcdr_peer.exe"
 
-The Windows CI build applies
-``.github/patches/core-terminate-bounded-wstrings.patch`` to its Cyclone DDS
-checkout before compiling. Apply the same patch when building against an
-affected core revision to get correct C decoding of bounded wide strings.
-
 Development follows the core master branch, whatever version it reports.
 A release tag selects the matching numeric core tag, and CMake then
 requires that exact core version.

@@ -231,9 +231,7 @@ The compiler retains the member IDs and generates the XTypes metadata for
 the declared inheritance hierarchy.
 
 Fixed multidimensional arrays use nested arrays in declaration order.
-For example, ``long grid[2][3]`` takes two rows of three numbers. The limit
-of one million elements applies to the product of the dimensions. For
-octets each row can be a Uint8Array. IDL constants for supported numeric,
+For example, ``long grid[2][3]`` takes two rows of three numbers. For octets each row can be a Uint8Array. IDL constants for supported numeric,
 boolean, string and enum values are exported with their resolved values.
 
 Bitmasks

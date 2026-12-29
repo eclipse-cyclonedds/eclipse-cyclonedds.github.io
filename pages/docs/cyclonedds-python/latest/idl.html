@@ -210,7 +210,7 @@
 </section>
 <section id="strings">
 <h3>Strings<a class="headerlink" href="#strings" title="Permalink to this heading">¶</a></h3>
-<p>The Python <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> type maps directly to the XCDR string. It is encoded with utf-8. Inside <code class="xref py py-mod docutils literal notranslate"><span class="pre">types</span></code> there is the <a class="reference internal" href="cyclonedds.idl.html#cyclonedds.idl.types.bounded_str" title="cyclonedds.idl.types.bounded_str"><code class="xref py py-class docutils literal notranslate"><span class="pre">bounded_str</span></code></a> type for a string with maximum length.</p>
+<p>The Python <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> type maps directly to the XCDR string. It is encoded with utf-8. Other languages may send strings that are not valid utf-8, the invalid bytes are then represented by <a class="reference external" href="https://peps.python.org/pep-0383/">surrogate escapes</a>: byte <code class="docutils literal notranslate"><span class="pre">0xe9</span></code> becomes <code class="docutils literal notranslate"><span class="pre">&quot;\udce9&quot;</span></code>, and is written as <code class="docutils literal notranslate"><span class="pre">0xe9</span></code> again. Use <code class="docutils literal notranslate"><span class="pre">value.encode('utf-8',</span> <span class="pre">'surrogateescape')</span></code> to get the original bytes. Inside <code class="xref py py-mod docutils literal notranslate"><span class="pre">types</span></code> there is the <a class="reference internal" href="cyclonedds.idl.html#cyclonedds.idl.types.bounded_str" title="cyclonedds.idl.types.bounded_str"><code class="xref py py-class docutils literal notranslate"><span class="pre">bounded_str</span></code></a> type for a string with maximum length.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
 <span class="linenos">2</span><span class="kn">from</span><span class="w"> </span><span class="nn">cyclonedds.idl</span><span class="w"> </span><span class="kn">import</span> <span class="n">IdlStruct</span>
 <span class="linenos">3</span><span class="kn">from</span><span class="w"> </span><span class="nn">cyclonedds.idl.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">bounded_str</span>
@@ -384,6 +384,10 @@
 <span class="linenos">14</span>   <span class="nb">id</span><span class="p">:</span> <span class="nb">int</span>
 <span class="linenos">15</span>   <span class="n">value</span><span class="p">:</span> <span class="nb">str</span>
 </pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">Internal/GenerateKeyhash</span></code> is enabled in the configuration, a writer adds the optional RTPS key hash to its samples. It is computed from the XCDR2 representation of the key, also for samples written as XCDR1, as specified by RTPS 2.5 section 9.6.4.8. The Eclipse Cyclone DDS C releases up to and including 11.1.1 use the XCDR1 representation of the key for XCDR1 samples, therefore the key hashes of the same instance may be different. This only matters for applications that rely on the key hash: Eclipse Cyclone DDS itself uses the key in the data, and exchanges samples with those releases as usual.</p>
 </div>
 </section>
 </section>

@@ -157,8 +157,12 @@ property holds the type support used at creation.</p>
 <code class="docutils literal notranslate"><span class="pre">type.deserialize(bytes)</span></code> to decode a Uint8Array. Options include
 <code class="docutils literal notranslate"><span class="pre">representation</span></code> and <code class="docutils literal notranslate"><span class="pre">endianness</span></code> (<code class="docutils literal notranslate"><span class="pre">little</span></code> or <code class="docutils literal notranslate"><span class="pre">big</span></code>). Inspect
 <code class="docutils literal notranslate"><span class="pre">representations</span></code> and <code class="docutils literal notranslate"><span class="pre">defaultRepresentation</span></code> before selecting the
-encoding. Strings are bounded in UTF-8 bytes. The codec limits samples
-to 16 MiB and collections to one million elements.</p>
+encoding. Strings are bounded in UTF-8 bytes. The binding
+sets no sample size limit of its own. Cyclone DDS readers drop samples
+received over the network above <code class="docutils literal notranslate"><span class="pre">MaxSampleSize</span></code> (at most 2 GiB - 1), and
+sample sizes are 32-bit throughout Cyclone DDS. For large octet
+sequences, decode with <code class="docutils literal notranslate"><span class="pre">octets:</span> <span class="pre">'view'</span></code> or <code class="docutils literal notranslate"><span class="pre">'copy'</span></code> to avoid creating
+a JavaScript number for each byte.</p>
 </section>
 
 
