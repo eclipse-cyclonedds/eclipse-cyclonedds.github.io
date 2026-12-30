@@ -1,3 +1,45 @@
+/* The arrow button moves on to the next section, and leaves once the last one is reached. */
+(function () {
+  var button = document.getElementById('cy-next');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('#cy > [data-scene]'));
+  var goal = 0, clicked = 0;
+
+  /* The scroll position that centres a section's content, or starts it below the navbar if it is tall. */
+  function stop(section) {
+    var style = getComputedStyle(section), above = parseFloat(style.paddingTop);
+    var content = section.offsetHeight - above - parseFloat(style.paddingBottom);
+    var y = section.getBoundingClientRect().top + window.scrollY + above - Math.max(96, (window.innerHeight - content) / 2);
+    return Math.min(y, document.documentElement.scrollHeight - window.innerHeight);
+  }
+  function next(from) {
+    for (var i = 1; i < sections.length; i++) {
+      var y = stop(sections[i]);
+      if (y <= from + 8) continue;
+      /* First show the rest of the current section if it is taller than the screen. */
+      var current = sections[i - 1], end = current.getBoundingClientRect().bottom + window.scrollY - parseFloat(getComputedStyle(current).paddingBottom);
+      var rest = end - from - window.innerHeight;
+      return rest > 8 ? Math.min(y, from + rest + 96, from + window.innerHeight * .8) : y;
+    }
+    return null;
+  }
+  function update() { button.classList.toggle('is-done', next(window.scrollY) === null); }
+
+  button.addEventListener('click', function () {
+    /* A quick second click continues from where the first one is still heading. */
+    var target = next(Date.now() - clicked < 900 ? Math.max(goal, window.scrollY) : window.scrollY);
+    if (target === null) return;
+    goal = target;
+    clicked = Date.now();
+    window.scrollTo(0, target);
+  });
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  /* Whoever swipes does not need the button, and on a phone it would cover some text. */
+  window.addEventListener('touchmove', function () { button.hidden = true; }, { passive: true, once: true });
+  button.hidden = false;
+  update();
+}());
+
 /* The cyclone is a few thousand light streaks drawn with WebGL. Each section of the page describes a
    shape for them (a funnel, or six curves pinned to elements of that section); scrolling moves every
    streak from one shape to the next. Positions are worked out on the GPU. */
@@ -153,7 +195,7 @@
   var scenes = {
     cyclone: function (section) {
       var s = box(section), phone = small.matches;
-      var tip = phone ? box(section.querySelector('.cy-hero-title')).top - 16 : s.bottom + 30;
+      var tip = phone ? box(section.querySelector('.cy-hero-title')).top - 16 : s.bottom - 84;   // just above the arrow button
       var top = s.top + (phone ? 10 : s.height * .07);
       return { funnel: [width / 2, tip, tip - top, width * (phone ? .56 : .5)], style: [1, 0, .95, 1.5] };
     },
