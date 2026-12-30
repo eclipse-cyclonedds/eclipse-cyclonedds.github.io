@@ -52,7 +52,7 @@ def _latest_docs_pages() -> List[str]:
             rel = html.relative_to(latest)
             if rel.parts[0] in _DOCS_EXCLUDED_DIRS or rel.name in _DOCS_EXCLUDED_FILES or rel.name.endswith(".part.html"):
                 continue
-            paths.append("/" + html.relative_to(pages_dir).as_posix())
+            paths.append(page_path(html.relative_to(pages_dir).as_posix()))
     return paths
 
 
