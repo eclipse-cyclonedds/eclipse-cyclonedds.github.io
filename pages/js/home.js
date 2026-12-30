@@ -5,7 +5,6 @@
   var root = document.getElementById('cy');
   var canvas = document.getElementById('cy-canvas');
   var gl = canvas.getContext('webgl', { alpha: false, antialias: true, powerPreference: 'low-power' });
-  if (!gl) { root.classList.add('no-gl'); return; }
 
   var STRANDS = 6;
   var small = window.matchMedia('(max-width: 767.98px)');
@@ -161,13 +160,14 @@
     fan: function (section) {
       var writer = box(section.querySelector('[data-writer]')), topic = box(section.querySelector('[data-topic]'));
       var readers = all(section, '[data-reader]').map(box);
+      var pair = gl ? 5 : 0;   // two streams side by side, or one still line
       function middle(b) { return b.left + b.width / 2; }
       function down(x1, y1, x2, y2) { var bend = (y2 - y1) / 2; return [x1, y1, x1, y1 + bend, x2, y2 - bend, x2, y2]; }
       var top = small.matches ? writer.top - 70 : box(section).top + 20;
       return {
         path: curves(function (i) {
           if (i === 0) return down(small.matches ? middle(writer) : width / 2, top, middle(writer), writer.top + 10);
-          if (i < 3) return down(middle(writer) + (i * 2 - 3) * 5, writer.bottom - 10, middle(topic) + (i * 2 - 3) * 5, topic.top + 10);
+          if (i < 3) return down(middle(writer) + (i * 2 - 3) * pair, writer.bottom - 10, middle(topic) + (i * 2 - 3) * pair, topic.top + 10);
           return down(middle(topic) + (i - 4) * 24, topic.bottom - 10, middle(readers[i - 3]), readers[i - 3].top + 10);
         }),
         style: [0, small.matches ? 9 : 14, .34, 1]
@@ -232,6 +232,34 @@
     }
   };
   var sections = all(root, '[data-scene]');
+
+  /* Without WebGL, the two diagrams get still lines along the same curves. */
+  function drawStill() {
+    width = root.clientWidth;
+    sections.forEach(function (section) {
+      var name = section.dataset.scene;
+      if (name !== 'fan' && name !== 'branches') return;
+      var s = box(section), path = scenes[name](section).path, d = '';
+      for (var i = name === 'fan' ? 2 : 0; i < STRANDS; i++) {
+        var p = path.slice(i * 8, i * 8 + 8).map(function (v, n) { return Math.round((v - (n % 2 ? s.top : s.left)) * 10) / 10; });
+        d += 'M' + p.slice(0, 2) + 'C' + p.slice(2);
+      }
+      var svg = section.querySelector('.cy-still-lines');
+      if (!svg) {
+        section.insertAdjacentHTML('afterbegin', '<svg class="cy-still-lines" aria-hidden="true"><path/></svg>');
+        svg = section.firstElementChild;
+      }
+      svg.firstElementChild.setAttribute('d', d);
+    });
+  }
+  if (!gl) {
+    root.classList.add('no-gl');
+    drawStill();
+    window.addEventListener('resize', drawStill);
+    window.addEventListener('load', drawStill);
+    return;
+  }
+
   var noPath = new Array(STRANDS * 8).fill(0);
 
   function send(name, scene) {
