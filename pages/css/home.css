@@ -39,6 +39,17 @@ body { background: var(--cy-night); }
 .cy .cy-button:hover { background: #fff; color: #04102f; }
 .cy-hero-still { display: none; }
 
+/* Stays in one place, so the whole page can be clicked through without moving the pointer. */
+.cy-next { position: fixed; z-index: 5; left: 50%; bottom: 1rem; width: 2.75rem; height: 2.75rem; margin-left: -1.375rem; padding: 0; border: 0; border-radius: 50%; background: #050c2a80; color: var(--cy-soft); opacity: .65; transition: opacity .25s, visibility .25s, color .15s; }
+.cy-next:hover, .cy-next:focus-visible { color: var(--cy-cyan); opacity: 1; }
+.cy-next:focus-visible { outline: 2px solid var(--cy-text); outline-offset: 4px; }
+.cy-next.is-done { opacity: 0; visibility: hidden; }
+.cy-next svg { display: block; width: 1.5rem; margin: auto; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .cy-next svg { animation: cy-nudge 1.6s ease-in-out 1.5s 2; }
+  @keyframes cy-nudge { 50% { transform: translateY(.25rem); } }
+}
+
 .cy .cy-topic { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: clamp(2rem, 5vw, 6rem); align-items: center; padding-block: 16vh 10vh; }
 /* The example sits on the streams: they fall into the writer, through the topic and on to every reader. */
 .cy-graph { position: relative; display: grid; justify-items: center; gap: clamp(4rem, 13vh, 7.5rem); padding: 3.5rem 1.5rem 2rem; border: 1px solid #2a3f7a; border-radius: 1.5rem; }
@@ -117,6 +128,7 @@ body { background: var(--cy-night); }
 @media (max-width: 767.98px) {
   .cy.no-gl .cy-hero-still { top: 5svh; height: 30svh; }
   .ato-navbar { position: relative; }
+  .cy-next { left: auto; right: 1rem; bottom: 1rem; margin: 0; }
   .cy .cy-hero { grid-template-columns: 1fr; align-content: end; gap: 1.25rem; min-height: calc(100svh - 9.5rem); padding-top: 42svh; padding-bottom: 3rem; }
   .cy p { font-size: 1.05rem; }
   .cy-graph { gap: 4.5rem; padding-inline: .6rem; padding-bottom: .9rem; }
