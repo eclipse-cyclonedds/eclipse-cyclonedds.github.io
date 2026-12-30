@@ -189,14 +189,46 @@ also supports <code class="docutils literal notranslate"><span class="pre">setQu
 condition; it does not change a separately configured selector’s expression.
 A condition only signals availability; use a selector with the intended query to
 read or take the matching data.</p>
-<p>The implemented SQL WHERE subset supports scalar/nested field paths,
-<code class="docutils literal notranslate"><span class="pre">=</span> <span class="pre">!=</span> <span class="pre">&lt;&gt;</span> <span class="pre">&lt;</span> <span class="pre">&lt;=</span> <span class="pre">&gt;</span> <span class="pre">&gt;=</span></code>, parentheses, <code class="docutils literal notranslate"><span class="pre">AND</span></code>, <code class="docutils literal notranslate"><span class="pre">OR</span></code>, <code class="docutils literal notranslate"><span class="pre">NOT</span></code>, <code class="docutils literal notranslate"><span class="pre">BETWEEN</span></code>,
-<code class="docutils literal notranslate"><span class="pre">IN</span></code> and <code class="docutils literal notranslate"><span class="pre">LIKE</span></code> (<code class="docutils literal notranslate"><span class="pre">%</span></code> and <code class="docutils literal notranslate"><span class="pre">_</span></code> wildcards), quoted strings with doubled-quote
-escaping, numeric/boolean/enumeration literals and <code class="docutils literal notranslate"><span class="pre">%n</span></code> parameters.
-Unknown fields, unsupported syntax, missing parameters and incompatible operand
-types fail before installing a filter. Arithmetic, SQL functions and collection
-indexing are not implemented. Unsigned fields currently use the signed numeric
-value of their Java storage; full unsigned SQL comparison semantics remain work.</p>
+<p>Conditions follow the DDS SQL subset. Keywords and function names are not case
+sensitive.</p>
+<ul class="simple">
+<li><p>Fields: nested members, and elements of arrays and sequences by a zero-based
+index: <code class="docutils literal notranslate"><span class="pre">position.x</span></code>, <code class="docutils literal notranslate"><span class="pre">path[0].x</span></code>, <code class="docutils literal notranslate"><span class="pre">grid[1][2]</span></code>.</p></li>
+<li><p>Literals: integers (also <code class="docutils literal notranslate"><span class="pre">0x1F</span></code>), decimals, <code class="docutils literal notranslate"><span class="pre">TRUE</span></code>, <code class="docutils literal notranslate"><span class="pre">FALSE</span></code>, strings, always in
+single quotes, with <code class="docutils literal notranslate"><span class="pre">''</span></code> for a quote, enumerators, and <code class="docutils literal notranslate"><span class="pre">%n</span></code> parameters.
+A parameter value does not need quotes: next to a string or a <code class="docutils literal notranslate"><span class="pre">char</span></code> field it is
+always text, also if it looks like a number.</p></li>
+<li><p>Comparisons: <code class="docutils literal notranslate"><span class="pre">=</span> <span class="pre">!=</span> <span class="pre">&lt;&gt;</span> <span class="pre">&lt;</span> <span class="pre">&lt;=</span> <span class="pre">&gt;</span> <span class="pre">&gt;=</span></code>, <code class="docutils literal notranslate"><span class="pre">BETWEEN</span></code>, <code class="docutils literal notranslate"><span class="pre">IN</span></code>, <code class="docutils literal notranslate"><span class="pre">LIKE</span></code> with the wildcards
+<code class="docutils literal notranslate"><span class="pre">%</span></code> and <code class="docutils literal notranslate"><span class="pre">_</span></code>, combined with <code class="docutils literal notranslate"><span class="pre">AND</span></code>, <code class="docutils literal notranslate"><span class="pre">OR</span></code>, <code class="docutils literal notranslate"><span class="pre">NOT</span></code> and parentheses.</p></li>
+</ul>
+<p>Enumerations compare by their IDL value, with enumerators of their own type or with
+integers. Earlier versions compared them by name, so that <code class="docutils literal notranslate"><span class="pre">&lt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">BETWEEN</span></code>
+on an enumeration can give other results than before.</p>
+<p>The following SQL is an extension. Other DDS implementations may not accept it:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">+</span> <span class="pre">-</span> <span class="pre">*</span> <span class="pre">/</span></code> between numbers. Integers are exact and do not overflow, and dividing
+two integers drops the fraction: use <code class="docutils literal notranslate"><span class="pre">id</span> <span class="pre">/</span> <span class="pre">2.0</span></code> to keep it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ABS(n)</span></code>, <code class="docutils literal notranslate"><span class="pre">MOD(a,</span> <span class="pre">b)</span></code> for integers, <code class="docutils literal notranslate"><span class="pre">UPPER(s)</span></code>, <code class="docutils literal notranslate"><span class="pre">LOWER(s)</span></code>, <code class="docutils literal notranslate"><span class="pre">CHAR_LENGTH(s)</span></code> and
+<code class="docutils literal notranslate"><span class="pre">CARDINALITY(c)</span></code>, the number of elements in an array or a sequence.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">IS</span> <span class="pre">NULL</span></code> and <code class="docutils literal notranslate"><span class="pre">IS</span> <span class="pre">NOT</span> <span class="pre">NULL</span></code>, <code class="docutils literal notranslate"><span class="pre">LIKE</span> <span class="pre">...</span> <span class="pre">ESCAPE</span> <span class="pre">'!'</span></code>, and boolean fields as conditions.</p></li>
+</ul>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">CARDINALITY</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">path</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="o">%</span><span class="mi">0</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">LIKE</span><span class="w"> </span><span class="s1">&#39;test!_%&#39;</span><span class="w"> </span><span class="k">ESCAPE</span><span class="w"> </span><span class="s1">&#39;!&#39;</span>
+</pre></div>
+</div>
+<p>Some values can be missing from a sample: an absent optional member, a union member
+that is not selected, an element past the end of a sequence, and the result of a
+division by zero. These are <code class="docutils literal notranslate"><span class="pre">NULL</span></code>. A comparison with <code class="docutils literal notranslate"><span class="pre">NULL</span></code> is neither true nor
+false, so the sample does not match, not even with <code class="docutils literal notranslate"><span class="pre">NOT</span></code>. Test for it with
+<code class="docutils literal notranslate"><span class="pre">IS</span> <span class="pre">NULL</span></code>.</p>
+<p>Unknown fields and enumerators, unsupported syntax, missing parameters and
+incompatible operand types fail before a filter is installed. <code class="docutils literal notranslate"><span class="pre">ORDER</span> <span class="pre">BY</span></code> is not
+supported. An index past the end of a fixed-size array is not detected; it is
+<code class="docutils literal notranslate"><span class="pre">NULL</span></code>.</p>
+<p>Unsigned fields, including <code class="docutils literal notranslate"><span class="pre">octet</span></code>, compare by their unsigned value even though
+the Java accessor returns a signed type: an <code class="docutils literal notranslate"><span class="pre">unsigned</span> <span class="pre">long</span></code> holding 3000000000
+matches <code class="docutils literal notranslate"><span class="pre">field</span> <span class="pre">&gt;</span> <span class="pre">0</span></code> and <code class="docutils literal notranslate"><span class="pre">field</span> <span class="pre">=</span> <span class="pre">3000000000</span></code>. Generated accessors carry the
+<code class="docutils literal notranslate"><span class="pre">org.eclipse.cyclonedds.topic.Unsigned</span></code> annotation for this. Regenerate existing
+Java types after upgrading; until then their fields compare as signed values.</p>
 <p>The C query API has no callback argument. The JNI bridge supplies 64 reusable
 query callback slots per process; exhausting them or a core reader condition limit
 raises <code class="docutils literal notranslate"><span class="pre">OutOfResourcesException</span></code>. Parameter replacement briefly needs an

@@ -308,13 +308,17 @@ type support includes the representation restrictions.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">&#64;final</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;appendable</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;mutable</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;optional</span></code> and <code class="docutils literal notranslate"><span class="pre">&#64;external</span></code> select
 framing and Java member representations.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">&#64;key</span></code> and <code class="docutils literal notranslate"><span class="pre">&#64;must_understand</span></code> control keys and mutable member handling.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&#64;default</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;default_literal</span></code> and <code class="docutils literal notranslate"><span class="pre">&#64;value</span></code> determine defaults and enum values.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&#64;default</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;default_literal</span></code> and <code class="docutils literal notranslate"><span class="pre">&#64;value</span></code> determine defaults and enum values.
+The core loses a <code class="docutils literal notranslate"><span class="pre">&#64;default</span></code> value if the type of the member is a typedef. The
+generator reports this as an error; use the original type for such a member.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">&#64;min</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;max</span></code> and <code class="docutils literal notranslate"><span class="pre">&#64;range</span></code> validate setters, including unsigned storage
-patterns. <code class="docutils literal notranslate"><span class="pre">&#64;unit</span></code> has no Java representation change.</p></li>
+patterns. A bound that does not fit in a <code class="docutils literal notranslate"><span class="pre">float</span></code> or <code class="docutils literal notranslate"><span class="pre">double</span></code> member is
+rejected. <code class="docutils literal notranslate"><span class="pre">&#64;unit</span></code> has no Java representation change.</p></li>
 <li><p>Enum <code class="docutils literal notranslate"><span class="pre">&#64;bit_bound</span></code> selects 8/16/32-bit XCDR2 storage while preserving a Java enum.</p></li>
-<li><p>User-defined scalar/string/enum annotations map to runtime Java annotations on
-classes, fields, accessors, enum constants and module packages. Each annotation
-has a public <code class="docutils literal notranslate"><span class="pre">&lt;Name&gt;Group</span></code> container for Java annotation compatibility.
+<li><p>User-defined annotations map to runtime Java annotations on classes, fields,
+accessors, enum constants and module packages. Members have a scalar, string, enum
+or bit mask type. Each annotation has a public <code class="docutils literal notranslate"><span class="pre">&lt;Name&gt;Group</span></code> container for Java
+annotation compatibility. See <a class="reference internal" href="#annotation-declarations">Annotation declarations</a>.
 The core parser deduplicates identical applications and rejects conflicting
 repetitions; the backend uses only the annotations retained by that parser.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">&#64;non_serialized</span></code> retains a transient Java field and its default while omitting
@@ -369,10 +373,45 @@ negative signed 64-bit union labels. The Java generator rejects these declaratio
 with explicit diagnostics. XTypes TypeObjects also restrict union labels to
 signed 32-bit values. Wide scalar/string members remain supported. Wide annotation
 members are rejected by the core parser, and conflicting repeated user annotations
-are rejected rather than patched into the parser. Annotation members must use
-supported scalar/string/enum types.
-Long double, maps, bit sets/masks and other unimplemented IDL
+are rejected rather than patched into the parser.
+Long double, maps, bit sets and other unimplemented IDL
 building blocks remain outside this provider’s supported profile.</p>
+</section>
+<section id="annotation-declarations">
+<h2>Annotation declarations<a class="headerlink" href="#annotation-declarations" title="Permalink to this heading">¶</a></h2>
+<div class="highlight-idl notranslate"><div class="highlight"><pre><span></span>bitmask<span class="w"> </span>Access<span class="w"> </span>{<span class="w"> </span><span class="nb">READ</span>,<span class="w"> </span>WRITE<span class="w"> </span>};
+const<span class="w"> </span>Access<span class="w"> </span>READ_ONLY<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">READ</span>;
+
+@annotation<span class="w"> </span>Policy<span class="w"> </span>{
+<span class="w">  </span>enum<span class="w"> </span>Level<span class="w"> </span>{<span class="w"> </span>LOW,<span class="w"> </span>HIGH<span class="w"> </span>};
+<span class="w">  </span>const<span class="w"> </span><span class="nb">long</span><span class="w"> </span>LIMIT<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span>;
+<span class="w">  </span>Access<span class="w"> </span>access_flags<span class="w"> </span>default<span class="w"> </span>READ_ONLY;
+<span class="w">  </span>Level<span class="w"> </span>level_name<span class="w"> </span>default<span class="w"> </span>HIGH;
+<span class="w">  </span><span class="nb">long</span><span class="w"> </span><span class="nb">size</span><span class="w"> </span>default<span class="w"> </span>LIMIT;
+};
+
+@Policy(access_flags<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">READ</span><span class="w"> </span>|<span class="w"> </span>WRITE)<span class="w"> </span>@final<span class="w"> </span>struct<span class="w"> </span>Document<span class="w"> </span>{<span class="w"> </span><span class="nb">long</span><span class="w"> </span>id;<span class="w"> </span>};
+</pre></div>
+</div>
+<p>Enums, bit masks and constants declared in an annotation become nested types and
+constants of the Java annotation, here <code class="docutils literal notranslate"><span class="pre">Policy.Level</span></code> and <code class="docutils literal notranslate"><span class="pre">Policy.LIMIT</span></code>.
+Typedefs have no Java type of their own.</p>
+<p>Java does not allow a record as the type of an annotation element, so a bit mask
+member is a <code class="docutils literal notranslate"><span class="pre">long</span></code> with the bit pattern:</p>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="n">Policy</span><span class="w"> </span><span class="n">policy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Document</span><span class="p">.</span><span class="na">class</span><span class="p">.</span><span class="na">getAnnotation</span><span class="p">(</span><span class="n">Policy</span><span class="p">.</span><span class="na">class</span><span class="p">);</span>
+<span class="n">Access</span><span class="w"> </span><span class="n">access</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Access</span><span class="p">.</span><span class="na">fromValue</span><span class="p">(</span><span class="n">policy</span><span class="p">.</span><span class="na">access_flags</span><span class="p">());</span>
+</pre></div>
+</div>
+<p>The Java naming option applies to annotations. The width and string options do not,
+because Java annotations cannot have <code class="docutils literal notranslate"><span class="pre">BigInteger</span></code> or <code class="docutils literal notranslate"><span class="pre">StringBuilder</span></code> elements.</p>
+<p>Limits of the Cyclone DDS core:</p>
+<ul class="simple">
+<li><p>It has no syntax for the value of a sequence, struct or array member, and its
+parser refuses wide characters and strings. Such members are rejected.</p></li>
+<li><p>It loses the value of a member whose type is a typedef. The generator reports an
+error for such a value. Use the original type instead.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">any</span></code> members are not supported.</p>
 </section>
 <section id="bit-masks">
 <h2>Bit masks<a class="headerlink" href="#bit-masks" title="Permalink to this heading">¶</a></h2>
@@ -412,6 +451,7 @@ IDL4-Java conformance.</p>
 </ul>
 </li>
 <li><a class="reference internal" href="#annotations-and-names">Annotations and names</a></li>
+<li><a class="reference internal" href="#annotation-declarations">Annotation declarations</a></li>
 <li><a class="reference internal" href="#bit-masks">Bit masks</a></li>
 </ul>
 </li>

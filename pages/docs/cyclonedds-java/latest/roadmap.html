@@ -173,7 +173,7 @@ an installation integration test. CI is configured to retain archive artifacts.<
 </section>
 <section id="remaining-api-work">
 <h2>Remaining API work<a class="headerlink" href="#remaining-api-work" title="Permalink to this heading">¶</a></h2>
-<p>Complete the SQL grammar and unsigned comparisons, remove the bridge’s 64-query
+<p>Support <code class="docutils literal notranslate"><span class="pre">ORDER</span> <span class="pre">BY</span></code> in queries, remove the bridge’s 64-query
 callback limit when the core supplies a context-bearing API, and expose full
 per-policy incompatibility counts if the core makes them available. Timestamped
 registration is a local operation with no stored/source timestamp. Complete the
@@ -215,7 +215,8 @@ try-construct recovery are implemented within the core parser’s restrictions.
 Wchar unions and negative signed 64-bit union labels are rejected. Wide annotation
 members and conflicting repeated annotations remain core parser limitations.
 TypeObject labels remain signed 32-bit by the XTypes specification.</p>
-<p>Remaining work includes non-scalar user annotations, broader aggregate recovery
+<p>Sequence, struct and array members of user annotations need support in the core
+parser. Remaining work includes broader aggregate recovery
 validation and unbounded non-tail appendable and direct appendable collection XCDR1 layouts. Bit sets, maps and other IDL building blocks remain outside the
 current profile. Empty constructed sequence elements need additional bounds
 handling.

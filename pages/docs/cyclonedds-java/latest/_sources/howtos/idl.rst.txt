@@ -191,12 +191,16 @@ The backend supports the following annotations for its implemented type mappings
   framing and Java member representations.
 * ``@key`` and ``@must_understand`` control keys and mutable member handling.
 * ``@default``, ``@default_literal`` and ``@value`` determine defaults and enum values.
+  The core loses a ``@default`` value if the type of the member is a typedef. The
+  generator reports this as an error; use the original type for such a member.
 * ``@min``, ``@max`` and ``@range`` validate setters, including unsigned storage
-  patterns. ``@unit`` has no Java representation change.
+  patterns. A bound that does not fit in a ``float`` or ``double`` member is
+  rejected. ``@unit`` has no Java representation change.
 * Enum ``@bit_bound`` selects 8/16/32-bit XCDR2 storage while preserving a Java enum.
-* User-defined scalar/string/enum annotations map to runtime Java annotations on
-  classes, fields, accessors, enum constants and module packages. Each annotation
-  has a public ``<Name>Group`` container for Java annotation compatibility.
+* User-defined annotations map to runtime Java annotations on classes, fields,
+  accessors, enum constants and module packages. Members have a scalar, string, enum
+  or bit mask type. Each annotation has a public ``<Name>Group`` container for Java
+  annotation compatibility. See `Annotation declarations`_.
   The core parser deduplicates identical applications and rejects conflicting
   repetitions; the backend uses only the annotations retained by that parser.
 * ``@non_serialized`` retains a transient Java field and its default while omitting
@@ -256,10 +260,51 @@ negative signed 64-bit union labels. The Java generator rejects these declaratio
 with explicit diagnostics. XTypes TypeObjects also restrict union labels to
 signed 32-bit values. Wide scalar/string members remain supported. Wide annotation
 members are rejected by the core parser, and conflicting repeated user annotations
-are rejected rather than patched into the parser. Annotation members must use
-supported scalar/string/enum types.
-Long double, maps, bit sets/masks and other unimplemented IDL
+are rejected rather than patched into the parser.
+Long double, maps, bit sets and other unimplemented IDL
 building blocks remain outside this provider's supported profile.
+
+Annotation declarations
+-----------------------
+
+.. code-block:: idl
+
+   bitmask Access { READ, WRITE };
+   const Access READ_ONLY = READ;
+
+   @annotation Policy {
+     enum Level { LOW, HIGH };
+     const long LIMIT = 10;
+     Access access_flags default READ_ONLY;
+     Level level_name default HIGH;
+     long size default LIMIT;
+   };
+
+   @Policy(access_flags = READ | WRITE) @final struct Document { long id; };
+
+Enums, bit masks and constants declared in an annotation become nested types and
+constants of the Java annotation, here ``Policy.Level`` and ``Policy.LIMIT``.
+Typedefs have no Java type of their own.
+
+Java does not allow a record as the type of an annotation element, so a bit mask
+member is a ``long`` with the bit pattern:
+
+.. code-block:: java
+
+   Policy policy = Document.class.getAnnotation(Policy.class);
+   Access access = Access.fromValue(policy.access_flags());
+
+The Java naming option applies to annotations. The width and string options do not,
+because Java annotations cannot have ``BigInteger`` or ``StringBuilder`` elements.
+
+Limits of the Cyclone DDS core:
+
+* It has no syntax for the value of a sequence, struct or array member, and its
+  parser refuses wide characters and strings. Such members are rejected.
+* It loses the value of a member whose type is a typedef. The generator reports an
+  error for such a value. Use the original type instead.
+
+``any`` members are not supported.
 
 Bit masks
 ---------

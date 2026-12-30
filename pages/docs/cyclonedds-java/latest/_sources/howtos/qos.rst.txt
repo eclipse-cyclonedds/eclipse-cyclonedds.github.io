@@ -108,9 +108,10 @@ Type consistency and representation
 
 The unmodified OMG Java API predates the modern two-kind XTypes policy.
 ``withExactTypeTypeConsistency()`` maps to ``DISALLOW_TYPE_COERCION``;
-``withAssignableTypeConsistency()`` maps to ``ALLOW_TYPE_COERCION``. Validation
-requires type metadata. The default assignable mode checks member names, permits bounds to
-differ and allows widening. Cyclone-specific type-consistency options below can
+``withAssignableTypeConsistency()`` maps to ``ALLOW_TYPE_COERCION``. The default
+assignable mode checks member names, permits bounds to differ and allows widening.
+If the other side sends no type information, only the type names are compared.
+Cyclone-specific type-consistency options below can
 override those defaults. The integration tests verify a newer appendable
 writer schema matching an older reader in assignable mode, while the exact-type
 reader rejects it and reports ``TypeConsistencyEnforcement`` in its status.
@@ -241,7 +242,9 @@ Modern type consistency and representation matching
 ``withIgnoreSequenceBounds``, ``withIgnoreStringBounds``, ``withIgnoreMemberNames``,
 ``withPreventTypeWidening`` and ``withForceTypeValidation`` options. All five
 flags are forwarded and retained in native/discovery snapshots. The defaults
-remain true, true, false, false and true respectively.
+are true, true, false, false and false respectively, as in the Cyclone core. A
+reader therefore also matches a writer that sends no type information, comparing
+only the type names. Use ``withForceTypeValidation(true)`` to reject such writers.
 
 ``DataRepresentation.compareTo`` provides a deterministic lexicographic ordering
 of the representation-ID lists. Disjoint sets have no DDS request/offer ordering:

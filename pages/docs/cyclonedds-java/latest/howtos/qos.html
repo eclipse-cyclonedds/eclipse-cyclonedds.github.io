@@ -233,9 +233,10 @@ forwarded to Cyclone and its transport, without a guarantee of OS/network priori
 <h2>Type consistency and representation<a class="headerlink" href="#type-consistency-and-representation" title="Permalink to this heading">¶</a></h2>
 <p>The unmodified OMG Java API predates the modern two-kind XTypes policy.
 <code class="docutils literal notranslate"><span class="pre">withExactTypeTypeConsistency()</span></code> maps to <code class="docutils literal notranslate"><span class="pre">DISALLOW_TYPE_COERCION</span></code>;
-<code class="docutils literal notranslate"><span class="pre">withAssignableTypeConsistency()</span></code> maps to <code class="docutils literal notranslate"><span class="pre">ALLOW_TYPE_COERCION</span></code>. Validation
-requires type metadata. The default assignable mode checks member names, permits bounds to
-differ and allows widening. Cyclone-specific type-consistency options below can
+<code class="docutils literal notranslate"><span class="pre">withAssignableTypeConsistency()</span></code> maps to <code class="docutils literal notranslate"><span class="pre">ALLOW_TYPE_COERCION</span></code>. The default
+assignable mode checks member names, permits bounds to differ and allows widening.
+If the other side sends no type information, only the type names are compared.
+Cyclone-specific type-consistency options below can
 override those defaults. The integration tests verify a newer appendable
 writer schema matching an older reader in assignable mode, while the exact-type
 reader rejects it and reports <code class="docutils literal notranslate"><span class="pre">TypeConsistencyEnforcement</span></code> in its status.
@@ -347,7 +348,9 @@ policy does not install a plugin or provide Java sample loans.</p>
 <code class="docutils literal notranslate"><span class="pre">withIgnoreSequenceBounds</span></code>, <code class="docutils literal notranslate"><span class="pre">withIgnoreStringBounds</span></code>, <code class="docutils literal notranslate"><span class="pre">withIgnoreMemberNames</span></code>,
 <code class="docutils literal notranslate"><span class="pre">withPreventTypeWidening</span></code> and <code class="docutils literal notranslate"><span class="pre">withForceTypeValidation</span></code> options. All five
 flags are forwarded and retained in native/discovery snapshots. The defaults
-remain true, true, false, false and true respectively.</p>
+are true, true, false, false and false respectively, as in the Cyclone core. A
+reader therefore also matches a writer that sends no type information, comparing
+only the type names. Use <code class="docutils literal notranslate"><span class="pre">withForceTypeValidation(true)</span></code> to reject such writers.</p>
 <p><code class="docutils literal notranslate"><span class="pre">DataRepresentation.compareTo</span></code> provides a deterministic lexicographic ordering
 of the representation-ID lists. Disjoint sets have no DDS request/offer ordering:
 <code class="docutils literal notranslate"><span class="pre">requestedOfferedContract().compareTo(...)</span></code> rejects that case instead of
