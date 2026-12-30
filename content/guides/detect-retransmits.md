@@ -2,6 +2,7 @@
 Title:       Detect Retransmits
 Author:      Sven Trittler
 Date:        2024-10-18
+Description: Find DDS retransmissions in Wireshark by filtering for NACKs, and tune the heartbeat interval so that lost messages are recovered faster.
 Template:    plain_markdown
 ---
 

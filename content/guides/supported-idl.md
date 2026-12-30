@@ -2,6 +2,7 @@
 Title:       What syntax and datatypes are supported in IDL
 Author:      Thijs Miedema
 Date:        2022-08-17
+Description: Overview of the IDL syntax, datatypes and annotations that Cyclone DDS supports, from primitive types and structs to unions, bitmasks and @key.
 Template:    plain_markdown
 ---
 
