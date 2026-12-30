@@ -1,3 +1,5 @@
+Template:    faq
+
 # Frequently Asked Questions
 
 This FAQ is based on the captured interactions on Github (related to both open as well as closed issues) and as such includes reference(s) to Github for more details related to the posed questions (and/or answers)

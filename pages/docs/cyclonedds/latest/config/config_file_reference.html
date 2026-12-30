@@ -6,7 +6,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
 
-    <title>Configuration File Reference &#8212; Eclipse Cyclone DDS, 11.0.1</title>
+    <title>Configuration File Reference &#8212; Eclipse Cyclone DDS, 11.1.0</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
     <link rel="stylesheet" type="text/css" href="../_static/basic_mod.css?v=0.7.0-1" />
     <link rel="stylesheet" type="text/css" href="../_static/css/helpers.css" />
@@ -29,7 +29,7 @@
         <p id="toggle_sidebar">
             <a href="#" title="Toggle sidebar">|||</a>
         </p>
-        <h1><a href="../index.html" title="Go to homepage">Eclipse Cyclone DDS, 11.0.1</a></h1>
+        <h1><a href="../index.html" title="Go to homepage">Eclipse Cyclone DDS, 11.1.0</a></h1>
 
         <a id="mode_toggle" href="#" @click.prevent="handleClick" :title="mode">
     <template v-if="mode == 'light'">
@@ -209,10 +209,41 @@ Children: <a class="reference internal" href="#cyclonedds-domain-compatibility">
 </section>
 <section id="cyclonedds-domain-compatibility-explicitlypublishqossettodefault">
 <span id="id10"></span><h5>//CycloneDDS/Domain/Compatibility/ExplicitlyPublishQosSetToDefault<a class="headerlink" href="#cyclonedds-domain-compatibility-explicitlypublishqossettodefault" title="Permalink to this heading">¶</a></h5>
-<p>Boolean</p>
-<p>This element specifies whether QoS settings set to default values are explicitly published in the discovery protocol. Implementations are to use the default value for QoS settings not published, which allows a significant reduction of the amount of data that needs to be exchanged for the discovery protocol, but this requires all implementations to adhere to the default values specified by the specifications.</p>
-<p>When interoperability is required with an implementation that does not follow the specifications in this regard, setting this option to true will help.</p>
-<p>The default value is: <code class="docutils literal notranslate"><span class="pre">false</span></code></p>
+<p>One of:
+* Boolean: true or false
+* Comma-separated list of: ad, d, dl, do, dr, ds, ef, gd, h, lb, ll, ls, o, os, p, part, prop, r, rdl, rl, rls, tbf, tce, td, tp, ud</p>
+<p>Selects the QoS policies to publish in discovery even when they have their default values. Use true for all policies, false for none, or a comma-separated list of policy names. The default tce explicitly advertises reader type consistency so peers with different discovery defaults use the reader’s policy.</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>ad (writer data lifecycle (autodispose))</p></li>
+<li><p>d (durability)</p></li>
+<li><p>dl (deadline)</p></li>
+<li><p>do (destination order)</p></li>
+<li><p>dr (data representation)</p></li>
+<li><p>ds (durability service)</p></li>
+<li><p>ef (entity factory)</p></li>
+<li><p>gd (group data)</p></li>
+<li><p>h (history)</p></li>
+<li><p>lb (latency budget)</p></li>
+<li><p>ll (liveliness)</p></li>
+<li><p>ls (lifespan)</p></li>
+<li><p>o (ownership)</p></li>
+<li><p>os (ownership strength)</p></li>
+<li><p>p (presentation)</p></li>
+<li><p>part (partition)</p></li>
+<li><p>prop (property list)</p></li>
+<li><p>r (reliability)</p></li>
+<li><p>rdl (reader data lifecycle)</p></li>
+<li><p>rl (resource limits)</p></li>
+<li><p>rls (reader lifespan)</p></li>
+<li><p>tbf (time-based filter)</p></li>
+<li><p>tce (type consistency enforcement)</p></li>
+<li><p>td (topic data)</p></li>
+<li><p>tp (transport priority)</p></li>
+<li><p>ud (user data)</p></li>
+</ul>
+</div></blockquote>
+<p>The default value is: <code class="docutils literal notranslate"><span class="pre">tce</span></code></p>
 </section>
 <section id="cyclonedds-domain-compatibility-ignoretypeinformation">
 <span id="id11"></span><h5>//CycloneDDS/Domain/Compatibility/IgnoreTypeInformation<a class="headerlink" href="#cyclonedds-domain-compatibility-ignoretypeinformation" title="Permalink to this heading">¶</a></h5>
@@ -1660,7 +1691,8 @@ Children: <a class="reference internal" href="#cyclonedds-domain-threads-thread-
 <section id="cyclonedds-domain-tracing-appendtofile">
 <span id="id217"></span><h5>//CycloneDDS/Domain/Tracing/AppendToFile<a class="headerlink" href="#cyclonedds-domain-tracing-appendtofile" title="Permalink to this heading">¶</a></h5>
 <p>Boolean</p>
-<p>This option specifies whether the output should be appended to an existing log file. The default is to create a new log file each time, which is generally the best option if a detailed log is generated.</p>
+<p>This option specifies whether existing contents are preserved when this process first opens the output file. The default is to clear the file on first use. Subsequent domains using the same output filename always append, even after all earlier domains have been deleted. The first successful opener determines whether existing contents are preserved when domains specify different values for this option.</p>
+<p>Filenames are compared as absolute paths where supported, and otherwise as configured. Filesystem aliases are not detected. This history is retained until the runtime is unloaded or the process exits. This option has no effect on stdout or stderr.</p>
 <p>The default value is: <code class="docutils literal notranslate"><span class="pre">false</span></code></p>
 </section>
 <section id="cyclonedds-domain-tracing-category">

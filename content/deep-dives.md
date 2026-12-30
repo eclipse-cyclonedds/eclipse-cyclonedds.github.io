@@ -1,3 +1,5 @@
+Template:    deep_dives
+
 # *Deep Dive* topics for Cyclone DDS
 
 Deeply hidden in Cyclone's Github, there's a wealth of information and explanations on the inner-workings of Cyclone DDS.

@@ -6,7 +6,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
 
-    <title>Entity Status &#8212; Eclipse Cyclone DDS, 11.0.1</title>
+    <title>Entity Status &#8212; Eclipse Cyclone DDS, 11.1.0</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
     <link rel="stylesheet" type="text/css" href="../_static/basic_mod.css?v=0.7.0-1" />
     <link rel="stylesheet" type="text/css" href="../_static/css/helpers.css" />
@@ -29,7 +29,7 @@
         <p id="toggle_sidebar">
             <a href="#" title="Toggle sidebar">|||</a>
         </p>
-        <h1><a href="../index.html" title="Go to homepage">Eclipse Cyclone DDS, 11.0.1</a></h1>
+        <h1><a href="../index.html" title="Go to homepage">Eclipse Cyclone DDS, 11.1.0</a></h1>
 
         <a id="mode_toggle" href="#" @click.prevent="handleClick" :title="mode">
     <template v-if="mode == 'light'">
@@ -173,7 +173,7 @@
 <dl class="c macro">
 <dt class="sig sig-object c" id="c.DDS_STATUS_ID_MAX">
 <span class="target" id="group__entity__status_1ga4167e8c7829c5b10fce81e1ba44c59dd"></span><span class="sig-name descname"><span class="n"><span class="pre">DDS_STATUS_ID_MAX</span></span></span> <span class="pre">(</span><a class="reference internal" href="#group__entity__status_1ggaec8b373be18767e18e92e861288befeba35ea314df6033cbc8d9f2df0c483744e"><span class="std std-ref"><span class="pre">DDS_SUBSCRIPTION_MATCHED_STATUS_ID</span></span></a><span class="pre">)</span><a class="headerlink" href="#c.DDS_STATUS_ID_MAX" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>Helper value to indicate the highest bit that can be set in a status mask. </p>
+<dd><p>Highest bit position of a DDS status in a status mask. </p>
 </dd></dl>
 
 <dl class="c macro">
@@ -260,7 +260,8 @@
 <dl class="c type">
 <dt class="sig sig-object c" id="c.dds_status_id_t">
 <span class="target" id="group__entity__status_1gac829e8e66ec603622e8182c416307316"></span><span class="k"><span class="pre">typedef</span></span><span class="w"> </span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><a class="reference internal" href="#c.dds_status_id" title="dds_status_id"><span class="n"><span class="pre">dds_status_id</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_status_id_t</span></span></span><a class="headerlink" href="#c.dds_status_id_t" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>These identifiers are used to generate the bitshifted identifiers. By using bitflags instead of these IDs the process of building status masks is simplified to using simple binary OR operations. DOC_TODO fix the refs. </p>
+<dd><p>Bit positions of the DDS statuses in a status mask. </p>
+<p>Applications select statuses by combining the corresponding public status masks, such as <a class="reference internal" href="#group__entity__status_1DDS_DATA_AVAILABLE_STATUS"><span class="std std-ref">DDS_DATA_AVAILABLE_STATUS</span></a>, with bitwise OR. </p>
 </dd></dl>
 
 </div>
@@ -269,84 +270,85 @@
 <dl class="c enum">
 <dt class="sig sig-object c" id="c.dds_status_id">
 <span class="target" id="group__entity__status_1gaec8b373be18767e18e92e861288befeb"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_status_id</span></span></span><a class="headerlink" href="#c.dds_status_id" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>These identifiers are used to generate the bitshifted identifiers. By using bitflags instead of these IDs the process of building status masks is simplified to using simple binary OR operations. DOC_TODO fix the refs. </p>
+<dd><p>Bit positions of the DDS statuses in a status mask. </p>
+<p>Applications select statuses by combining the corresponding public status masks, such as <a class="reference internal" href="#group__entity__status_1DDS_DATA_AVAILABLE_STATUS"><span class="std std-ref">DDS_DATA_AVAILABLE_STATUS</span></a>, with bitwise OR. </p>
 <p><em>Values:</em></p>
 <dl class="c enumerator">
 <dt class="sig sig-object c" id="c.dds_status_id.DDS_INCONSISTENT_TOPIC_STATUS_ID">
 <span class="target" id="group__entity__status_1ggaec8b373be18767e18e92e861288befeba52f96c463c36f9a95fc233433a5afe2e"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DDS_INCONSISTENT_TOPIC_STATUS_ID</span></span></span><a class="headerlink" href="#c.dds_status_id.DDS_INCONSISTENT_TOPIC_STATUS_ID" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>See <a class="reference internal" href="#group__entity__status_1DDS_INCONSISTENT_TOPIC_STATUS"><span class="std std-ref">DDS_INCONSISTENT_TOPIC_STATUS</span></a></p>
+<dd><p>See <a class="reference internal" href="#group__entity__status_1DDS_INCONSISTENT_TOPIC_STATUS"><span class="std std-ref">DDS_INCONSISTENT_TOPIC_STATUS</span></a>. </p>
 </dd></dl>
 
 <dl class="c enumerator">
 <dt class="sig sig-object c" id="c.dds_status_id.DDS_OFFERED_DEADLINE_MISSED_STATUS_ID">
 <span class="target" id="group__entity__status_1ggaec8b373be18767e18e92e861288befebabcf359752cbf786db4f9304793273195"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DDS_OFFERED_DEADLINE_MISSED_STATUS_ID</span></span></span><a class="headerlink" href="#c.dds_status_id.DDS_OFFERED_DEADLINE_MISSED_STATUS_ID" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>See <a class="reference internal" href="#group__entity__status_1DDS_OFFERED_DEADLINE_MISSED_STATUS"><span class="std std-ref">DDS_OFFERED_DEADLINE_MISSED_STATUS</span></a></p>
+<dd><p>See <a class="reference internal" href="#group__entity__status_1DDS_OFFERED_DEADLINE_MISSED_STATUS"><span class="std std-ref">DDS_OFFERED_DEADLINE_MISSED_STATUS</span></a>. </p>
 </dd></dl>
 
 <dl class="c enumerator">
 <dt class="sig sig-object c" id="c.dds_status_id.DDS_REQUESTED_DEADLINE_MISSED_STATUS_ID">
 <span class="target" id="group__entity__status_1ggaec8b373be18767e18e92e861288befebae065adae5237d7b898ff1d7f38e37df0"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DDS_REQUESTED_DEADLINE_MISSED_STATUS_ID</span></span></span><a class="headerlink" href="#c.dds_status_id.DDS_REQUESTED_DEADLINE_MISSED_STATUS_ID" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>See <a class="reference internal" href="#group__entity__status_1DDS_REQUESTED_DEADLINE_MISSED_STATUS"><span class="std std-ref">DDS_REQUESTED_DEADLINE_MISSED_STATUS</span></a></p>
+<dd><p>See <a class="reference internal" href="#group__entity__status_1DDS_REQUESTED_DEADLINE_MISSED_STATUS"><span class="std std-ref">DDS_REQUESTED_DEADLINE_MISSED_STATUS</span></a>. </p>
 </dd></dl>
 
 <dl class="c enumerator">
 <dt class="sig sig-object c" id="c.dds_status_id.DDS_OFFERED_INCOMPATIBLE_QOS_STATUS_ID">
 <span class="target" id="group__entity__status_1ggaec8b373be18767e18e92e861288befebadd90b571b65241f5231e480c6f429ebc"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DDS_OFFERED_INCOMPATIBLE_QOS_STATUS_ID</span></span></span><a class="headerlink" href="#c.dds_status_id.DDS_OFFERED_INCOMPATIBLE_QOS_STATUS_ID" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>See <a class="reference internal" href="#group__entity__status_1DDS_OFFERED_INCOMPATIBLE_QOS_STATUS"><span class="std std-ref">DDS_OFFERED_INCOMPATIBLE_QOS_STATUS</span></a></p>
+<dd><p>See <a class="reference internal" href="#group__entity__status_1DDS_OFFERED_INCOMPATIBLE_QOS_STATUS"><span class="std std-ref">DDS_OFFERED_INCOMPATIBLE_QOS_STATUS</span></a>. </p>
 </dd></dl>
 
 <dl class="c enumerator">
 <dt class="sig sig-object c" id="c.dds_status_id.DDS_REQUESTED_INCOMPATIBLE_QOS_STATUS_ID">
 <span class="target" id="group__entity__status_1ggaec8b373be18767e18e92e861288befebad5ff24f5482bd2fd038d64684583f1eb"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DDS_REQUESTED_INCOMPATIBLE_QOS_STATUS_ID</span></span></span><a class="headerlink" href="#c.dds_status_id.DDS_REQUESTED_INCOMPATIBLE_QOS_STATUS_ID" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>See <a class="reference internal" href="#group__entity__status_1DDS_REQUESTED_INCOMPATIBLE_QOS_STATUS"><span class="std std-ref">DDS_REQUESTED_INCOMPATIBLE_QOS_STATUS</span></a></p>
+<dd><p>See <a class="reference internal" href="#group__entity__status_1DDS_REQUESTED_INCOMPATIBLE_QOS_STATUS"><span class="std std-ref">DDS_REQUESTED_INCOMPATIBLE_QOS_STATUS</span></a>. </p>
 </dd></dl>
 
 <dl class="c enumerator">
 <dt class="sig sig-object c" id="c.dds_status_id.DDS_SAMPLE_LOST_STATUS_ID">
 <span class="target" id="group__entity__status_1ggaec8b373be18767e18e92e861288befebaf376a139f55950ad23931449c224bb1e"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DDS_SAMPLE_LOST_STATUS_ID</span></span></span><a class="headerlink" href="#c.dds_status_id.DDS_SAMPLE_LOST_STATUS_ID" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>See <a class="reference internal" href="#group__entity__status_1DDS_SAMPLE_LOST_STATUS"><span class="std std-ref">DDS_SAMPLE_LOST_STATUS</span></a></p>
+<dd><p>See <a class="reference internal" href="#group__entity__status_1DDS_SAMPLE_LOST_STATUS"><span class="std std-ref">DDS_SAMPLE_LOST_STATUS</span></a>. </p>
 </dd></dl>
 
 <dl class="c enumerator">
 <dt class="sig sig-object c" id="c.dds_status_id.DDS_SAMPLE_REJECTED_STATUS_ID">
 <span class="target" id="group__entity__status_1ggaec8b373be18767e18e92e861288befeba170269c9edbc1f527db23323a291449c"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DDS_SAMPLE_REJECTED_STATUS_ID</span></span></span><a class="headerlink" href="#c.dds_status_id.DDS_SAMPLE_REJECTED_STATUS_ID" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>See <a class="reference internal" href="#group__entity__status_1DDS_SAMPLE_REJECTED_STATUS"><span class="std std-ref">DDS_SAMPLE_REJECTED_STATUS</span></a></p>
+<dd><p>See <a class="reference internal" href="#group__entity__status_1DDS_SAMPLE_REJECTED_STATUS"><span class="std std-ref">DDS_SAMPLE_REJECTED_STATUS</span></a>. </p>
 </dd></dl>
 
 <dl class="c enumerator">
 <dt class="sig sig-object c" id="c.dds_status_id.DDS_DATA_ON_READERS_STATUS_ID">
 <span class="target" id="group__entity__status_1ggaec8b373be18767e18e92e861288befeba01823c1f7c5a1e4371da35b546d5430d"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DDS_DATA_ON_READERS_STATUS_ID</span></span></span><a class="headerlink" href="#c.dds_status_id.DDS_DATA_ON_READERS_STATUS_ID" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>See <a class="reference internal" href="#group__entity__status_1DDS_DATA_ON_READERS_STATUS"><span class="std std-ref">DDS_DATA_ON_READERS_STATUS</span></a></p>
+<dd><p>See <a class="reference internal" href="#group__entity__status_1DDS_DATA_ON_READERS_STATUS"><span class="std std-ref">DDS_DATA_ON_READERS_STATUS</span></a>. </p>
 </dd></dl>
 
 <dl class="c enumerator">
 <dt class="sig sig-object c" id="c.dds_status_id.DDS_DATA_AVAILABLE_STATUS_ID">
 <span class="target" id="group__entity__status_1ggaec8b373be18767e18e92e861288befeba182657725b33308a5f58e878e2ada915"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DDS_DATA_AVAILABLE_STATUS_ID</span></span></span><a class="headerlink" href="#c.dds_status_id.DDS_DATA_AVAILABLE_STATUS_ID" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>See <a class="reference internal" href="#group__entity__status_1DDS_DATA_AVAILABLE_STATUS"><span class="std std-ref">DDS_DATA_AVAILABLE_STATUS</span></a></p>
+<dd><p>See <a class="reference internal" href="#group__entity__status_1DDS_DATA_AVAILABLE_STATUS"><span class="std std-ref">DDS_DATA_AVAILABLE_STATUS</span></a>. </p>
 </dd></dl>
 
 <dl class="c enumerator">
 <dt class="sig sig-object c" id="c.dds_status_id.DDS_LIVELINESS_LOST_STATUS_ID">
 <span class="target" id="group__entity__status_1ggaec8b373be18767e18e92e861288befebaa7d1d0d90f36e582685f3ec12c087ba1"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DDS_LIVELINESS_LOST_STATUS_ID</span></span></span><a class="headerlink" href="#c.dds_status_id.DDS_LIVELINESS_LOST_STATUS_ID" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>See <a class="reference internal" href="#group__entity__status_1DDS_LIVELINESS_LOST_STATUS"><span class="std std-ref">DDS_LIVELINESS_LOST_STATUS</span></a></p>
+<dd><p>See <a class="reference internal" href="#group__entity__status_1DDS_LIVELINESS_LOST_STATUS"><span class="std std-ref">DDS_LIVELINESS_LOST_STATUS</span></a>. </p>
 </dd></dl>
 
 <dl class="c enumerator">
 <dt class="sig sig-object c" id="c.dds_status_id.DDS_LIVELINESS_CHANGED_STATUS_ID">
 <span class="target" id="group__entity__status_1ggaec8b373be18767e18e92e861288befebabd1089814c91d350c7a255fe1a6a39ea"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DDS_LIVELINESS_CHANGED_STATUS_ID</span></span></span><a class="headerlink" href="#c.dds_status_id.DDS_LIVELINESS_CHANGED_STATUS_ID" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>See <a class="reference internal" href="#group__entity__status_1DDS_LIVELINESS_CHANGED_STATUS"><span class="std std-ref">DDS_LIVELINESS_CHANGED_STATUS</span></a></p>
+<dd><p>See <a class="reference internal" href="#group__entity__status_1DDS_LIVELINESS_CHANGED_STATUS"><span class="std std-ref">DDS_LIVELINESS_CHANGED_STATUS</span></a>. </p>
 </dd></dl>
 
 <dl class="c enumerator">
 <dt class="sig sig-object c" id="c.dds_status_id.DDS_PUBLICATION_MATCHED_STATUS_ID">
 <span class="target" id="group__entity__status_1ggaec8b373be18767e18e92e861288befebab32fd68f4e03bad911699dcca5a22941"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DDS_PUBLICATION_MATCHED_STATUS_ID</span></span></span><a class="headerlink" href="#c.dds_status_id.DDS_PUBLICATION_MATCHED_STATUS_ID" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>See <a class="reference internal" href="#group__entity__status_1DDS_PUBLICATION_MATCHED_STATUS"><span class="std std-ref">DDS_PUBLICATION_MATCHED_STATUS</span></a></p>
+<dd><p>See <a class="reference internal" href="#group__entity__status_1DDS_PUBLICATION_MATCHED_STATUS"><span class="std std-ref">DDS_PUBLICATION_MATCHED_STATUS</span></a>. </p>
 </dd></dl>
 
 <dl class="c enumerator">
 <dt class="sig sig-object c" id="c.dds_status_id.DDS_SUBSCRIPTION_MATCHED_STATUS_ID">
 <span class="target" id="group__entity__status_1ggaec8b373be18767e18e92e861288befeba35ea314df6033cbc8d9f2df0c483744e"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DDS_SUBSCRIPTION_MATCHED_STATUS_ID</span></span></span><a class="headerlink" href="#c.dds_status_id.DDS_SUBSCRIPTION_MATCHED_STATUS_ID" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>See <a class="reference internal" href="#group__entity__status_1DDS_SUBSCRIPTION_MATCHED_STATUS"><span class="std std-ref">DDS_SUBSCRIPTION_MATCHED_STATUS</span></a></p>
+<dd><p>See <a class="reference internal" href="#group__entity__status_1DDS_SUBSCRIPTION_MATCHED_STATUS"><span class="std std-ref">DDS_SUBSCRIPTION_MATCHED_STATUS</span></a>. </p>
 </dd></dl>
 
 </dd></dl>
@@ -357,26 +359,27 @@
 <dl class="c function">
 <dt class="sig sig-object c" id="c.dds_read_status">
 <span class="target" id="group__entity__status_1ga926388c5bba536145203be6554366562"></span><span class="n"><span class="pre">dds_return_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_read_status</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">entity</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">status</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">mask</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_read_status" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>Read the status set for the entity</p>
-<p>This operation reads the status(es) set for the entity based on the enabled status and mask set. It does not clear the read status(es). </p>
+<dd><p>Read the selected status flags without clearing them.</p>
+<p>The selection is independent of the mask enabled for waitset triggering. </p>
+<p><div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="entity.html#group__entity_1entity_handle_errors"><span class="std std-ref">Entity handle errors</span></a></p>
+</div>
+</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>entity</strong> – <strong>[in]</strong> Entity on which the status has to be read. </p></li>
-<li><p><strong>status</strong> – <strong>[out]</strong> Returns the status set on the entity, based on the enabled status. </p></li>
-<li><p><strong>mask</strong> – <strong>[in]</strong> Filter the status condition to be read, 0 means all statuses</p></li>
+<li><p><strong>entity</strong> – <strong>[in]</strong> Entity whose status to read. </p></li>
+<li><p><strong>status</strong> – <strong>[out]</strong> Currently set flags selected by <code class="docutils literal notranslate"><span class="pre">mask</span></code>. </p></li>
+<li><p><strong>mask</strong> – <strong>[in]</strong> Status flags to read, or zero for all statuses.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return values<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><strong>DDS_RETCODE_OK</strong> – Success. </p></li>
-<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – The entity parameter is not a valid parameter, status is a null pointer or mask has bits set outside the status range. </p></li>
-<li><p><strong>DDS_RETCODE_ILLEGAL_OPERATION</strong> – The operation is invoked on an inappropriate object or mask has status bits set that are undefined for the type of entity. </p></li>
-<li><p><strong>DDS_RETCODE_ALREADY_DELETED</strong> – The entity has already been deleted. </p></li>
+<li><p><strong>DDS_RETCODE_OK</strong> – The status flags were returned. </p></li>
+<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – The <code class="docutils literal notranslate"><span class="pre">status</span></code> pointer is NULL or <code class="docutils literal notranslate"><span class="pre">mask</span></code> contains an unknown status or one inapplicable to this entity. </p></li>
+<li><p><strong>DDS_RETCODE_ILLEGAL_OPERATION</strong> – The entity does not support statuses. </p></li>
 </ul>
-</dd>
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>A dds_return_t indicating success or failure.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -384,26 +387,27 @@
 <dl class="c function">
 <dt class="sig sig-object c" id="c.dds_take_status">
 <span class="target" id="group__entity__status_1ga5aa32cb5c952f7f599d57b6c3b9ef9b4"></span><span class="n"><span class="pre">dds_return_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_take_status</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">entity</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">status</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">mask</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_take_status" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>Read the status set for the entity</p>
-<p>This operation reads the status(es) set for the entity based on the enabled status and mask set. It clears the status set after reading. </p>
+<dd><p>Read and clear the selected status flags.</p>
+<p>The selection is independent of the mask enabled for waitset triggering. A subscriber can compute DDS_DATA_ON_READERS_STATUS from its readers’ DDS_DATA_AVAILABLE_STATUS flags. Taking the subscriber status leaves those reader flags set, so successive takes can return DDS_DATA_ON_READERS_STATUS. </p>
+<p><div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="entity.html#group__entity_1entity_handle_errors"><span class="std std-ref">Entity handle errors</span></a></p>
+</div>
+</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>entity</strong> – <strong>[in]</strong> Entity on which the status has to be read. </p></li>
-<li><p><strong>status</strong> – <strong>[out]</strong> Returns the status set on the entity, based on the enabled status. </p></li>
-<li><p><strong>mask</strong> – <strong>[in]</strong> Filter the status condition to be read, 0 means all statuses</p></li>
+<li><p><strong>entity</strong> – <strong>[in]</strong> Entity whose status to take. </p></li>
+<li><p><strong>status</strong> – <strong>[out]</strong> Flags selected by <code class="docutils literal notranslate"><span class="pre">mask</span></code> that were set when taken. </p></li>
+<li><p><strong>mask</strong> – <strong>[in]</strong> Status flags to take, or zero for all statuses.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return values<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><strong>DDS_RETCODE_OK</strong> – Success. </p></li>
-<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – The entity parameter is not a valid parameter, status is a null pointer or mask has bits set outside the status range. </p></li>
-<li><p><strong>DDS_RETCODE_ILLEGAL_OPERATION</strong> – The operation is invoked on an inappropriate object or mask has status bits set that are undefined for the type of entity. </p></li>
-<li><p><strong>DDS_RETCODE_ALREADY_DELETED</strong> – The entity has already been deleted. </p></li>
+<li><p><strong>DDS_RETCODE_OK</strong> – The status flags were returned. </p></li>
+<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – The <code class="docutils literal notranslate"><span class="pre">status</span></code> pointer is NULL or <code class="docutils literal notranslate"><span class="pre">mask</span></code> contains an unknown status or one inapplicable to this entity. </p></li>
+<li><p><strong>DDS_RETCODE_ILLEGAL_OPERATION</strong> – The entity does not support statuses. </p></li>
 </ul>
-</dd>
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>A dds_return_t indicating success or failure.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -411,25 +415,26 @@
 <dl class="c function">
 <dt class="sig sig-object c" id="c.dds_get_status_changes">
 <span class="target" id="group__entity__status_1ga6f14d330171466974c78577f14f40d75"></span><span class="n"><span class="pre">dds_return_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_get_status_changes</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">entity</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">status</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_get_status_changes" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>Get changed status(es)</p>
-<p>This operation returns the status changes since they were last read. </p>
+<dd><p>Read all currently set status flags.</p>
+<p>Equivalent to calling <a class="reference internal" href="#group__entity__status_1ga926388c5bba536145203be6554366562"><span class="std std-ref">dds_read_status</span></a> with a mask of zero. Reading the flags leaves them set. </p>
+<p><div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="entity.html#group__entity_1entity_handle_errors"><span class="std std-ref">Entity handle errors</span></a></p>
+</div>
+</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>entity</strong> – <strong>[in]</strong> Entity on which the statuses are read. </p></li>
-<li><p><strong>status</strong> – <strong>[out]</strong> Returns the current set of triggered statuses.</p></li>
+<li><p><strong>entity</strong> – <strong>[in]</strong> Entity whose status to read. </p></li>
+<li><p><strong>status</strong> – <strong>[out]</strong> Currently set status flags.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return values<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><strong>DDS_RETCODE_OK</strong> – Success. </p></li>
-<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – The entity parameter is not a valid parameter. </p></li>
-<li><p><strong>DDS_RETCODE_ILLEGAL_OPERATION</strong> – The operation is invoked on an inappropriate object. </p></li>
-<li><p><strong>DDS_RETCODE_ALREADY_DELETED</strong> – The entity has already been deleted. </p></li>
+<li><p><strong>DDS_RETCODE_OK</strong> – The status flags were returned. </p></li>
+<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – The <code class="docutils literal notranslate"><span class="pre">status</span></code> pointer is NULL. </p></li>
+<li><p><strong>DDS_RETCODE_ILLEGAL_OPERATION</strong> – The entity does not support statuses. </p></li>
 </ul>
-</dd>
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>A dds_return_t indicating success or failure.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -437,26 +442,25 @@
 <dl class="c function">
 <dt class="sig sig-object c" id="c.dds_get_status_mask">
 <span class="target" id="group__entity__status_1gac1b80a78f08b1f03b558c32016597165"></span><span class="n"><span class="pre">dds_return_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_get_status_mask</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">entity</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">mask</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_get_status_mask" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>Get enabled status on entity</p>
-<p>This operation returns the status enabled on the entity. </p>
-<p><span class="target" id="group__entity__status_1dds_get_status_mask"></span></p>
+<dd><p>Get the status flags enabled for waitset triggering. </p>
+<p><span class="target" id="group__entity__status_1dds_get_status_mask"></span><div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="entity.html#group__entity_1entity_handle_errors"><span class="std std-ref">Entity handle errors</span></a></p>
+</div>
+</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>entity</strong> – <strong>[in]</strong> Entity to get the status. </p></li>
-<li><p><strong>mask</strong> – <strong>[out]</strong> Mask of enabled statuses set on the entity.</p></li>
+<li><p><strong>entity</strong> – <strong>[in]</strong> Entity whose enabled status mask to read. </p></li>
+<li><p><strong>mask</strong> – <strong>[out]</strong> Where to store the enabled status mask.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return values<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><strong>DDS_RETCODE_OK</strong> – Success. </p></li>
-<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – The entity parameter is not a valid parameter. </p></li>
-<li><p><strong>DDS_RETCODE_ILLEGAL_OPERATION</strong> – The operation is invoked on an inappropriate object. </p></li>
-<li><p><strong>DDS_RETCODE_ALREADY_DELETED</strong> – The entity has already been deleted. </p></li>
+<li><p><strong>DDS_RETCODE_OK</strong> – The mask was returned. </p></li>
+<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – The <code class="docutils literal notranslate"><span class="pre">mask</span></code> pointer is NULL. </p></li>
+<li><p><strong>DDS_RETCODE_ILLEGAL_OPERATION</strong> – The entity does not support statuses. </p></li>
 </ul>
-</dd>
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>A dds_return_t indicating success or failure.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -464,26 +468,28 @@
 <dl class="c function">
 <dt class="sig sig-object c" id="c.dds_set_status_mask">
 <span class="target" id="group__entity__status_1gaf0aee075b95b49b4a8bc1d71cc8120bb"></span><span class="n"><span class="pre">dds_return_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_set_status_mask</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">entity</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">mask</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_set_status_mask" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>Set status enabled on entity</p>
-<p>This operation enables the status(es) based on the mask set. </p>
+<dd><p>Replace the status flags enabled for waitset triggering.</p>
+<p>Every status omitted from the new mask is disabled. A mask of zero disables all statuses for triggering. </p>
 <p><span class="target" id="group__entity__status_1dds_set_status_mask"></span></p>
+<p><div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="entity.html#group__entity_1entity_handle_errors"><span class="std std-ref">Entity handle errors</span></a></p>
+</div>
+</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>entity</strong> – <strong>[in]</strong> Entity to enable the status. </p></li>
-<li><p><strong>mask</strong> – <strong>[in]</strong> Status value that indicates the status to be enabled.</p></li>
+<li><p><strong>entity</strong> – <strong>[in]</strong> Entity whose enabled status mask to replace. </p></li>
+<li><p><strong>mask</strong> – <strong>[in]</strong> Status flags to enable.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return values<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><strong>DDS_RETCODE_OK</strong> – Success. </p></li>
-<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – The entity parameter is not a valid parameter. </p></li>
-<li><p><strong>DDS_RETCODE_ILLEGAL_OPERATION</strong> – The operation is invoked on an inappropriate object. </p></li>
-<li><p><strong>DDS_RETCODE_ALREADY_DELETED</strong> – The entity has already been deleted. </p></li>
+<li><p><strong>DDS_RETCODE_OK</strong> – The mask was set. </p></li>
+<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – The mask contains an unknown status or one inapplicable to this entity. </p></li>
+<li><p><strong>DDS_RETCODE_ILLEGAL_OPERATION</strong> – The entity does not support statuses. </p></li>
+<li><p><strong>DDS_RETCODE_PRECONDITION_NOT_MET</strong> – The entity was closed during the operation. </p></li>
 </ul>
-</dd>
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>A dds_return_t indicating success or failure.</p>
 </dd>
 </dl>
 </dd></dl>

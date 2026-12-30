@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+
+    <title>Building, testing and benchmarking &#8212; Cyclone DDS: TypeScript API, 11.1.1</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="_static/basic_mod.css?v=0.7.0-1" />
+    <link rel="stylesheet" type="text/css" href="_static/css/helpers.css" />
+    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+    <script src="_static/doctools.js"></script>
+    <script src="_static/sphinx_highlight.js"></script>
+    <script src="_static/js/helpers.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <script src="_static/js/petite-vue.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Distribution" href="distribution.html" /> 
+  </head><body>
+
+<div id="top_nav">
+    
+
+    <nav>
+        <p id="toggle_sidebar">
+            <a href="#" title="Toggle sidebar">|||</a>
+        </p>
+        <h1><a href="index.html" title="Go to homepage">Cyclone DDS: TypeScript API, 11.1.1</a></h1>
+
+        <a id="mode_toggle" href="#" @click.prevent="handleClick" :title="mode">
+    <template v-if="mode == 'light'">
+        <svg width="100%" height="100%" viewBox="0 0 79 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"><g id="mode_light"><rect id="Bounds" x="0" y="-0" width="78.623" height="79.049" style="fill:none;"/><circle cx="39.311" cy="39.524" r="15.734" style="fill:#fff;"/><g id="beams"><g id="beam"><path id="beam1" serif:id="beam" d="M44.212,4.901c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.9,2.196 -4.9,4.901l-0,9.614c-0,2.705 2.196,4.901 4.9,4.901c2.705,0 4.901,-2.196 4.901,-4.901l0,-9.614Z" style="fill:#fff;"/></g><g id="beam2" serif:id="beam"><path id="beam3" serif:id="beam" d="M67.48,18.073c1.913,-1.912 1.913,-5.018 0,-6.931c-1.912,-1.912 -5.018,-1.912 -6.931,0l-6.798,6.799c-1.912,1.912 -1.912,5.018 0,6.931c1.913,1.912 5.018,1.912 6.931,-0l6.798,-6.799Z" style="fill:#fff;"/></g><g id="beam4" serif:id="beam"><path id="beam5" serif:id="beam" d="M25.728,61.108c1.912,-1.913 1.912,-5.018 -0,-6.931c-1.913,-1.913 -5.019,-1.913 -6.931,-0l-6.799,6.798c-1.912,1.913 -1.912,5.019 0,6.931c1.913,1.913 5.019,1.913 6.931,0l6.799,-6.798Z" style="fill:#fff;"/></g><g id="beam6" serif:id="beam"><path id="beam7" serif:id="beam" d="M60.682,54.177c-1.913,-1.913 -5.018,-1.913 -6.931,-0c-1.912,1.913 -1.912,5.018 0,6.931l6.798,6.798c1.913,1.913 5.019,1.913 6.931,0c1.913,-1.912 1.913,-5.018 0,-6.931l-6.798,-6.798Z" style="fill:#fff;"/></g><g id="beam8" serif:id="beam"><path id="beam9" serif:id="beam" d="M4.901,34.623c-2.705,0 -4.901,2.196 -4.901,4.901c0,2.705 2.196,4.901 4.901,4.901l9.614,0c2.705,0 4.901,-2.196 4.901,-4.901c0,-2.705 -2.196,-4.901 -4.901,-4.901l-9.614,0Z" style="fill:#fff;"/></g><g id="beam10" serif:id="beam"><path id="beam11" serif:id="beam" d="M44.212,64.534c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.9,2.196 -4.9,4.901l-0,9.614c-0,2.705 2.196,4.901 4.9,4.901c2.705,-0 4.901,-2.196 4.901,-4.901l0,-9.614Z" style="fill:#fff;"/></g><g id="beam12" serif:id="beam"><path id="beam13" serif:id="beam" d="M18.929,11.142c-1.912,-1.912 -5.018,-1.912 -6.931,0c-1.912,1.913 -1.912,5.019 0,6.931l6.799,6.799c1.912,1.912 5.018,1.912 6.931,-0c1.912,-1.913 1.912,-5.019 -0,-6.931l-6.799,-6.799Z" style="fill:#fff;"/></g><g id="beam14" serif:id="beam"><path id="beam15" serif:id="beam" d="M64.108,34.623c-2.705,0 -4.901,2.196 -4.901,4.901c-0,2.705 2.196,4.901 4.901,4.901l9.614,0c2.705,0 4.901,-2.196 4.901,-4.901c-0,-2.705 -2.196,-4.901 -4.901,-4.901l-9.614,0Z" style="fill:#fff;"/></g></g></g></svg>
+    </template>
+
+    <template v-if="mode == 'dark'">
+        <svg width="100%" height="100%" viewBox="0 0 79 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"><g id="mode_dark"><rect id="Bounds" x="0" y="-0" width="78.623" height="79.049" style="fill:none;"/><circle cx="39.311" cy="39.524" r="15.734" style="fill:#fff;"/><g id="beams"><g id="beam"><path id="beam1" serif:id="beam" d="M44.212,14.515c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,0 -4.901,2.196 -4.901,4.901c0,2.705 2.197,4.901 4.901,4.901c2.705,0 4.901,-2.196 4.901,-4.901Z" style="fill:#fff;"/></g><g id="beam2" serif:id="beam"><path id="beam3" serif:id="beam" d="M60.662,24.892c1.902,-1.902 1.902,-4.99 0,-6.892l-0.04,-0.039c-1.901,-1.902 -4.989,-1.902 -6.891,-0c-1.901,1.901 -1.901,4.989 0,6.891l0.04,0.04c1.902,1.901 4.989,1.901 6.891,-0Z" style="fill:#fff;"/></g><g id="beam4" serif:id="beam"><path id="beam5" serif:id="beam" d="M25.732,61.103c1.91,-1.91 1.91,-5.011 0,-6.921l-0.009,-0.01c-1.91,-1.91 -5.012,-1.91 -6.921,-0c-1.91,1.91 -1.91,5.011 -0,6.921l0.01,0.01c1.909,1.91 5.011,1.91 6.92,-0Z" style="fill:#fff;"/></g><g id="beam6" serif:id="beam"><path id="beam7" serif:id="beam" d="M60.672,54.167c-1.907,-1.907 -5.004,-1.907 -6.911,0l-0.02,0.02c-1.907,1.907 -1.907,5.004 0,6.911c1.907,1.907 5.004,1.907 6.911,-0l0.02,-0.02c1.907,-1.907 1.907,-5.004 0,-6.911Z" style="fill:#fff;"/></g><g id="beam8" serif:id="beam"><path id="beam9" serif:id="beam" d="M14.52,34.623c-2.702,0 -4.896,2.194 -4.896,4.896l0,0.01c0,2.702 2.194,4.896 4.896,4.896c2.702,0 4.896,-2.194 4.896,-4.896l-0,-0.01c-0,-2.702 -2.194,-4.896 -4.896,-4.896Z" style="fill:#fff;"/></g><g id="beam10" serif:id="beam"><path id="beam11" serif:id="beam" d="M44.212,64.534c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.901,2.196 -4.901,4.901c0,2.704 2.197,4.9 4.901,4.9c2.705,0 4.901,-2.196 4.901,-4.9Z" style="fill:#fff;"/></g><g id="beam12" serif:id="beam"><path id="beam13" serif:id="beam" d="M25.73,17.943c-1.911,-1.911 -5.015,-1.911 -6.926,0l-0.005,0.005c-1.911,1.911 -1.911,5.015 0,6.926c1.911,1.911 5.015,1.911 6.926,0l0.005,-0.005c1.911,-1.911 1.911,-5.014 -0,-6.926Z" style="fill:#fff;"/></g><g id="beam14" serif:id="beam"><path id="beam15" serif:id="beam" d="M64.098,34.623c-2.699,0 -4.891,2.192 -4.891,4.892l-0,0.019c-0,2.699 2.192,4.891 4.891,4.891c2.7,0 4.892,-2.192 4.892,-4.891l0,-0.019c0,-2.7 -2.192,-4.892 -4.892,-4.892Z" style="fill:#fff;"/></g></g></g></svg>
+    </template>
+
+    <template v-if="mode == 'darkest'">
+        <svg width="100%" height="100%" viewBox="0 0 79 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"><g id="mode_darkest"><rect id="Bounds" x="0" y="-0" width="78.623" height="79.049" style="fill:none;"/><path d="M39.315,23.791c8.684,-0 15.734,7.05 15.734,15.733c0,8.684 -7.05,15.734 -15.734,15.734c-8.683,0 -15.733,-7.05 -15.733,-15.734c-0,-8.683 7.05,-15.733 15.733,-15.733Zm0,4.737c6.069,0 10.997,4.927 10.997,10.996c-0,6.069 -4.928,10.996 -10.997,10.996c-6.068,0 -10.996,-4.927 -10.996,-10.996c0,-6.069 4.928,-10.996 10.996,-10.996Z" style="fill:#fff;"/><g id="beams"><g id="beam"><path id="beam1" serif:id="beam" d="M44.216,14.515c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,0 -4.9,2.196 -4.9,4.901c-0,2.705 2.196,4.901 4.9,4.901c2.705,0 4.901,-2.196 4.901,-4.901Z" style="fill:#fff;"/></g><g id="beam2" serif:id="beam"><path id="beam3" serif:id="beam" d="M60.666,24.892c1.902,-1.902 1.902,-4.99 0,-6.892l-0.04,-0.039c-1.901,-1.902 -4.989,-1.902 -6.891,-0c-1.901,1.901 -1.901,4.989 0,6.891l0.04,0.04c1.902,1.901 4.99,1.901 6.891,-0Z" style="fill:#fff;"/></g><g id="beam4" serif:id="beam"><path id="beam5" serif:id="beam" d="M25.737,61.103c1.909,-1.91 1.909,-5.011 -0,-6.921l-0.01,-0.01c-1.91,-1.91 -5.011,-1.91 -6.921,-0c-1.91,1.91 -1.91,5.011 -0,6.921l0.01,0.01c1.91,1.91 5.011,1.91 6.921,-0Z" style="fill:#fff;"/></g><g id="beam6" serif:id="beam"><path id="beam7" serif:id="beam" d="M60.676,54.167c-1.907,-1.907 -5.004,-1.907 -6.911,0l-0.02,0.02c-1.907,1.907 -1.907,5.004 0,6.911c1.907,1.907 5.004,1.907 6.911,-0l0.02,-0.02c1.907,-1.907 1.907,-5.004 0,-6.911Z" style="fill:#fff;"/></g><g id="beam8" serif:id="beam"><path id="beam9" serif:id="beam" d="M14.524,34.623c-2.702,0 -4.896,2.194 -4.896,4.896l0,0.01c0,2.702 2.194,4.896 4.896,4.896c2.702,0 4.896,-2.194 4.896,-4.896l0,-0.01c0,-2.702 -2.194,-4.896 -4.896,-4.896Z" style="fill:#fff;"/></g><g id="beam10" serif:id="beam"><path id="beam11" serif:id="beam" d="M44.216,64.534c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.9,2.196 -4.9,4.901c-0,2.704 2.196,4.9 4.9,4.9c2.705,0 4.901,-2.196 4.901,-4.9Z" style="fill:#fff;"/></g><g id="beam12" serif:id="beam"><path id="beam13" serif:id="beam" d="M25.734,17.943c-1.911,-1.911 -5.015,-1.911 -6.926,0l-0.005,0.005c-1.911,1.911 -1.911,5.015 0,6.926c1.911,1.911 5.015,1.911 6.926,0l0.005,-0.005c1.911,-1.911 1.911,-5.014 0,-6.926Z" style="fill:#fff;"/></g><g id="beam14" serif:id="beam"><path id="beam15" serif:id="beam" d="M64.103,34.623c-2.7,0 -4.892,2.192 -4.892,4.892l-0,0.019c-0,2.699 2.192,4.891 4.892,4.891c2.699,0 4.891,-2.192 4.891,-4.891l0,-0.019c0,-2.7 -2.192,-4.892 -4.891,-4.892Z" style="fill:#fff;"/></g></g></g></svg>
+    </template>
+</a>
+
+<script>
+(function() {
+    const LOCAL_STORAGE_KEY = 'piccoloThemeMode'
+
+    var initialMode = localStorage.getItem(LOCAL_STORAGE_KEY)
+
+    if (initialMode) {
+        // Make sure the value in local storage is valid
+        if (['light', 'dark', 'darkest'].indexOf(initialMode) == -1) {
+            initialMode = 'light'
+            localStorage.setItem(LOCAL_STORAGE_KEY, initialMode)
+        }
+    } else {
+        // Check if the client prefers dark mode
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            initialMode = 'dark'
+        } else {
+            initialMode = 'light'
+        }
+        localStorage.setItem(LOCAL_STORAGE_KEY, initialMode)
+    }
+
+    document.documentElement.dataset.mode = initialMode
+
+    PetiteVue.createApp({
+        'mode': initialMode,
+        handleClick() {
+            let currentMode = this.mode
+
+            if (currentMode == 'light') {
+                this.mode = 'dark'
+            } else if (currentMode == 'dark') {
+                this.mode = 'darkest'
+            } else if (currentMode == 'darkest') {
+                this.mode = 'light'
+            }
+
+            document.documentElement.dataset.mode = this.mode
+            localStorage.setItem(LOCAL_STORAGE_KEY, this.mode)
+
+            console.log(this.mode)
+        }
+    }).mount('#mode_toggle')
+})()
+</script>
+            <p class="mobile_search_link">
+                <a href="search.html" title="Search">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 65 64" fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2">
+                        <path d="M14.873 40.009c-2.315-3.943-3.642-8.532-3.642-13.429C11.231 11.91 23.141 0 37.811 0s26.58 11.91 26.58 26.58-11.91 26.58-26.58 26.58a26.44 26.44 0 0 1-14.277-4.161L9.739 62.794a3.12 3.12 0 0 1-4.413 0L.913 58.382c-1.217-1.218-1.217-3.196 0-4.413l13.96-13.96zM37.811 8.054c10.225 0 18.526 8.301 18.526 18.526s-8.301 18.526-18.526 18.526-18.526-8.301-18.526-18.526S27.586 8.054 37.811 8.054z" fill="#fff" />
+                    </svg>
+                </a>
+            </p>
+        
+
+        <div class="searchbox_wrapper">
+            
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+    </nav>
+</div>
+
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ddsts.html">The TypeScript binding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="idlts.html">IDL compiler</a></li>
+<li class="toctree-l1"><a class="reference internal" href="howto.html">How-to guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/index.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="distribution.html">Distribution</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Building, testing and benchmarking</a></li>
+</ul>
+
+        </div>
+      </div>
+
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="building-testing-and-benchmarking">
+<h1>Building, testing and benchmarking<a class="headerlink" href="#building-testing-and-benchmarking" title="Permalink to this heading">¶</a></h1>
+<section id="build-the-release-configuration">
+<span id="index-0"></span><h2>Build the release configuration<a class="headerlink" href="#build-the-release-configuration" title="Permalink to this heading">¶</a></h2>
+<p>Use Node.js 20 or later with headers, npm, Git, CMake 3.20 or later and
+C99 and C++17 compilers. Run the following in a fresh checkout. Set
+<code class="docutils literal notranslate"><span class="pre">NODE_INCLUDE_DIR</span></code> if the headers are outside the Node.js installation.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>npm<span class="w"> </span>ci<span class="w"> </span>--include<span class="o">=</span>dev<span class="w"> </span>--omit<span class="o">=</span>optional
+<span class="gp">$ </span>git<span class="w"> </span>clone<span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span><span class="w"> </span>--branch<span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>node<span class="w"> </span>scripts/core-ref.mjs<span class="k">)</span><span class="s2">&quot;</span><span class="w"> </span>https://github.com/eclipse-cyclonedds/cyclonedds.git<span class="w"> </span>build/source
+<span class="gp">$ </span>npm<span class="w"> </span>run<span class="w"> </span>build:native<span class="w"> </span>--<span class="w"> </span>build/source
+<span class="gp">$ </span>npm<span class="w"> </span><span class="nb">test</span>
+<span class="gp">$ </span><span class="nb">export</span><span class="w"> </span><span class="nv">DDSTS_C_PEER</span><span class="o">=</span><span class="s2">&quot;</span><span class="nv">$PWD</span><span class="s2">/build/interop/ddsts_c_peer&quot;</span>
+<span class="gp">$ </span><span class="nb">export</span><span class="w"> </span><span class="nv">DDSTS_XCDR_PEER</span><span class="o">=</span><span class="s2">&quot;</span><span class="nv">$PWD</span><span class="s2">/build/interop/ddsts_xcdr_peer&quot;</span>
+<span class="gp">$ </span>npm<span class="w"> </span>run<span class="w"> </span>test:integration
+</pre></div>
+</div>
+<p>On Windows use Visual Studio with the C++ workload and tools for the
+architecture of your Node.js process. The build helper uses npm’s node-gyp
+to install the matching Node.js headers and import library. For offline use,
+set both <code class="docutils literal notranslate"><span class="pre">NODE_INCLUDE_DIR</span></code> and <code class="docutils literal notranslate"><span class="pre">NODE_LIBRARY</span></code>. In PowerShell set the peer
+paths before running the integration tests.</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nv">$env:DDSTS_C_PEER</span> <span class="p">=</span> <span class="s2">&quot;$PWD/build/interop/ddsts_c_peer.exe&quot;</span>
+<span class="nv">$env:DDSTS_XCDR_PEER</span> <span class="p">=</span> <span class="s2">&quot;$PWD/build/interop/ddsts_xcdr_peer.exe&quot;</span>
+</pre></div>
+</div>
+<p>The Windows CI build applies
+<code class="docutils literal notranslate"><span class="pre">.github/patches/core-terminate-bounded-wstrings.patch</span></code> to its Cyclone DDS
+checkout before compiling. Apply the same patch when building against an
+affected core revision to get correct C decoding of bounded wide strings.</p>
+<p>Development follows the core master branch, whatever version it reports.
+A release tag selects the matching numeric core tag, and CMake then
+requires that exact core version.
+The integration suite uses UDP discovery. The two environment variables
+enable independent C peers for cross-language tests. Check the skipped
+test count before accepting results.</p>
+</section>
+<section id="quality-assurance">
+<h2>Quality assurance<a class="headerlink" href="#quality-assurance" title="Permalink to this heading">¶</a></h2>
+<p>Run these commands from the checkout after the native build. Each npm
+command rebuilds the TypeScript code and generates any needed IDL fixtures.</p>
+<section id="stress-delivery-and-shutdown">
+<h3>Stress delivery and shutdown<a class="headerlink" href="#stress-delivery-and-shutdown" title="Permalink to this heading">¶</a></h3>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>npm<span class="w"> </span>run<span class="w"> </span>test:stress<span class="w"> </span>--<span class="w"> </span>--cycles<span class="w"> </span><span class="m">100</span><span class="w"> </span>--bursts<span class="w"> </span><span class="m">16</span><span class="w"> </span>--batch<span class="w"> </span><span class="m">64</span>
+</pre></div>
+</div>
+<p>Each cycle creates a participant and sends bursts to two reliable readers.
+The defaults above exercise 204,800 deliveries. The test checks ordering,
+payloads, WaitSet wakeups, listener callbacks and keyed instance transitions.
+It closes entities with pending work and checks that no further callbacks
+arrive. Cycles alternate between XCDR2 and XCDR1. The run has a ten-minute
+timeout. JSON output includes resident memory, JavaScript heap usage and
+external memory in bytes after explicit garbage collection. Use these
+samples to investigate growth across cycles.</p>
+</section>
+<section id="soak-long-lived-endpoints">
+<h3>Soak long-lived endpoints<a class="headerlink" href="#soak-long-lived-endpoints" title="Permalink to this heading">¶</a></h3>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>npm<span class="w"> </span>run<span class="w"> </span>test:soak<span class="w"> </span>--<span class="w"> </span>--seconds<span class="w"> </span><span class="m">3600</span><span class="w"> </span>--rss-mib<span class="w"> </span><span class="m">128</span><span class="w"> </span>--heap-mib<span class="w"> </span><span class="m">32</span>
+</pre></div>
+</div>
+<p>The defaults above keep two reliable writer and reader pairs open for
+one hour. The test alternates XCDR1 and XCDR2, ordinary and loaned
+delivery, and checks sequence numbers, payload bytes, WaitSet wakeups
+and loan detachment. Once per second it creates a second reader, checks
+the burst and closes the reader with an iterator pending. It uses
+loopback unless <code class="docutils literal notranslate"><span class="pre">CYCLONEDDS_URI</span></code> is set.</p>
+<p>The JSON lines report elapsed milliseconds, verified primary deliveries,
+reader rotations and memory in bytes after explicit garbage collection.
+The baseline is the first measurement after the shorter of 60 seconds
+or one fifth of the run. The test fails if sampled resident memory grows
+by more than 128 MiB or the JavaScript heap grows by more than 32 MiB
+from that baseline. Adjust the budgets for local diagnostics. A passing
+soak cannot rule out small leaks. Use Memcheck for native allocations.</p>
+</section>
+<section id="check-native-allocations">
+<h3>Check native allocations<a class="headerlink" href="#check-native-allocations" title="Permalink to this heading">¶</a></h3>
+<p>Use Linux with Valgrind installed and the same Node.js 22 runtime as the
+Debian CI image. The test runs a shorter stress workload under Memcheck.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>npm<span class="w"> </span>run<span class="w"> </span>test:leaks
+<span class="gp">$ </span>npm<span class="w"> </span>run<span class="w"> </span>test:leaks<span class="w"> </span>--<span class="w"> </span>--cycles<span class="w"> </span><span class="m">20</span>
+</pre></div>
+</div>
+<p>Memcheck exits with code 42 for unsuppressed memory errors and definitely
+or indirectly lost allocations. Inspect possible losses and reachable
+allocations separately. The suppression file in <code class="docutils literal notranslate"><span class="pre">test/qa/v8.supp</span></code> covers
+conditional branches in two V8 stack scanners. It suppresses no leak
+reports. A clean run covers only the paths exercised by that workload.</p>
+</section>
+<section id="replay-serialization-failures">
+<h3>Replay serialization failures<a class="headerlink" href="#replay-serialization-failures" title="Permalink to this heading">¶</a></h3>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>npm<span class="w"> </span>run<span class="w"> </span>test:fuzz<span class="w"> </span>--<span class="w"> </span>--seed<span class="w"> </span><span class="m">12648430</span><span class="w"> </span>--iterations<span class="w"> </span><span class="m">10000</span>
+</pre></div>
+</div>
+<p>The generator samples bounded strings, octets, integer limits, floating
+point values, nested structures, unions and optional fields. It checks
+each supported representation in both byte orders, decodes at nonzero
+buffer offsets, compares re-encoded bytes and tests truncated frames.
+The seed is a nonzero unsigned 32-bit integer. To reproduce a failure,
+use the reported seed and set the iteration count to the reported
+one-based iteration number.</p>
+</section>
+<section id="exchange-samples-with-python">
+<h3>Exchange samples with Python<a class="headerlink" href="#exchange-samples-with-python" title="Permalink to this heading">¶</a></h3>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>build/qa-venv
+<span class="gp">$ </span>build/qa-venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--only-binary<span class="o">=</span>:all:<span class="w"> </span>-r<span class="w"> </span>test/qa/requirements.txt
+<span class="gp">$ </span><span class="nv">DDSTS_PYTHON</span><span class="o">=</span><span class="s2">&quot;</span><span class="nv">$PWD</span><span class="s2">/build/qa-venv/bin/python&quot;</span><span class="w"> </span>npm<span class="w"> </span>run<span class="w"> </span>test:python
+</pre></div>
+</div>
+<p>The default interpreter is <code class="docutils literal notranslate"><span class="pre">python3</span></code>. Both processes need UDP discovery
+on domain 0. The Python peer declares <code class="docutils literal notranslate"><span class="pre">Devices::Reading</span></code> independently
+and exchanges Unicode strings, a composite key and disposal notifications
+with TypeScript. The reader requires exact type validation. The tests
+exercise XCDR1, XCDR2 and an XCDR2 writer with a default reader.</p>
+<p>Release checks run ten stress cycles per platform. Debian x64 also runs
+the seeded generator and the Python peer. Debian ARM64 runs Memcheck.</p>
+</section>
+</section>
+<section id="test-shared-memory">
+<span id="id1"></span><h2>Test shared memory<a class="headerlink" href="#test-shared-memory" title="Permalink to this heading">¶</a></h2>
+<p>On Linux, build Cyclone DDS with <code class="docutils literal notranslate"><span class="pre">ENABLE_ICEORYX=ON</span></code> and use that
+installation for the addon and runtime library path. The test needs the
+Iceoryx PSMX plugin, a running <code class="docutils literal notranslate"><span class="pre">iox-roudi</span></code> service and sufficient shared
+memory. The plugin and service are separate dependencies. After building
+the addon, run the following in a shell with access to the service.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>npm<span class="w"> </span>run<span class="w"> </span>qa:prepare
+<span class="gp">$ </span><span class="nb">export</span><span class="w"> </span><span class="nv">CYCLONEDDS_URI</span><span class="o">=</span><span class="s1">&#39;&lt;CycloneDDS&gt;&lt;Domain&gt;&lt;General&gt;&lt;Interfaces&gt;&lt;NetworkInterface name=&quot;lo&quot; multicast=&quot;true&quot;/&gt;&lt;PubSubMessageExchange type=&quot;iox&quot; config=&quot;INSTANCE_NAME=local;LOG_LEVEL=WARN;&quot;/&gt;&lt;/Interfaces&gt;&lt;/General&gt;&lt;/Domain&gt;&lt;/CycloneDDS&gt;&#39;</span>
+<span class="gp">$ </span><span class="nv">DDSTS_PSMX</span><span class="o">=</span><span class="nb">local</span><span class="w"> </span>npm<span class="w"> </span>run<span class="w"> </span>test:shared-memory
+</pre></div>
+</div>
+<p>The test starts a second Node.js process and checks both the decoded
+payload and the PSMX receive callback. Delivery over UDP alone cannot
+satisfy this check.</p>
+</section>
+<section id="run-benchmarks">
+<h2>Run benchmarks<a class="headerlink" href="#run-benchmarks" title="Permalink to this heading">¶</a></h2>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>npm<span class="w"> </span>run<span class="w"> </span>benchmark<span class="w"> </span>--<span class="w"> </span>--iterations<span class="w"> </span><span class="m">5000</span><span class="w"> </span>--warmup<span class="w"> </span><span class="m">500</span><span class="w"> </span>--json<span class="w"> </span>build/benchmark.json
+</pre></div>
+</div>
+<p>Each case warms up before measuring. The default counts are shown above.
+The generated HelloWorld message has a fixed ID and string and an octet
+sequence of 32, 256 or 1024 bytes. Payload size counts sequence bytes only.
+Both XCDR1 and XCDR2 run the following operations.</p>
+<ul class="simple">
+<li><p>Encode serializes the same object into a new buffer.</p></li>
+<li><p>Encode into reuses a destination buffer. Decode view borrows octets.</p></li>
+<li><p>The single-sample cases compare <code class="docutils literal notranslate"><span class="pre">takeOne()</span></code> with array and Buffer
+inputs. The loan case includes direct encoding, taking a batch, decoding
+an octet view and returning the loan. Small payloads can cost more to
+borrow than to copy.</p></li>
+<li><p>Decode deserializes a buffer prepared outside the timed loop.</p></li>
+<li><p>Local write plus take uses a matched reliable writer and reader in one
+participant. It includes both codec operations and native calls.
+It excludes discovery and measures no network round trip.</p></li>
+</ul>
+<p>The table reports operations per second over the entire measured loop,
+including timing overhead, and the 50th, 95th and 99th percentiles of
+individual operation durations in microseconds. The runner checks the last
+result of each case and fails on a missing local sample. JSON includes
+the Node.js version, OS, architecture and run counts. Compare repeated runs
+on the same idle host with the same runtime and build settings. Shared CI
+runners can vary substantially. The workflow retains reports for inspection.</p>
+</section>
+<section id="sustained-listener-throughput">
+<h2>Sustained listener throughput<a class="headerlink" href="#sustained-listener-throughput" title="Permalink to this heading">¶</a></h2>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>npm<span class="w"> </span>run<span class="w"> </span>benchmark<span class="w"> </span>--<span class="w"> </span>--duration<span class="w"> </span><span class="m">5000</span><span class="w"> </span>--batch<span class="w"> </span><span class="m">64</span><span class="w"> </span>--json<span class="w"> </span>build/throughput.json
+</pre></div>
+</div>
+<p>The additional encode case uses a Node.js Buffer with the same bytes as
+the number array. Each sustained case warms up for 100 ms and then runs
+for the requested number of milliseconds. Defaults are 1000 ms and 32
+samples per burst. Use zero duration to skip sustained measurements.</p>
+<p>One reliable writer sends a burst to a local reader. A native notification
+wakes the JavaScript listener, which takes the burst and checks sequence
+numbers, payload length and boundary bytes before sending the next one.
+Only one burst is outstanding. The report includes samples per second,
+payload MiB per second, median and p99 whole-burst latency, and p99 Node.js
+event-loop delay sampled at 1 ms resolution. These measurements include
+JavaScript scheduling and validation. They do not measure transport between
+hosts.</p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+    
+        <div id="show_right_sidebar">
+            <p><a class="toggle_right_sidebar" href="#"><span class="icon"><</span><span>Page contents<span></a></p>
+        </div>
+
+        <div id="right_sidebar">
+            <p><a class="toggle_right_sidebar" href="#"><span class="icon">></span><span>Page contents:<span></a></p>
+            <div class="page_toc">
+                <ul>
+<li><a class="reference internal" href="#">Building, testing and benchmarking</a><ul>
+<li><a class="reference internal" href="#build-the-release-configuration">Build the release configuration</a></li>
+<li><a class="reference internal" href="#quality-assurance">Quality assurance</a><ul>
+<li><a class="reference internal" href="#stress-delivery-and-shutdown">Stress delivery and shutdown</a></li>
+<li><a class="reference internal" href="#soak-long-lived-endpoints">Soak long-lived endpoints</a></li>
+<li><a class="reference internal" href="#check-native-allocations">Check native allocations</a></li>
+<li><a class="reference internal" href="#replay-serialization-failures">Replay serialization failures</a></li>
+<li><a class="reference internal" href="#exchange-samples-with-python">Exchange samples with Python</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#test-shared-memory">Test shared memory</a></li>
+<li><a class="reference internal" href="#run-benchmarks">Run benchmarks</a></li>
+<li><a class="reference internal" href="#sustained-listener-throughput">Sustained listener throughput</a></li>
+</ul>
+</li>
+</ul>
+
+            </div>
+        </div>
+    
+
+      <div class="clearer"></div>
+    </div>
+    <div class="button_nav_wrapper">
+        <div class="button_nav">
+            <div class="left">
+                
+                <a href="distribution.html">
+                    <span class="icon"><</span><span>Distribution</span></a>
+                
+            </div>
+
+            <div class="right">
+                
+            </div>
+        </div>
+    </div>
+
+
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Cyclone DDS TypeScript contributors.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 6.0.0.
+    </div>
+
+<p id="theme_credit">Styled using the <a href="https://github.com/piccolo-orm/piccolo_theme">Piccolo Theme</a></p>
+  </body>
+</html>

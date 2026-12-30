@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+
+    <title>Implementation progress and remaining work &#8212; Cyclone DDS: Java API, 11.1.1</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="_static/basic_mod.css?v=0.7.0-1" />
+    <link rel="stylesheet" type="text/css" href="_static/css/helpers.css" />
+    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+    <script src="_static/doctools.js"></script>
+    <script src="_static/sphinx_highlight.js"></script>
+    <script src="_static/js/helpers.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <script src="_static/js/petite-vue.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Testing and upstream comparison" href="testing.html" /> 
+  </head><body>
+
+<div id="top_nav">
+    
+
+    <nav>
+        <p id="toggle_sidebar">
+            <a href="#" title="Toggle sidebar">|||</a>
+        </p>
+        <h1><a href="index.html" title="Go to homepage">Cyclone DDS: Java API, 11.1.1</a></h1>
+
+        <a id="mode_toggle" href="#" @click.prevent="handleClick" :title="mode">
+    <template v-if="mode == 'light'">
+        <svg width="100%" height="100%" viewBox="0 0 79 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"><g id="mode_light"><rect id="Bounds" x="0" y="-0" width="78.623" height="79.049" style="fill:none;"/><circle cx="39.311" cy="39.524" r="15.734" style="fill:#fff;"/><g id="beams"><g id="beam"><path id="beam1" serif:id="beam" d="M44.212,4.901c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.9,2.196 -4.9,4.901l-0,9.614c-0,2.705 2.196,4.901 4.9,4.901c2.705,0 4.901,-2.196 4.901,-4.901l0,-9.614Z" style="fill:#fff;"/></g><g id="beam2" serif:id="beam"><path id="beam3" serif:id="beam" d="M67.48,18.073c1.913,-1.912 1.913,-5.018 0,-6.931c-1.912,-1.912 -5.018,-1.912 -6.931,0l-6.798,6.799c-1.912,1.912 -1.912,5.018 0,6.931c1.913,1.912 5.018,1.912 6.931,-0l6.798,-6.799Z" style="fill:#fff;"/></g><g id="beam4" serif:id="beam"><path id="beam5" serif:id="beam" d="M25.728,61.108c1.912,-1.913 1.912,-5.018 -0,-6.931c-1.913,-1.913 -5.019,-1.913 -6.931,-0l-6.799,6.798c-1.912,1.913 -1.912,5.019 0,6.931c1.913,1.913 5.019,1.913 6.931,0l6.799,-6.798Z" style="fill:#fff;"/></g><g id="beam6" serif:id="beam"><path id="beam7" serif:id="beam" d="M60.682,54.177c-1.913,-1.913 -5.018,-1.913 -6.931,-0c-1.912,1.913 -1.912,5.018 0,6.931l6.798,6.798c1.913,1.913 5.019,1.913 6.931,0c1.913,-1.912 1.913,-5.018 0,-6.931l-6.798,-6.798Z" style="fill:#fff;"/></g><g id="beam8" serif:id="beam"><path id="beam9" serif:id="beam" d="M4.901,34.623c-2.705,0 -4.901,2.196 -4.901,4.901c0,2.705 2.196,4.901 4.901,4.901l9.614,0c2.705,0 4.901,-2.196 4.901,-4.901c0,-2.705 -2.196,-4.901 -4.901,-4.901l-9.614,0Z" style="fill:#fff;"/></g><g id="beam10" serif:id="beam"><path id="beam11" serif:id="beam" d="M44.212,64.534c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.9,2.196 -4.9,4.901l-0,9.614c-0,2.705 2.196,4.901 4.9,4.901c2.705,-0 4.901,-2.196 4.901,-4.901l0,-9.614Z" style="fill:#fff;"/></g><g id="beam12" serif:id="beam"><path id="beam13" serif:id="beam" d="M18.929,11.142c-1.912,-1.912 -5.018,-1.912 -6.931,0c-1.912,1.913 -1.912,5.019 0,6.931l6.799,6.799c1.912,1.912 5.018,1.912 6.931,-0c1.912,-1.913 1.912,-5.019 -0,-6.931l-6.799,-6.799Z" style="fill:#fff;"/></g><g id="beam14" serif:id="beam"><path id="beam15" serif:id="beam" d="M64.108,34.623c-2.705,0 -4.901,2.196 -4.901,4.901c-0,2.705 2.196,4.901 4.901,4.901l9.614,0c2.705,0 4.901,-2.196 4.901,-4.901c-0,-2.705 -2.196,-4.901 -4.901,-4.901l-9.614,0Z" style="fill:#fff;"/></g></g></g></svg>
+    </template>
+
+    <template v-if="mode == 'dark'">
+        <svg width="100%" height="100%" viewBox="0 0 79 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"><g id="mode_dark"><rect id="Bounds" x="0" y="-0" width="78.623" height="79.049" style="fill:none;"/><circle cx="39.311" cy="39.524" r="15.734" style="fill:#fff;"/><g id="beams"><g id="beam"><path id="beam1" serif:id="beam" d="M44.212,14.515c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,0 -4.901,2.196 -4.901,4.901c0,2.705 2.197,4.901 4.901,4.901c2.705,0 4.901,-2.196 4.901,-4.901Z" style="fill:#fff;"/></g><g id="beam2" serif:id="beam"><path id="beam3" serif:id="beam" d="M60.662,24.892c1.902,-1.902 1.902,-4.99 0,-6.892l-0.04,-0.039c-1.901,-1.902 -4.989,-1.902 -6.891,-0c-1.901,1.901 -1.901,4.989 0,6.891l0.04,0.04c1.902,1.901 4.989,1.901 6.891,-0Z" style="fill:#fff;"/></g><g id="beam4" serif:id="beam"><path id="beam5" serif:id="beam" d="M25.732,61.103c1.91,-1.91 1.91,-5.011 0,-6.921l-0.009,-0.01c-1.91,-1.91 -5.012,-1.91 -6.921,-0c-1.91,1.91 -1.91,5.011 -0,6.921l0.01,0.01c1.909,1.91 5.011,1.91 6.92,-0Z" style="fill:#fff;"/></g><g id="beam6" serif:id="beam"><path id="beam7" serif:id="beam" d="M60.672,54.167c-1.907,-1.907 -5.004,-1.907 -6.911,0l-0.02,0.02c-1.907,1.907 -1.907,5.004 0,6.911c1.907,1.907 5.004,1.907 6.911,-0l0.02,-0.02c1.907,-1.907 1.907,-5.004 0,-6.911Z" style="fill:#fff;"/></g><g id="beam8" serif:id="beam"><path id="beam9" serif:id="beam" d="M14.52,34.623c-2.702,0 -4.896,2.194 -4.896,4.896l0,0.01c0,2.702 2.194,4.896 4.896,4.896c2.702,0 4.896,-2.194 4.896,-4.896l-0,-0.01c-0,-2.702 -2.194,-4.896 -4.896,-4.896Z" style="fill:#fff;"/></g><g id="beam10" serif:id="beam"><path id="beam11" serif:id="beam" d="M44.212,64.534c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.901,2.196 -4.901,4.901c0,2.704 2.197,4.9 4.901,4.9c2.705,0 4.901,-2.196 4.901,-4.9Z" style="fill:#fff;"/></g><g id="beam12" serif:id="beam"><path id="beam13" serif:id="beam" d="M25.73,17.943c-1.911,-1.911 -5.015,-1.911 -6.926,0l-0.005,0.005c-1.911,1.911 -1.911,5.015 0,6.926c1.911,1.911 5.015,1.911 6.926,0l0.005,-0.005c1.911,-1.911 1.911,-5.014 -0,-6.926Z" style="fill:#fff;"/></g><g id="beam14" serif:id="beam"><path id="beam15" serif:id="beam" d="M64.098,34.623c-2.699,0 -4.891,2.192 -4.891,4.892l-0,0.019c-0,2.699 2.192,4.891 4.891,4.891c2.7,0 4.892,-2.192 4.892,-4.891l0,-0.019c0,-2.7 -2.192,-4.892 -4.892,-4.892Z" style="fill:#fff;"/></g></g></g></svg>
+    </template>
+
+    <template v-if="mode == 'darkest'">
+        <svg width="100%" height="100%" viewBox="0 0 79 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"><g id="mode_darkest"><rect id="Bounds" x="0" y="-0" width="78.623" height="79.049" style="fill:none;"/><path d="M39.315,23.791c8.684,-0 15.734,7.05 15.734,15.733c0,8.684 -7.05,15.734 -15.734,15.734c-8.683,0 -15.733,-7.05 -15.733,-15.734c-0,-8.683 7.05,-15.733 15.733,-15.733Zm0,4.737c6.069,0 10.997,4.927 10.997,10.996c-0,6.069 -4.928,10.996 -10.997,10.996c-6.068,0 -10.996,-4.927 -10.996,-10.996c0,-6.069 4.928,-10.996 10.996,-10.996Z" style="fill:#fff;"/><g id="beams"><g id="beam"><path id="beam1" serif:id="beam" d="M44.216,14.515c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,0 -4.9,2.196 -4.9,4.901c-0,2.705 2.196,4.901 4.9,4.901c2.705,0 4.901,-2.196 4.901,-4.901Z" style="fill:#fff;"/></g><g id="beam2" serif:id="beam"><path id="beam3" serif:id="beam" d="M60.666,24.892c1.902,-1.902 1.902,-4.99 0,-6.892l-0.04,-0.039c-1.901,-1.902 -4.989,-1.902 -6.891,-0c-1.901,1.901 -1.901,4.989 0,6.891l0.04,0.04c1.902,1.901 4.99,1.901 6.891,-0Z" style="fill:#fff;"/></g><g id="beam4" serif:id="beam"><path id="beam5" serif:id="beam" d="M25.737,61.103c1.909,-1.91 1.909,-5.011 -0,-6.921l-0.01,-0.01c-1.91,-1.91 -5.011,-1.91 -6.921,-0c-1.91,1.91 -1.91,5.011 -0,6.921l0.01,0.01c1.91,1.91 5.011,1.91 6.921,-0Z" style="fill:#fff;"/></g><g id="beam6" serif:id="beam"><path id="beam7" serif:id="beam" d="M60.676,54.167c-1.907,-1.907 -5.004,-1.907 -6.911,0l-0.02,0.02c-1.907,1.907 -1.907,5.004 0,6.911c1.907,1.907 5.004,1.907 6.911,-0l0.02,-0.02c1.907,-1.907 1.907,-5.004 0,-6.911Z" style="fill:#fff;"/></g><g id="beam8" serif:id="beam"><path id="beam9" serif:id="beam" d="M14.524,34.623c-2.702,0 -4.896,2.194 -4.896,4.896l0,0.01c0,2.702 2.194,4.896 4.896,4.896c2.702,0 4.896,-2.194 4.896,-4.896l0,-0.01c0,-2.702 -2.194,-4.896 -4.896,-4.896Z" style="fill:#fff;"/></g><g id="beam10" serif:id="beam"><path id="beam11" serif:id="beam" d="M44.216,64.534c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.9,2.196 -4.9,4.901c-0,2.704 2.196,4.9 4.9,4.9c2.705,0 4.901,-2.196 4.901,-4.9Z" style="fill:#fff;"/></g><g id="beam12" serif:id="beam"><path id="beam13" serif:id="beam" d="M25.734,17.943c-1.911,-1.911 -5.015,-1.911 -6.926,0l-0.005,0.005c-1.911,1.911 -1.911,5.015 0,6.926c1.911,1.911 5.015,1.911 6.926,0l0.005,-0.005c1.911,-1.911 1.911,-5.014 0,-6.926Z" style="fill:#fff;"/></g><g id="beam14" serif:id="beam"><path id="beam15" serif:id="beam" d="M64.103,34.623c-2.7,0 -4.892,2.192 -4.892,4.892l-0,0.019c-0,2.699 2.192,4.891 4.892,4.891c2.699,0 4.891,-2.192 4.891,-4.891l0,-0.019c0,-2.7 -2.192,-4.892 -4.891,-4.892Z" style="fill:#fff;"/></g></g></g></svg>
+    </template>
+</a>
+
+<script>
+(function() {
+    const LOCAL_STORAGE_KEY = 'piccoloThemeMode'
+
+    var initialMode = localStorage.getItem(LOCAL_STORAGE_KEY)
+
+    if (initialMode) {
+        // Make sure the value in local storage is valid
+        if (['light', 'dark', 'darkest'].indexOf(initialMode) == -1) {
+            initialMode = 'light'
+            localStorage.setItem(LOCAL_STORAGE_KEY, initialMode)
+        }
+    } else {
+        // Check if the client prefers dark mode
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            initialMode = 'dark'
+        } else {
+            initialMode = 'light'
+        }
+        localStorage.setItem(LOCAL_STORAGE_KEY, initialMode)
+    }
+
+    document.documentElement.dataset.mode = initialMode
+
+    PetiteVue.createApp({
+        'mode': initialMode,
+        handleClick() {
+            let currentMode = this.mode
+
+            if (currentMode == 'light') {
+                this.mode = 'dark'
+            } else if (currentMode == 'dark') {
+                this.mode = 'darkest'
+            } else if (currentMode == 'darkest') {
+                this.mode = 'light'
+            }
+
+            document.documentElement.dataset.mode = this.mode
+            localStorage.setItem(LOCAL_STORAGE_KEY, this.mode)
+
+            console.log(this.mode)
+        }
+    }).mount('#mode_toggle')
+})()
+</script>
+            <p class="mobile_search_link">
+                <a href="search.html" title="Search">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 65 64" fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2">
+                        <path d="M14.873 40.009c-2.315-3.943-3.642-8.532-3.642-13.429C11.231 11.91 23.141 0 37.811 0s26.58 11.91 26.58 26.58-11.91 26.58-26.58 26.58a26.44 26.44 0 0 1-14.277-4.161L9.739 62.794a3.12 3.12 0 0 1-4.413 0L.913 58.382c-1.217-1.218-1.217-3.196 0-4.413l13.96-13.96zM37.811 8.054c10.225 0 18.526 8.301 18.526 18.526s-8.301 18.526-18.526 18.526-18.526-8.301-18.526-18.526S27.586 8.054 37.811 8.054z" fill="#fff" />
+                    </svg>
+                </a>
+            </p>
+        
+
+        <div class="searchbox_wrapper">
+            
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+    </nav>
+</div>
+
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ddsjava.html">Java binding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="idljava.html">IDL compiler</a></li>
+<li class="toctree-l1"><a class="reference internal" href="maven.html">Maven: runtime and IDL compiler</a></li>
+<li class="toctree-l1"><a class="reference internal" href="howto.html">How-to guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Runnable Java examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/index.html">API reference overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="distribution.html">Development distributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="comparison.html">Comparison with RTI Connext and OpenSplice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Binding architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="standards.html">OMG standards coverage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testing.html">Testing and upstream comparison</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Implementation progress and remaining work</a></li>
+</ul>
+
+        </div>
+      </div>
+
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="implementation-progress-and-remaining-work">
+<h1>Implementation progress and remaining work<a class="headerlink" href="#implementation-progress-and-remaining-work" title="Permalink to this heading">¶</a></h1>
+<p>The provider now has working implementations in all four usability areas from
+the initial roadmap. This is still an experimental subset of DDS-Java, not a
+complete conformance profile. See the <a class="reference internal" href="standards.html"><span class="doc">coverage matrix</span></a>.</p>
+<section id="implemented">
+<h2>Implemented<a class="headerlink" href="#implemented" title="Permalink to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Native environment-wide waitsets and guard/read/status conditions; bounded and
+infinite waits, one-waiter validation, attachment changes and shutdown wakeup.
+HelloWorld uses conditions instead of polling for matches/data.</p></li>
+<li><p>Volatile/transient-local durability and explicit durability-service retention,
+resource limits, partition, deadline, lifespan, liveliness, ownership/strength,
+time-based filtering and writer lifecycle; topic/default propagation, historical
+data waits and native QoS update/error handling.</p></li>
+<li><p>Fixed multidimensional arrays and array aliases, constructed/nested sequences,
+union classes with validated branch/discriminator access, and appendable XCDR2
+framing. Independent C peers test collection, union and appendable wire formats.</p></li>
+<li><p>Next-sample operations using provider-owned samples, copied-list sample reuse,
+all topic/writer/reader status getters, status changes and liveliness assertion.</p></li>
+<li><p>Standard listener callbacks with ancestor fallback, per-entity dispatch,
+immutable status snapshots and reader notification; query conditions with
+waitset-preserving parameter updates, SQL content selectors, content-filtered
+topics, native next-instance traversal, key-value reconstruction and validated
+timestamped registration overloads.</p></li>
+<li><p>CPack development archives with checksums, license notices inside JARs,
+installable compiler/runtime/CMake package, documented Java-only consumer, and
+an installation integration test. CI is configured to retain archive artifacts.</p></li>
+</ul>
+</section>
+<section id="remaining-api-work">
+<h2>Remaining API work<a class="headerlink" href="#remaining-api-work" title="Permalink to this heading">¶</a></h2>
+<p>Complete the SQL grammar and unsigned comparisons, remove the bridge’s 64-query
+callback limit when the core supplies a context-bearing API, and expose full
+per-policy incompatibility counts if the core makes them available. Timestamped
+registration is a local operation with no stored/source timestamp. Complete the
+remaining standard writer/reader operations. Dynamic types and coherent access
+remain unsupported. XML QoS profiles for the six native entity kinds are
+implemented. Built-in discovery and matched endpoint metadata are implemented; their introspection restrictions are documented in <a class="reference internal" href="howtos/operations.html"><span class="doc">Everyday DDS operations</span></a>. Next-sample storage currently requires a sample
+returned by this provider; arbitrary user sample implementations are rejected.</p>
+</section>
+<section id="remaining-qos-work">
+<h2>Remaining QoS work<a class="headerlink" href="#remaining-qos-work" title="Permalink to this heading">¶</a></h2>
+<p>The standard policy factories and entity QoS views now include destination order,
+binary user/group/topic data, latency budget, transport priority, reader lifecycle,
+representation, entity factory, presentation and exact/assignable type consistency.
+Behavioral tests cover deadline/liveliness, ownership transfer, filtering and live
+updates; an independent C peer verifies discovery metadata. The core time-based
+filter is tested at reader creation; enabled interval changes are rejected because
+the unmodified cache does not apply them.</p>
+<p>Cyclone extension policies now expose string/binary properties and propagation,
+entity names, IgnoreLocal, writer batching/flush, PSMX instance selection and all
+five modern type-consistency flags. Effective native values and discovery
+snapshots are available through extension helpers. XML QoS profiles use the core
+parser, including inheritance and named entity QoS.</p>
+<p>Remaining restrictions include participant-factory XML profiles, finite reader
+auto-purge timers, legacy exact-name/declared consistency modes, disabled entities, coherent/ordered access,
+external persistent/transient durability services.
+Enabled changes to matching policies remain restricted by the core and fail
+explicitly. Lifecycle races and resource retention now have a dedicated stress test; broader distributed stress tests remain work.</p>
+</section>
+<section id="remaining-idl-work">
+<h2>Remaining IDL work<a class="headerlink" href="#remaining-idl-work" title="Permalink to this heading">¶</a></h2>
+<p>Optional/external members, inheritance, recursive types, mutable XCDR2,
+wide characters/strings and arrays of sequences are implemented. Independent C
+interoperability covers these mappings, additional union discriminators and
+mutable/appendable evolution vectors. Runtime Java annotations, defaults/ranges,
+compact enums and name-collision handling have also been expanded.</p>
+<p>Java mapping naming/width/string options, constants containers, package annotations,
+annotation groups, transient fields and bounded string/sequence/extensible-enum
+try-construct recovery are implemented within the core parser’s restrictions.
+Wchar unions and negative signed 64-bit union labels are rejected. Wide annotation
+members and conflicting repeated annotations remain core parser limitations.
+TypeObject labels remain signed 32-bit by the XTypes specification.</p>
+<p>Remaining work includes non-scalar user annotations, broader aggregate recovery
+validation and unbounded non-tail appendable and direct appendable collection XCDR1 layouts. Bit sets, maps and other IDL building blocks remain outside the
+current profile. Empty constructed sequence elements need additional bounds
+handling.
+Application types must continue to require no application-specific native library.</p>
+</section>
+<section id="recent-runtime-parity-work">
+<h2>Recent runtime parity work<a class="headerlink" href="#recent-runtime-parity-work" title="Permalink to this heading">¶</a></h2>
+<p>Async unread-data futures with cancellation, per-entity callback isolation,
+coalesced availability notifications, retained listener failures, typed Java query
+predicates, combined write/dispose, bounded CDR buffer pooling and IDL bitmasks
+are implemented. A dedicated stress process validates native entity deletion,
+collectability, listener replacement, async cancellation and parent/child races.
+Independent C peers verify bitmask exchange in XCDR1/XCDR2. See <a class="reference internal" href="howtos/async.html"><span class="doc">Asynchronous data, predicates and listener diagnostics</span></a>
+and <a class="reference internal" href="testing.html"><span class="doc">Testing and upstream comparison</span></a> for APIs and validation limits.</p>
+</section>
+<section id="remaining-release-and-validation-work">
+<h2>Remaining release and validation work<a class="headerlink" href="#remaining-release-and-validation-work" title="Permalink to this heading">¶</a></h2>
+<p>Verify the configured Linux x86-64/ARM64, macOS ARM64 and Windows x86-64 CI. Provide a
+published Maven/Gradle generator/native workflow, reproducible archives and
+sanitizer and longer distributed stress runs. The standalone runtime JAR bundles the matching core/JNI libraries; code
+generation uses the separate <code class="docutils literal notranslate"><span class="pre">org.eclipse.cyclonedds.idlc</span></code> package, including
+its platform libraries and Maven goal. The runtime artifact is
+<code class="docutils literal notranslate"><span class="pre">org.eclipse.cyclonedds</span></code>; both use the core version.</p>
+<p>A standards claim still requires choosing a complete DDS profile, mapping every
+applicable requirement to implementation/tests, and closing all required gaps.
+Using the normative API dependency does not establish full conformance.</p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+    
+        <div id="show_right_sidebar">
+            <p><a class="toggle_right_sidebar" href="#"><span class="icon"><</span><span>Page contents<span></a></p>
+        </div>
+
+        <div id="right_sidebar">
+            <p><a class="toggle_right_sidebar" href="#"><span class="icon">></span><span>Page contents:<span></a></p>
+            <div class="page_toc">
+                <ul>
+<li><a class="reference internal" href="#">Implementation progress and remaining work</a><ul>
+<li><a class="reference internal" href="#implemented">Implemented</a></li>
+<li><a class="reference internal" href="#remaining-api-work">Remaining API work</a></li>
+<li><a class="reference internal" href="#remaining-qos-work">Remaining QoS work</a></li>
+<li><a class="reference internal" href="#remaining-idl-work">Remaining IDL work</a></li>
+<li><a class="reference internal" href="#recent-runtime-parity-work">Recent runtime parity work</a></li>
+<li><a class="reference internal" href="#remaining-release-and-validation-work">Remaining release and validation work</a></li>
+</ul>
+</li>
+</ul>
+
+            </div>
+        </div>
+    
+
+      <div class="clearer"></div>
+    </div>
+    <div class="button_nav_wrapper">
+        <div class="button_nav">
+            <div class="left">
+                
+                <a href="testing.html">
+                    <span class="icon"><</span><span>Testing and upstream comparison</span></a>
+                
+            </div>
+
+            <div class="right">
+                
+            </div>
+        </div>
+    </div>
+
+
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Cyclone DDS Java contributors.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 6.0.0.
+    </div>
+
+<p id="theme_credit">Styled using the <a href="https://github.com/piccolo-orm/piccolo_theme">Piccolo Theme</a></p>
+  </body>
+</html>

@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+
+    <title>QoS policies &#8212; Cyclone DDS: Java API, 11.1.1</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic_mod.css?v=0.7.0-1" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/helpers.css" />
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/sphinx_highlight.js"></script>
+    <script src="../_static/js/helpers.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/petite-vue.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Everyday DDS operations" href="operations.html" />
+    <link rel="prev" title="Waitsets and conditions" href="waitset.html" /> 
+  </head><body>
+
+<div id="top_nav">
+    
+
+    <nav>
+        <p id="toggle_sidebar">
+            <a href="#" title="Toggle sidebar">|||</a>
+        </p>
+        <h1><a href="../index.html" title="Go to homepage">Cyclone DDS: Java API, 11.1.1</a></h1>
+
+        <a id="mode_toggle" href="#" @click.prevent="handleClick" :title="mode">
+    <template v-if="mode == 'light'">
+        <svg width="100%" height="100%" viewBox="0 0 79 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"><g id="mode_light"><rect id="Bounds" x="0" y="-0" width="78.623" height="79.049" style="fill:none;"/><circle cx="39.311" cy="39.524" r="15.734" style="fill:#fff;"/><g id="beams"><g id="beam"><path id="beam1" serif:id="beam" d="M44.212,4.901c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.9,2.196 -4.9,4.901l-0,9.614c-0,2.705 2.196,4.901 4.9,4.901c2.705,0 4.901,-2.196 4.901,-4.901l0,-9.614Z" style="fill:#fff;"/></g><g id="beam2" serif:id="beam"><path id="beam3" serif:id="beam" d="M67.48,18.073c1.913,-1.912 1.913,-5.018 0,-6.931c-1.912,-1.912 -5.018,-1.912 -6.931,0l-6.798,6.799c-1.912,1.912 -1.912,5.018 0,6.931c1.913,1.912 5.018,1.912 6.931,-0l6.798,-6.799Z" style="fill:#fff;"/></g><g id="beam4" serif:id="beam"><path id="beam5" serif:id="beam" d="M25.728,61.108c1.912,-1.913 1.912,-5.018 -0,-6.931c-1.913,-1.913 -5.019,-1.913 -6.931,-0l-6.799,6.798c-1.912,1.913 -1.912,5.019 0,6.931c1.913,1.913 5.019,1.913 6.931,0l6.799,-6.798Z" style="fill:#fff;"/></g><g id="beam6" serif:id="beam"><path id="beam7" serif:id="beam" d="M60.682,54.177c-1.913,-1.913 -5.018,-1.913 -6.931,-0c-1.912,1.913 -1.912,5.018 0,6.931l6.798,6.798c1.913,1.913 5.019,1.913 6.931,0c1.913,-1.912 1.913,-5.018 0,-6.931l-6.798,-6.798Z" style="fill:#fff;"/></g><g id="beam8" serif:id="beam"><path id="beam9" serif:id="beam" d="M4.901,34.623c-2.705,0 -4.901,2.196 -4.901,4.901c0,2.705 2.196,4.901 4.901,4.901l9.614,0c2.705,0 4.901,-2.196 4.901,-4.901c0,-2.705 -2.196,-4.901 -4.901,-4.901l-9.614,0Z" style="fill:#fff;"/></g><g id="beam10" serif:id="beam"><path id="beam11" serif:id="beam" d="M44.212,64.534c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.9,2.196 -4.9,4.901l-0,9.614c-0,2.705 2.196,4.901 4.9,4.901c2.705,-0 4.901,-2.196 4.901,-4.901l0,-9.614Z" style="fill:#fff;"/></g><g id="beam12" serif:id="beam"><path id="beam13" serif:id="beam" d="M18.929,11.142c-1.912,-1.912 -5.018,-1.912 -6.931,0c-1.912,1.913 -1.912,5.019 0,6.931l6.799,6.799c1.912,1.912 5.018,1.912 6.931,-0c1.912,-1.913 1.912,-5.019 -0,-6.931l-6.799,-6.799Z" style="fill:#fff;"/></g><g id="beam14" serif:id="beam"><path id="beam15" serif:id="beam" d="M64.108,34.623c-2.705,0 -4.901,2.196 -4.901,4.901c-0,2.705 2.196,4.901 4.901,4.901l9.614,0c2.705,0 4.901,-2.196 4.901,-4.901c-0,-2.705 -2.196,-4.901 -4.901,-4.901l-9.614,0Z" style="fill:#fff;"/></g></g></g></svg>
+    </template>
+
+    <template v-if="mode == 'dark'">
+        <svg width="100%" height="100%" viewBox="0 0 79 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"><g id="mode_dark"><rect id="Bounds" x="0" y="-0" width="78.623" height="79.049" style="fill:none;"/><circle cx="39.311" cy="39.524" r="15.734" style="fill:#fff;"/><g id="beams"><g id="beam"><path id="beam1" serif:id="beam" d="M44.212,14.515c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,0 -4.901,2.196 -4.901,4.901c0,2.705 2.197,4.901 4.901,4.901c2.705,0 4.901,-2.196 4.901,-4.901Z" style="fill:#fff;"/></g><g id="beam2" serif:id="beam"><path id="beam3" serif:id="beam" d="M60.662,24.892c1.902,-1.902 1.902,-4.99 0,-6.892l-0.04,-0.039c-1.901,-1.902 -4.989,-1.902 -6.891,-0c-1.901,1.901 -1.901,4.989 0,6.891l0.04,0.04c1.902,1.901 4.989,1.901 6.891,-0Z" style="fill:#fff;"/></g><g id="beam4" serif:id="beam"><path id="beam5" serif:id="beam" d="M25.732,61.103c1.91,-1.91 1.91,-5.011 0,-6.921l-0.009,-0.01c-1.91,-1.91 -5.012,-1.91 -6.921,-0c-1.91,1.91 -1.91,5.011 -0,6.921l0.01,0.01c1.909,1.91 5.011,1.91 6.92,-0Z" style="fill:#fff;"/></g><g id="beam6" serif:id="beam"><path id="beam7" serif:id="beam" d="M60.672,54.167c-1.907,-1.907 -5.004,-1.907 -6.911,0l-0.02,0.02c-1.907,1.907 -1.907,5.004 0,6.911c1.907,1.907 5.004,1.907 6.911,-0l0.02,-0.02c1.907,-1.907 1.907,-5.004 0,-6.911Z" style="fill:#fff;"/></g><g id="beam8" serif:id="beam"><path id="beam9" serif:id="beam" d="M14.52,34.623c-2.702,0 -4.896,2.194 -4.896,4.896l0,0.01c0,2.702 2.194,4.896 4.896,4.896c2.702,0 4.896,-2.194 4.896,-4.896l-0,-0.01c-0,-2.702 -2.194,-4.896 -4.896,-4.896Z" style="fill:#fff;"/></g><g id="beam10" serif:id="beam"><path id="beam11" serif:id="beam" d="M44.212,64.534c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.901,2.196 -4.901,4.901c0,2.704 2.197,4.9 4.901,4.9c2.705,0 4.901,-2.196 4.901,-4.9Z" style="fill:#fff;"/></g><g id="beam12" serif:id="beam"><path id="beam13" serif:id="beam" d="M25.73,17.943c-1.911,-1.911 -5.015,-1.911 -6.926,0l-0.005,0.005c-1.911,1.911 -1.911,5.015 0,6.926c1.911,1.911 5.015,1.911 6.926,0l0.005,-0.005c1.911,-1.911 1.911,-5.014 -0,-6.926Z" style="fill:#fff;"/></g><g id="beam14" serif:id="beam"><path id="beam15" serif:id="beam" d="M64.098,34.623c-2.699,0 -4.891,2.192 -4.891,4.892l-0,0.019c-0,2.699 2.192,4.891 4.891,4.891c2.7,0 4.892,-2.192 4.892,-4.891l0,-0.019c0,-2.7 -2.192,-4.892 -4.892,-4.892Z" style="fill:#fff;"/></g></g></g></svg>
+    </template>
+
+    <template v-if="mode == 'darkest'">
+        <svg width="100%" height="100%" viewBox="0 0 79 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"><g id="mode_darkest"><rect id="Bounds" x="0" y="-0" width="78.623" height="79.049" style="fill:none;"/><path d="M39.315,23.791c8.684,-0 15.734,7.05 15.734,15.733c0,8.684 -7.05,15.734 -15.734,15.734c-8.683,0 -15.733,-7.05 -15.733,-15.734c-0,-8.683 7.05,-15.733 15.733,-15.733Zm0,4.737c6.069,0 10.997,4.927 10.997,10.996c-0,6.069 -4.928,10.996 -10.997,10.996c-6.068,0 -10.996,-4.927 -10.996,-10.996c0,-6.069 4.928,-10.996 10.996,-10.996Z" style="fill:#fff;"/><g id="beams"><g id="beam"><path id="beam1" serif:id="beam" d="M44.216,14.515c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,0 -4.9,2.196 -4.9,4.901c-0,2.705 2.196,4.901 4.9,4.901c2.705,0 4.901,-2.196 4.901,-4.901Z" style="fill:#fff;"/></g><g id="beam2" serif:id="beam"><path id="beam3" serif:id="beam" d="M60.666,24.892c1.902,-1.902 1.902,-4.99 0,-6.892l-0.04,-0.039c-1.901,-1.902 -4.989,-1.902 -6.891,-0c-1.901,1.901 -1.901,4.989 0,6.891l0.04,0.04c1.902,1.901 4.99,1.901 6.891,-0Z" style="fill:#fff;"/></g><g id="beam4" serif:id="beam"><path id="beam5" serif:id="beam" d="M25.737,61.103c1.909,-1.91 1.909,-5.011 -0,-6.921l-0.01,-0.01c-1.91,-1.91 -5.011,-1.91 -6.921,-0c-1.91,1.91 -1.91,5.011 -0,6.921l0.01,0.01c1.91,1.91 5.011,1.91 6.921,-0Z" style="fill:#fff;"/></g><g id="beam6" serif:id="beam"><path id="beam7" serif:id="beam" d="M60.676,54.167c-1.907,-1.907 -5.004,-1.907 -6.911,0l-0.02,0.02c-1.907,1.907 -1.907,5.004 0,6.911c1.907,1.907 5.004,1.907 6.911,-0l0.02,-0.02c1.907,-1.907 1.907,-5.004 0,-6.911Z" style="fill:#fff;"/></g><g id="beam8" serif:id="beam"><path id="beam9" serif:id="beam" d="M14.524,34.623c-2.702,0 -4.896,2.194 -4.896,4.896l0,0.01c0,2.702 2.194,4.896 4.896,4.896c2.702,0 4.896,-2.194 4.896,-4.896l0,-0.01c0,-2.702 -2.194,-4.896 -4.896,-4.896Z" style="fill:#fff;"/></g><g id="beam10" serif:id="beam"><path id="beam11" serif:id="beam" d="M44.216,64.534c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.9,2.196 -4.9,4.901c-0,2.704 2.196,4.9 4.9,4.9c2.705,0 4.901,-2.196 4.901,-4.9Z" style="fill:#fff;"/></g><g id="beam12" serif:id="beam"><path id="beam13" serif:id="beam" d="M25.734,17.943c-1.911,-1.911 -5.015,-1.911 -6.926,0l-0.005,0.005c-1.911,1.911 -1.911,5.015 0,6.926c1.911,1.911 5.015,1.911 6.926,0l0.005,-0.005c1.911,-1.911 1.911,-5.014 0,-6.926Z" style="fill:#fff;"/></g><g id="beam14" serif:id="beam"><path id="beam15" serif:id="beam" d="M64.103,34.623c-2.7,0 -4.892,2.192 -4.892,4.892l-0,0.019c-0,2.699 2.192,4.891 4.892,4.891c2.699,0 4.891,-2.192 4.891,-4.891l0,-0.019c0,-2.7 -2.192,-4.892 -4.891,-4.892Z" style="fill:#fff;"/></g></g></g></svg>
+    </template>
+</a>
+
+<script>
+(function() {
+    const LOCAL_STORAGE_KEY = 'piccoloThemeMode'
+
+    var initialMode = localStorage.getItem(LOCAL_STORAGE_KEY)
+
+    if (initialMode) {
+        // Make sure the value in local storage is valid
+        if (['light', 'dark', 'darkest'].indexOf(initialMode) == -1) {
+            initialMode = 'light'
+            localStorage.setItem(LOCAL_STORAGE_KEY, initialMode)
+        }
+    } else {
+        // Check if the client prefers dark mode
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            initialMode = 'dark'
+        } else {
+            initialMode = 'light'
+        }
+        localStorage.setItem(LOCAL_STORAGE_KEY, initialMode)
+    }
+
+    document.documentElement.dataset.mode = initialMode
+
+    PetiteVue.createApp({
+        'mode': initialMode,
+        handleClick() {
+            let currentMode = this.mode
+
+            if (currentMode == 'light') {
+                this.mode = 'dark'
+            } else if (currentMode == 'dark') {
+                this.mode = 'darkest'
+            } else if (currentMode == 'darkest') {
+                this.mode = 'light'
+            }
+
+            document.documentElement.dataset.mode = this.mode
+            localStorage.setItem(LOCAL_STORAGE_KEY, this.mode)
+
+            console.log(this.mode)
+        }
+    }).mount('#mode_toggle')
+})()
+</script>
+            <p class="mobile_search_link">
+                <a href="../search.html" title="Search">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 65 64" fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2">
+                        <path d="M14.873 40.009c-2.315-3.943-3.642-8.532-3.642-13.429C11.231 11.91 23.141 0 37.811 0s26.58 11.91 26.58 26.58-11.91 26.58-26.58 26.58a26.44 26.44 0 0 1-14.277-4.161L9.739 62.794a3.12 3.12 0 0 1-4.413 0L.913 58.382c-1.217-1.218-1.217-3.196 0-4.413l13.96-13.96zM37.811 8.054c10.225 0 18.526 8.301 18.526 18.526s-8.301 18.526-18.526 18.526-18.526-8.301-18.526-18.526S27.586 8.054 37.811 8.054z" fill="#fff" />
+                    </svg>
+                </a>
+            </p>
+        
+
+        <div class="searchbox_wrapper">
+            
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+    </nav>
+</div>
+
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../ddsjava.html">Java binding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../idljava.html">IDL compiler</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../maven.html">Maven: runtime and IDL compiler</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../howto.html">How-to guides</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="exchange.html">Reading data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="waitset.html">Waitsets and conditions</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">QoS policies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="operations.html">Everyday DDS operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="async.html">Asynchronous data, predicates and listener diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="idl.html">Richer IDL schemas</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../examples.html">Runnable Java examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API reference overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../distribution.html">Development distributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../comparison.html">Comparison with RTI Connext and OpenSplice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Binding architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../standards.html">OMG standards coverage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../testing.html">Testing and upstream comparison</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../roadmap.html">Implementation progress and remaining work</a></li>
+</ul>
+
+        </div>
+      </div>
+
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="qos-policies">
+<h1>QoS policies<a class="headerlink" href="#qos-policies" title="Permalink to this heading">¶</a></h1>
+<p>Applications use the official <code class="docutils literal notranslate"><span class="pre">PolicyFactory</span></code> and immutable QoS views. Policy
+methods return new values; they do not modify an existing policy or entity.
+Policies and QoS objects must belong to the entity’s <code class="docutils literal notranslate"><span class="pre">ServiceEnvironment</span></code>.</p>
+<section id="transient-local-history">
+<h2>Transient-local history<a class="headerlink" href="#transient-local-history" title="Permalink to this heading">¶</a></h2>
+<p>Configure the writer’s late-joiner retention separately from its ordinary history:</p>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kd">var</span><span class="w"> </span><span class="n">policies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">org</span><span class="p">.</span><span class="na">omg</span><span class="p">.</span><span class="na">dds</span><span class="p">.</span><span class="na">core</span><span class="p">.</span><span class="na">policy</span><span class="p">.</span><span class="na">PolicyFactory</span><span class="p">.</span><span class="na">getPolicyFactory</span><span class="p">(</span><span class="n">environment</span><span class="p">);</span>
+<span class="kd">var</span><span class="w"> </span><span class="n">retained</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">policies</span><span class="p">.</span><span class="na">Durability</span><span class="p">().</span><span class="na">withTransientLocal</span><span class="p">();</span>
+<span class="kd">var</span><span class="w"> </span><span class="n">limits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">policies</span><span class="p">.</span><span class="na">ResourceLimits</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="na">withMaxSamples</span><span class="p">(</span><span class="mi">128</span><span class="p">).</span><span class="na">withMaxInstances</span><span class="p">(</span><span class="mi">8</span><span class="p">).</span><span class="na">withMaxSamplesPerInstance</span><span class="p">(</span><span class="mi">16</span><span class="p">);</span>
+<span class="kd">var</span><span class="w"> </span><span class="n">writerQos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">publisher</span><span class="p">.</span><span class="na">getDefaultDataWriterQos</span><span class="p">().</span><span class="na">withPolicies</span><span class="p">(</span>
+<span class="w">    </span><span class="n">retained</span><span class="p">,</span>
+<span class="w">    </span><span class="n">policies</span><span class="p">.</span><span class="na">Reliability</span><span class="p">().</span><span class="na">withReliable</span><span class="p">(),</span>
+<span class="w">    </span><span class="n">policies</span><span class="p">.</span><span class="na">History</span><span class="p">().</span><span class="na">withKeepLast</span><span class="p">(</span><span class="mi">16</span><span class="p">),</span>
+<span class="w">    </span><span class="n">policies</span><span class="p">.</span><span class="na">DurabilityService</span><span class="p">().</span><span class="na">withHistoryDepth</span><span class="p">(</span><span class="mi">16</span><span class="p">),</span>
+<span class="w">    </span><span class="n">limits</span><span class="p">);</span>
+<span class="kd">var</span><span class="w"> </span><span class="n">readerQos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">subscriber</span><span class="p">.</span><span class="na">getDefaultDataReaderQos</span><span class="p">().</span><span class="na">withPolicies</span><span class="p">(</span>
+<span class="w">    </span><span class="n">retained</span><span class="p">,</span><span class="w"> </span><span class="n">policies</span><span class="p">.</span><span class="na">Reliability</span><span class="p">().</span><span class="na">withReliable</span><span class="p">(),</span>
+<span class="w">    </span><span class="n">policies</span><span class="p">.</span><span class="na">History</span><span class="p">().</span><span class="na">withKeepLast</span><span class="p">(</span><span class="mi">16</span><span class="p">),</span><span class="w"> </span><span class="n">limits</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Cyclone DDS uses <code class="docutils literal notranslate"><span class="pre">DurabilityService</span></code> history settings for transient-local
+retention. Its default retention is one sample per instance, even if ordinary
+writer history is deeper. Data remains available to late joiners while the writer
+exists. This does not provide storage across writer/process restarts.
+TRANSIENT/PERSISTENT modes requiring an external durability service are rejected.
+The normative API spells its persistent convenience method <code class="docutils literal notranslate"><span class="pre">withPersitent()</span></code>;
+that spelling is retained in the unmodified API.</p>
+<p>Discovery is asynchronous. Match the expected writers before calling
+<code class="docutils literal notranslate"><span class="pre">reader.waitForHistoricalData(...)</span></code>; calling it with no known writers does not
+wait for future discovery. Batches can be partial, so collect samples across
+waitset wakeups until the application’s expected result or deadline is reached.</p>
+<p>Resource limits accept positive values or <code class="docutils literal notranslate"><span class="pre">ResourceLimits.LENGTH_UNLIMITED</span></code>.
+History depth must be positive. The core validates consistency between policies
+when creating or updating an entity, reporting <code class="docutils literal notranslate"><span class="pre">InconsistentPolicyException</span></code> for
+incompatible history/resource settings.</p>
+</section>
+<section id="partitions-and-other-policies">
+<h2>Partitions and other policies<a class="headerlink" href="#partitions-and-other-policies" title="Permalink to this heading">¶</a></h2>
+<p>Partitions apply to native publishers/subscribers:</p>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kd">var</span><span class="w"> </span><span class="n">partition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">policies</span><span class="p">.</span><span class="na">Partition</span><span class="p">().</span><span class="na">withName</span><span class="p">(</span><span class="n">java</span><span class="p">.</span><span class="na">util</span><span class="p">.</span><span class="na">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">&quot;telemetry&quot;</span><span class="p">));</span>
+<span class="kd">var</span><span class="w"> </span><span class="n">qos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">participant</span><span class="p">.</span><span class="na">getDefaultPublisherQos</span><span class="p">().</span><span class="na">withPolicy</span><span class="p">(</span><span class="n">partition</span><span class="p">);</span>
+<span class="kd">var</span><span class="w"> </span><span class="n">publisher</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">participant</span><span class="p">.</span><span class="na">createPublisher</span><span class="p">(</span><span class="n">qos</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Publishers and subscribers must have compatible partitions to match. Empty/default
+partition names represent the default partition. The policy stores an immutable
+copy of its names.</p>
+<p>The provider forwards deadline, lifespan, liveliness/lease duration,
+shared/exclusive ownership, ownership strength, time-based filtering and writer
+unregistration lifecycle settings to the C core. Use <code class="docutils literal notranslate"><span class="pre">assertLiveliness()</span></code> where
+required by the selected liveliness kind. Listener callbacks and status getters
+report deadline and liveliness changes, including recovery after a lost lease.</p>
+</section>
+<section id="destination-order-discovery-data-and-other-policies">
+<h2>Destination order, discovery data and other policies<a class="headerlink" href="#destination-order-discovery-data-and-other-policies" title="Permalink to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">DestinationOrder</span></code> selects reception or source timestamp ordering. With source
+ordering, an update older than the latest update of the same instance is rejected.
+<code class="docutils literal notranslate"><span class="pre">UserData</span></code> applies to participants/readers/writers; <code class="docutils literal notranslate"><span class="pre">GroupData</span></code> applies to
+publishers/subscribers, and <code class="docutils literal notranslate"><span class="pre">TopicData</span></code> applies to topics. Byte-data policies copy
+the selected input slice and return a new array from every getter, so neither
+caller-owned input nor returned arrays can mutate a policy:</p>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kd">var</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">policies</span><span class="p">.</span><span class="na">UserData</span><span class="p">().</span><span class="na">withValue</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="kt">byte</span><span class="o">[]</span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">byte</span><span class="p">)</span><span class="w"> </span><span class="mi">255</span><span class="p">},</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">);</span>
+<span class="kd">var</span><span class="w"> </span><span class="n">qos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">publisher</span><span class="p">.</span><span class="na">getDefaultDataWriterQos</span><span class="p">().</span><span class="na">withPolicies</span><span class="p">(</span>
+<span class="w">    </span><span class="n">user</span><span class="p">,</span><span class="w"> </span><span class="n">policies</span><span class="p">.</span><span class="na">DestinationOrder</span><span class="p">().</span><span class="na">withSourceTimestamp</span><span class="p">(),</span>
+<span class="w">    </span><span class="n">policies</span><span class="p">.</span><span class="na">LatencyBudget</span><span class="p">().</span><span class="na">withDuration</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">java</span><span class="p">.</span><span class="na">util</span><span class="p">.</span><span class="na">concurrent</span><span class="p">.</span><span class="na">TimeUnit</span><span class="p">.</span><span class="na">MILLISECONDS</span><span class="p">),</span>
+<span class="w">    </span><span class="n">policies</span><span class="p">.</span><span class="na">TransportPriority</span><span class="p">().</span><span class="na">withValue</span><span class="p">(</span><span class="mi">7</span><span class="p">));</span>
+</pre></div>
+</div>
+<p>The normative <code class="docutils literal notranslate"><span class="pre">PolicyFactory</span></code> does not define <code class="docutils literal notranslate"><span class="pre">TopicData()</span></code> or
+<code class="docutils literal notranslate"><span class="pre">Presentation()</span></code> factory methods. Obtain their initial values from
+<code class="docutils literal notranslate"><span class="pre">participant.getDefaultTopicQos().getTopicData()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">participant.getDefaultPublisherQos().getPresentation()</span></code>. Presentation scope
+values are forwarded; coherent/ordered-access profiles are rejected.
+Latency budget is an advertised requested/offered hint; transport priority is
+forwarded to Cyclone and its transport, without a guarantee of OS/network priority.</p>
+</section>
+<section id="type-consistency-and-representation">
+<h2>Type consistency and representation<a class="headerlink" href="#type-consistency-and-representation" title="Permalink to this heading">¶</a></h2>
+<p>The unmodified OMG Java API predates the modern two-kind XTypes policy.
+<code class="docutils literal notranslate"><span class="pre">withExactTypeTypeConsistency()</span></code> maps to <code class="docutils literal notranslate"><span class="pre">DISALLOW_TYPE_COERCION</span></code>;
+<code class="docutils literal notranslate"><span class="pre">withAssignableTypeConsistency()</span></code> maps to <code class="docutils literal notranslate"><span class="pre">ALLOW_TYPE_COERCION</span></code>. Validation
+requires type metadata. The default assignable mode checks member names, permits bounds to
+differ and allows widening. Cyclone-specific type-consistency options below can
+override those defaults. The integration tests verify a newer appendable
+writer schema matching an older reader in assignable mode, while the exact-type
+reader rejects it and reports <code class="docutils literal notranslate"><span class="pre">TypeConsistencyEnforcement</span></code> in its status.
+The old <code class="docutils literal notranslate"><span class="pre">EXACT_NAME</span></code> and <code class="docutils literal notranslate"><span class="pre">DECLARED</span></code> kinds have no faithful core equivalent
+and are rejected when applied, rather than being silently treated as assignable.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Representation()</span></code> defaults to XCDR2 (ID <code class="docutils literal notranslate"><span class="pre">2</span></code>). XCDR1 uses ID <code class="docutils literal notranslate"><span class="pre">0</span></code>. The
+original OMG API’s <code class="docutils literal notranslate"><span class="pre">Id</span></code> class has no XCDR2 constant, so specify numeric IDs:</p>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kd">var</span><span class="w"> </span><span class="n">xcdr1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">policyFactory</span><span class="p">.</span><span class="na">Representation</span><span class="p">().</span><span class="na">withValue</span><span class="p">((</span><span class="kt">short</span><span class="p">)</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="kd">var</span><span class="w"> </span><span class="n">either</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">policyFactory</span><span class="p">.</span><span class="na">Representation</span><span class="p">().</span><span class="na">withValue</span><span class="p">((</span><span class="kt">short</span><span class="p">)</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">short</span><span class="p">)</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="kd">var</span><span class="w"> </span><span class="n">writerQos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">publisher</span><span class="p">.</span><span class="na">getDefaultDataWriterQos</span><span class="p">().</span><span class="na">withPolicy</span><span class="p">(</span><span class="n">xcdr1</span><span class="p">);</span>
+<span class="kd">var</span><span class="w"> </span><span class="n">readerQos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">subscriber</span><span class="p">.</span><span class="na">getDefaultDataReaderQos</span><span class="p">().</span><span class="na">withPolicy</span><span class="p">(</span><span class="n">either</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>A writer selects exactly one representation; a reader may accept both. Other
+representation IDs are rejected. Schema restrictions are described in
+<a class="reference internal" href="idl.html"><span class="doc">Richer IDL schemas</span></a>.
+<code class="docutils literal notranslate"><span class="pre">EntityFactory</span></code> exposes the standard auto-enable setting; disabling entity
+creation is rejected because disabled entities are not supported by the core.</p>
+</section>
+<section id="reader-lifecycle">
+<h2>Reader lifecycle<a class="headerlink" href="#reader-lifecycle" title="Permalink to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">ReaderDataLifecycle</span></code> exposes both standard auto-purge delays, defaulting to
+infinity, and forwards the infinite configuration to the core. The pinned core
+stores finite values but its default reader cache does not implement the purge
+timers. Applying finite delays therefore raises <code class="docutils literal notranslate"><span class="pre">UnsupportedOperationException</span></code>.
+The previous QoS stays intact. This is a core restriction, not a claim that finite
+purging works. Ordinary disposed/no-writer state notifications remain available.</p>
+<p><code class="docutils literal notranslate"><span class="pre">copyFromTopicQos</span></code> copies supported policies common to the topic and target
+endpoint. Explicit endpoint QoS remains under application control. Topic QoS and
+participant/container endpoint defaults support the implemented policies.</p>
+</section>
+<section id="updates">
+<h2>Updates<a class="headerlink" href="#updates" title="Permalink to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">entity.setQos(newQos)</span></code> calls the native update operation. The Java view changes
+only after native success. The core can reject immutable changes with
+<code class="docutils literal notranslate"><span class="pre">ImmutablePolicyException</span></code> and unsupported updates with
+<code class="docutils literal notranslate"><span class="pre">UnsupportedOperationException</span></code>. In the pinned baseline, changing an enabled
+publisher’s partition, or changing deadline/latency-budget matching contracts,
+is unsupported; create the entity with those policies instead. Unsupported update
+errors identify the changed policies. The provider does not silently recreate enabled entities.</p>
+<p>The unmodified pinned core advertises enabled-reader time-based filter updates
+without applying the new interval to its default cache. The provider therefore
+rejects changes to this policy after reader creation. Configure the interval when
+creating the reader, or close and recreate it. An unchanged interval is accepted.
+Ownership strength, user/group/topic data, transport priority and other
+core-supported mutable policies continue to use the native update path.</p>
+<p>The integration suite tests transient-local late joining, resource/history
+consistency, partitions, source/reception order, time-based filtering and live
+updates, exclusive ownership and strength transfer, per-instance deadline misses,
+liveliness loss/recovery, and exact/assignable schema matching. An independent C
+participant verifies binary user/group/topic discovery data and enabled-entity
+metadata updates. Rejected updates leave Java QoS unchanged. These tests do not
+establish every DDS profile or all policy combinations.</p>
+</section>
+<section id="cyclone-extension-policies">
+<h2>Cyclone extension policies<a class="headerlink" href="#cyclone-extension-policies" title="Permalink to this heading">¶</a></h2>
+<p>The normative OMG API stays unchanged. Additional policies are defined in
+<code class="docutils literal notranslate"><span class="pre">org.eclipse.cyclonedds.core.policy</span></code> and created with
+<code class="docutils literal notranslate"><span class="pre">org.eclipse.cyclonedds.omg.CyclonePolicyFactory</span></code>. They use the same immutable
+<code class="docutils literal notranslate"><span class="pre">withPolicy</span></code> / <code class="docutils literal notranslate"><span class="pre">withPolicies</span></code> operations as standard policies:</p>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kd">var</span><span class="w"> </span><span class="n">cyclone</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">org</span><span class="p">.</span><span class="na">eclipse</span><span class="p">.</span><span class="na">cyclonedds</span><span class="p">.</span><span class="na">omg</span><span class="p">.</span><span class="na">CyclonePolicyFactory</span><span class="p">.</span><span class="na">getPolicyFactory</span><span class="p">(</span><span class="n">environment</span><span class="p">);</span>
+<span class="kd">var</span><span class="w"> </span><span class="n">participantQos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">factory</span><span class="p">.</span><span class="na">getDefaultParticipantQos</span><span class="p">().</span><span class="na">withPolicies</span><span class="p">(</span>
+<span class="w">    </span><span class="n">cyclone</span><span class="p">.</span><span class="na">EntityName</span><span class="p">().</span><span class="na">withName</span><span class="p">(</span><span class="s">&quot;vehicle gateway&quot;</span><span class="p">),</span>
+<span class="w">    </span><span class="n">cyclone</span><span class="p">.</span><span class="na">Property</span><span class="p">().</span><span class="na">withValue</span><span class="p">(</span><span class="s">&quot;application&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;telemetry&quot;</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">),</span>
+<span class="w">    </span><span class="n">cyclone</span><span class="p">.</span><span class="na">BinaryProperty</span><span class="p">().</span><span class="na">withValue</span><span class="p">(</span><span class="s">&quot;version&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="kt">byte</span><span class="o">[]</span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">},</span><span class="w"> </span><span class="kc">false</span><span class="p">));</span>
+<span class="kd">var</span><span class="w"> </span><span class="n">participant</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">factory</span><span class="p">.</span><span class="na">createParticipant</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">participantQos</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Property</span></code> and <code class="docutils literal notranslate"><span class="pre">BinaryProperty</span></code> contain immutable maps of names to values
+and their <code class="docutils literal notranslate"><span class="pre">propagate</span></code> flags. Calling <code class="docutils literal notranslate"><span class="pre">withValue</span></code> adds or replaces a named
+entry; <code class="docutils literal notranslate"><span class="pre">without</span></code> returns a new policy without it. Binary input/output is copied.
+Names and string values support UTF-8, including supplementary characters; NUL
+and malformed surrogate sequences are rejected. <code class="docutils literal notranslate"><span class="pre">propagate=false</span></code> keeps the
+property local. Properties apply to participants, readers and writers, matching
+the native core’s supported entity scopes. They are distinct from <code class="docutils literal notranslate"><span class="pre">UserData</span></code>.
+The pinned core treats properties and entity names as immutable after creation.</p>
+<p><code class="docutils literal notranslate"><span class="pre">EntityName</span></code> applies to participants, topics, publishers, subscribers, readers
+and writers. <code class="docutils literal notranslate"><span class="pre">IgnoreLocal</span></code> applies to participants, publishers, subscribers,
+readers and writers; its kinds are <code class="docutils literal notranslate"><span class="pre">NOTHING</span></code>, <code class="docutils literal notranslate"><span class="pre">PARTICIPANT</span></code> and <code class="docutils literal notranslate"><span class="pre">PROCESS</span></code>.
+For example, a writer configured with
+<code class="docutils literal notranslate"><span class="pre">cyclone.IgnoreLocal().withKind(IgnoreLocal.Kind.PARTICIPANT)</span></code> does not match
+readers from the same participant, but can match a remote C or Java participant.</p>
+<p><code class="docutils literal notranslate"><span class="pre">WriterBatching</span></code> applies to writers:</p>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kd">var</span><span class="w"> </span><span class="n">qos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">publisher</span><span class="p">.</span><span class="na">getDefaultDataWriterQos</span><span class="p">().</span><span class="na">withPolicy</span><span class="p">(</span>
+<span class="w">    </span><span class="n">cyclone</span><span class="p">.</span><span class="na">WriterBatching</span><span class="p">().</span><span class="na">withEnabled</span><span class="p">(</span><span class="kc">true</span><span class="p">));</span>
+<span class="kd">var</span><span class="w"> </span><span class="n">writer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">publisher</span><span class="p">.</span><span class="na">createDataWriter</span><span class="p">(</span><span class="n">topic</span><span class="p">,</span><span class="w"> </span><span class="n">qos</span><span class="p">);</span>
+<span class="n">writer</span><span class="p">.</span><span class="na">write</span><span class="p">(</span><span class="n">sample</span><span class="p">);</span>
+<span class="n">org</span><span class="p">.</span><span class="na">eclipse</span><span class="p">.</span><span class="na">cyclonedds</span><span class="p">.</span><span class="na">omg</span><span class="p">.</span><span class="na">CycloneEntities</span><span class="p">.</span><span class="na">flush</span><span class="p">(</span><span class="n">writer</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>The flush operation forwards to <code class="docutils literal notranslate"><span class="pre">dds_write_flush</span></code> to send buffered RTPS
+messages. Batching can improve throughput at the cost of latency.</p>
+<p><code class="docutils literal notranslate"><span class="pre">PsmxInstances</span></code> applies to readers and writers. <code class="docutils literal notranslate"><span class="pre">withNames(List.of())</span></code>
+explicitly disables PSMX on an endpoint. A nonempty list selects already
+configured native plugin instances. Unknown instance names are rejected by the
+core when using this PSMX-capable type support. The byte-oriented type support accepts serialized PSMX data and keys and copies
+them into validated CDR buffers. Raw C-layout PSMX samples are rejected. This
+policy does not install a plugin or provide Java sample loans.</p>
+<p>To inspect the effective native policy, use
+<code class="docutils literal notranslate"><span class="pre">CycloneEntities.getNativePolicy(entity,</span> <span class="pre">Property.class)</span></code> (or
+<code class="docutils literal notranslate"><span class="pre">getNativeQos(entity)</span></code> for the complete view). An absent policy is returned as
+<code class="docutils literal notranslate"><span class="pre">null</span></code>. For built-in or matched-endpoint discovery snapshots, use
+<code class="docutils literal notranslate"><span class="pre">CyclonePolicyFactory.getDiscoveredPolicy(data,</span> <span class="pre">Property.class)</span></code> or
+<code class="docutils literal notranslate"><span class="pre">EntityName.class</span></code>; these helpers also work on cloned snapshots.</p>
+</section>
+<section id="modern-type-consistency-and-representation-matching">
+<h2>Modern type consistency and representation matching<a class="headerlink" href="#modern-type-consistency-and-representation-matching" title="Permalink to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">cyclone.TypeConsistency()</span></code> extends the standard policy with immutable
+<code class="docutils literal notranslate"><span class="pre">withIgnoreSequenceBounds</span></code>, <code class="docutils literal notranslate"><span class="pre">withIgnoreStringBounds</span></code>, <code class="docutils literal notranslate"><span class="pre">withIgnoreMemberNames</span></code>,
+<code class="docutils literal notranslate"><span class="pre">withPreventTypeWidening</span></code> and <code class="docutils literal notranslate"><span class="pre">withForceTypeValidation</span></code> options. All five
+flags are forwarded and retained in native/discovery snapshots. The defaults
+remain true, true, false, false and true respectively.</p>
+<p><code class="docutils literal notranslate"><span class="pre">DataRepresentation.compareTo</span></code> provides a deterministic lexicographic ordering
+of the representation-ID lists. Disjoint sets have no DDS request/offer ordering:
+<code class="docutils literal notranslate"><span class="pre">requestedOfferedContract().compareTo(...)</span></code> rejects that case instead of
+reporting incompatible XCDR1-only and XCDR2-only policies as equal. For directional
+writer/reader compatibility, use
+<code class="docutils literal notranslate"><span class="pre">CyclonePolicyFactory.isRepresentationCompatible(writerPolicy,</span> <span class="pre">readerPolicy)</span></code>.
+The offered writer policy must select exactly one representation.</p>
+</section>
+<section id="xml-qos-profiles">
+<h2>XML QoS profiles<a class="headerlink" href="#xml-qos-profiles" title="Permalink to this heading">¶</a></h2>
+<p>The standard <code class="docutils literal notranslate"><span class="pre">QosProvider</span></code> now uses Cyclone’s native XML profile parser. It
+accepts inline XML, a local file path or a <code class="docutils literal notranslate"><span class="pre">file:</span></code> URI, including UTF-8 paths.
+File contents are read when the provider is constructed; returned QoS views own
+copied policy values. Select profiles and optional named entity QoS as follows:</p>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kd">var</span><span class="w"> </span><span class="n">profiles</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">org</span><span class="p">.</span><span class="na">omg</span><span class="p">.</span><span class="na">dds</span><span class="p">.</span><span class="na">core</span><span class="p">.</span><span class="na">QosProvider</span><span class="p">.</span><span class="na">newQosProvider</span><span class="p">(</span>
+<span class="w">    </span><span class="s">&quot;profiles.xml&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;MyLibrary::MyProfile&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">environment</span><span class="p">);</span>
+<span class="kd">var</span><span class="w"> </span><span class="n">writerQos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">profiles</span><span class="p">.</span><span class="na">getDataWriterQos</span><span class="p">(</span><span class="s">&quot;ReliableWriter&quot;</span><span class="p">);</span>
+<span class="kd">var</span><span class="w"> </span><span class="n">participantQos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">profiles</span><span class="p">.</span><span class="na">getDomainParticipantQos</span><span class="p">();</span>
+</pre></div>
+</div>
+<p>An ID containing <code class="docutils literal notranslate"><span class="pre">::</span></code> selects a fully qualified key instead of appending the
+ID to the provider’s default library/profile. The native parser resolves profile
+inheritance. Participant, topic, publisher, subscriber, reader and writer QoS are
+supported. Factory QoS has no native profile entity kind and is rejected.
+The core must be built with <code class="docutils literal notranslate"><span class="pre">DDS_HAS_QOS_PROVIDER</span></code>. Unsupported core features
+in a loaded profile remain subject to the same validation when applied to an
+entity; loading a profile does not emulate disabled entities, coherent access,
+finite auto-purge timers or XML data serialization.</p>
+<p><code class="docutils literal notranslate"><span class="pre">qos-extensions</span></code> verifies native values and independent C discovery, including
+private/public properties, binary values, UTF-8 names, wildcard partitions,
+IgnoreLocal matching, batching/flush and PSMX selection validation. <code class="docutils literal notranslate"><span class="pre">qos-xml</span></code>
+checks all six native entity kinds, inheritance, named profiles, file/URI loading,
+errors and an actual Java exchange using profile-derived QoS.</p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+    
+        <div id="show_right_sidebar">
+            <p><a class="toggle_right_sidebar" href="#"><span class="icon"><</span><span>Page contents<span></a></p>
+        </div>
+
+        <div id="right_sidebar">
+            <p><a class="toggle_right_sidebar" href="#"><span class="icon">></span><span>Page contents:<span></a></p>
+            <div class="page_toc">
+                <ul>
+<li><a class="reference internal" href="#">QoS policies</a><ul>
+<li><a class="reference internal" href="#transient-local-history">Transient-local history</a></li>
+<li><a class="reference internal" href="#partitions-and-other-policies">Partitions and other policies</a></li>
+<li><a class="reference internal" href="#destination-order-discovery-data-and-other-policies">Destination order, discovery data and other policies</a></li>
+<li><a class="reference internal" href="#type-consistency-and-representation">Type consistency and representation</a></li>
+<li><a class="reference internal" href="#reader-lifecycle">Reader lifecycle</a></li>
+<li><a class="reference internal" href="#updates">Updates</a></li>
+<li><a class="reference internal" href="#cyclone-extension-policies">Cyclone extension policies</a></li>
+<li><a class="reference internal" href="#modern-type-consistency-and-representation-matching">Modern type consistency and representation matching</a></li>
+<li><a class="reference internal" href="#xml-qos-profiles">XML QoS profiles</a></li>
+</ul>
+</li>
+</ul>
+
+            </div>
+        </div>
+    
+
+      <div class="clearer"></div>
+    </div>
+    <div class="button_nav_wrapper">
+        <div class="button_nav">
+            <div class="left">
+                
+                <a href="waitset.html">
+                    <span class="icon"><</span><span>Waitsets and conditions</span></a>
+                
+            </div>
+
+            <div class="right">
+                
+                    <a href="operations.html"><span>Everyday DDS operations</span><span class="icon">></span></a>
+                
+            </div>
+        </div>
+    </div>
+
+
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2026, Cyclone DDS Java contributors.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 6.0.0.
+    </div>
+
+<p id="theme_credit">Styled using the <a href="https://github.com/piccolo-orm/piccolo_theme">Piccolo Theme</a></p>
+  </body>
+</html>

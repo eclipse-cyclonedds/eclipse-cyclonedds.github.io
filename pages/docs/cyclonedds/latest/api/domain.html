@@ -6,7 +6,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
 
-    <title>Domains &#8212; Eclipse Cyclone DDS, 11.0.1</title>
+    <title>Domains &#8212; Eclipse Cyclone DDS, 11.1.0</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
     <link rel="stylesheet" type="text/css" href="../_static/basic_mod.css?v=0.7.0-1" />
     <link rel="stylesheet" type="text/css" href="../_static/css/helpers.css" />
@@ -29,7 +29,7 @@
         <p id="toggle_sidebar">
             <a href="#" title="Toggle sidebar">|||</a>
         </p>
-        <h1><a href="../index.html" title="Go to homepage">Eclipse Cyclone DDS, 11.0.1</a></h1>
+        <h1><a href="../index.html" title="Go to homepage">Eclipse Cyclone DDS, 11.1.0</a></h1>
 
         <a id="mode_toggle" href="#" @click.prevent="handleClick" :title="mode">
     <template v-if="mode == 'light'">
@@ -187,22 +187,25 @@
 <dt class="sig sig-object c" id="c.dds_create_domain">
 <span class="target" id="group__domain_1gabc7a1e23506902ebf55c9011779d5510"></span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_create_domain</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#c.dds_domainid_t" title="dds_domainid_t"><span class="n"><span class="pre">dds_domainid_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">domain</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">config</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_create_domain" title="Permalink to this definition">¶</a><br /></dt>
 <dd><p>Creates a domain with a given configuration</p>
-<p>To explicitly create a domain based on a configuration passed as a string. A domain created in this manner must be explicitly deleted by calling <a class="reference internal" href="entity.html#group__entity_1ga66f5c1f258af4ec55cd8624ef04dfebf"><span class="std std-ref">dds_delete</span></a> on the domain (or on DDS_CYCLONEDDS_HANDLE); it is not deleted automatically merely because it has no participants. </p>
+<p>Creates an explicit domain. Its lifetime ends when <a class="reference internal" href="entity.html#group__entity_1ga66f5c1f258af4ec55cd8624ef04dfebf"><span class="std std-ref">dds_delete</span></a> is called on the domain or on DDS_CYCLONEDDS_HANDLE. </p>
 <p>It will not be created if a domain with the given domain id already exists. The existing domain could have been created implicitly by <a class="reference internal" href="#group__domain__participant_1gacfc6838d5a6081c7de2371a61479c254"><span class="std std-ref">dds_create_participant</span></a>, or explicitly by a previous call to this function or <a class="reference internal" href="#group__domain_1ga9d331f2cc40cd4a4287efe274046a5c1"><span class="std std-ref">dds_create_domain_with_rawconfig</span></a>.</p>
-<p>The domain configuration is constructed by amending the default configuration with the Domain configuration (fragments) for which the domain id is specifed as “any” and those for which the domain id matches the specified domain id in the order in which they are encountered in the configuration.</p>
+<p>The domain configuration is constructed by amending the default configuration with the Domain configuration (fragments) for which the domain id is specified as “any” and those for which the domain id matches the specified domain id in the order in which they are encountered in the configuration.</p>
 <p>Using NULL or “” as config will create a domain with default settings.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>domain</strong> – <strong>[in]</strong> The domain to be created. DDS_DEFAULT_DOMAIN is not allowed. </p></li>
+<li><p><strong>domain</strong> – <strong>[in]</strong> The domain to be created. DDS_DOMAIN_DEFAULT is not allowed. </p></li>
 <li><p><strong>config</strong> – <strong>[in]</strong> A configuration string containing file names and/or XML fragments representing the configuration.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return values<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – Illegal value for domain id or the configfile parameter is NULL. </p></li>
+<li><p><strong>&gt;0</strong> – The domain handle. </p></li>
+<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – The domain ID is DDS_DOMAIN_DEFAULT. </p></li>
 <li><p><strong>DDS_RETCODE_PRECONDITION_NOT_MET</strong> – The domain already existed and cannot be created again. </p></li>
-<li><p><strong>DDS_RETCODE_ERROR</strong> – An internal error has occurred. </p></li>
+<li><p><strong>DDS_RETCODE_ERROR</strong> – The domain configuration could not be applied or domain initialization failed. </p></li>
+<li><p><strong>DDS_RETCODE_OUT_OF_RESOURCES</strong> – A required domain resource or entity handle could not be allocated. </p></li>
+<li><p><strong>DDS_RETCODE_UNSUPPORTED</strong> – The configuration requests more PSMX instances than the implementation supports. </p></li>
 </ul>
 </dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -214,22 +217,30 @@
 <dl class="c function">
 <dt class="sig sig-object c" id="c.dds_create_domain_with_rawconfig">
 <span class="target" id="group__domain_1ga9d331f2cc40cd4a4287efe274046a5c1"></span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_create_domain_with_rawconfig</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#c.dds_domainid_t" title="dds_domainid_t"><span class="n"><span class="pre">dds_domainid_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">domain</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">ddsi_config</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">config</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_create_domain_with_rawconfig" title="Permalink to this definition">¶</a><br /></dt>
-<dd><p>Creates a domain with a given configuration, specified as an initializer (unstable interface)</p>
-<p>To explicitly create a domain based on a configuration passed as a raw initializer rather than as an XML string. This allows bypassing the XML parsing, but tightly couples the initializing to implementation. See dds/ddsi/ddsi_config.h:ddsi_config_init_default for a way to initialize the default configuration. A domain created in this manner must be explicitly deleted by calling <a class="reference internal" href="entity.html#group__entity_1ga66f5c1f258af4ec55cd8624ef04dfebf"><span class="std std-ref">dds_delete</span></a> on the domain (or on DDS_CYCLONEDDS_HANDLE); it is not deleted automatically merely because it has no participants. </p>
+<dd><p>Creates a domain with a given configuration, specified as an initializer. </p>
+<p>
+Creates an explicit domain from a configuration structure. ddsi_config_init_default() in dds/ddsi/ddsi_config.h initializes that structure with the defaults. The domain’s lifetime ends when <a class="reference internal" href="entity.html#group__entity_1ga66f5c1f258af4ec55cd8624ef04dfebf"><span class="std std-ref">dds_delete</span></a> is called on the domain or on DDS_CYCLONEDDS_HANDLE.<dl class="simple">
+<dt><strong>API stability</strong></dt><dd><p>Unstable. This interface may change between releases.</p>
+</dd>
+</dl>
+</p>
 <p>It will not be created if a domain with the given domain id already exists. The existing domain could have been created implicitly by <a class="reference internal" href="#group__domain__participant_1gacfc6838d5a6081c7de2371a61479c254"><span class="std std-ref">dds_create_participant</span></a>, or explicitly by a previous call to this function or <a class="reference internal" href="#group__domain_1gabc7a1e23506902ebf55c9011779d5510"><span class="std std-ref">dds_create_domain</span></a>.</p>
-<p>Please be aware that the given domain_id always takes precedence over the configuration.</p>
+<p>The supplied domain ID takes precedence over the ID in the configuration.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>domain</strong> – <strong>[in]</strong> The domain to be created. DDS_DEFAULT_DOMAIN is not allowed. </p></li>
+<li><p><strong>domain</strong> – <strong>[in]</strong> The domain to be created. DDS_DOMAIN_DEFAULT is not allowed. </p></li>
 <li><p><strong>config</strong> – <strong>[in]</strong> A configuration initializer. The lifetime of any pointers in config must be at least that of the lifetime of the domain.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return values<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – Illegal value for domain id or the config parameter is NULL. </p></li>
+<li><p><strong>&gt;0</strong> – The domain handle. </p></li>
+<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – The domain ID is DDS_DOMAIN_DEFAULT or <code class="docutils literal notranslate"><span class="pre">config</span></code> is NULL. </p></li>
 <li><p><strong>DDS_RETCODE_PRECONDITION_NOT_MET</strong> – The domain already existed and cannot be created again. </p></li>
-<li><p><strong>DDS_RETCODE_ERROR</strong> – An internal error has occurred. </p></li>
+<li><p><strong>DDS_RETCODE_ERROR</strong> – The domain configuration could not be applied or domain initialization failed. </p></li>
+<li><p><strong>DDS_RETCODE_OUT_OF_RESOURCES</strong> – A required domain resource or entity handle could not be allocated. </p></li>
+<li><p><strong>DDS_RETCODE_UNSUPPORTED</strong> – The configuration requests more PSMX instances than the implementation supports. </p></li>
 </ul>
 </dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -242,25 +253,25 @@
 <dt class="sig sig-object c" id="c.dds_lookup_participant">
 <span class="target" id="group__domain_1ga7bc1df71f682a4b3e843e6ee906a9c8d"></span><span class="n"><span class="pre">dds_return_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_lookup_participant</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.dds_domainid_t" title="dds_domainid_t"><span class="n"><span class="pre">dds_domainid_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">domain_id</span></span>, <a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">participants</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n"><span class="pre">size</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_lookup_participant" title="Permalink to this definition">¶</a><br /></dt>
 <dd><p>Get participants of a domain.</p>
-<p>This operation acquires the participants created on a domain and returns the number of found participants. </p>
-<p>This function takes a domain id with the size of pre-allocated participant’s list in and will return the number of found participants. It is possible that the given size of the list is not the same as the number of found participants. If less participants are found, then the last few entries in an array stay untouched. If more participants are found and the array is too small, then the participants returned are undefined.</p>
+<p>Returns the total number of local participants in the given domain, including those that do not fit in the supplied array. </p>
+<p>If more participants are found than fit in the supplied array, the call fills it with the handles of <code class="docutils literal notranslate"><span class="pre">size</span></code> arbitrarily selected participants. If none are found and an array is supplied, its first element is set to zero. All other unused elements retain their previous values. On error, all array elements retain their previous values.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>domain_id</strong> – <strong>[in]</strong> The domain id. </p></li>
-<li><p><strong>participants</strong> – <strong>[out]</strong> The participant for domain. </p></li>
+<li><p><strong>domain_id</strong> – <strong>[in]</strong> The actual domain ID. An unknown ID or DDS_DOMAIN_DEFAULT yields an empty result. </p></li>
+<li><p><strong>participants</strong> – <strong>[out]</strong> Array that receives participant handles, or NULL to obtain the count. </p></li>
 <li><p><strong>size</strong> – <strong>[in]</strong> Size of the pre-allocated participant’s list.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return values<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><strong>&gt;0</strong> – Number of participants found. </p></li>
+<li><p><strong>&gt;=0</strong> – Number of participants found. </p></li>
 <li><p><strong>DDS_RETCODE_ERROR</strong> – An internal error has occurred. </p></li>
-<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – The participant parameter is NULL, while a size is provided. </p></li>
+<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – The array is NULL with a nonzero size, or the array is non-NULL with a size of zero or at least INT32_MAX. </p></li>
 </ul>
 </dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Number of participants found or and error code.</p>
+<dd class="field-odd"><p>Number of participants found or a negative error code.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -280,9 +291,9 @@
 <span class="target" id="group__domain__participant_1gacfc6838d5a6081c7de2371a61479c254"></span><a class="reference internal" href="entity.html#c.dds_entity_t" title="dds_entity_t"><span class="n"><span class="pre">dds_entity_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dds_create_participant</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#c.dds_domainid_t" title="dds_domainid_t"><span class="n"><span class="pre">dds_domainid_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">domain</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="qos.html#c.dds_qos_t" title="dds_qos_t"><span class="n"><span class="pre">dds_qos_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">qos</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="listener.html#c.dds_listener_t" title="dds_listener_t"><span class="n"><span class="pre">dds_listener_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">listener</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.dds_create_participant" title="Permalink to this definition">¶</a><br /></dt>
 <dd><p>Creates a new instance of a DDS participant in a domain</p>
 <p>This function creates a new participant in the specified domain id, implicitly creating a domain entity if one doesn’t exist for the specified domain id. The domain entity can exist as a consequence of the existence of another participant in it, or because it was explicitly created using <a class="reference internal" href="#group__domain_1gabc7a1e23506902ebf55c9011779d5510"><span class="std std-ref">dds_create_domain</span></a> or <a class="reference internal" href="#group__domain_1ga9d331f2cc40cd4a4287efe274046a5c1"><span class="std std-ref">dds_create_domain_with_rawconfig</span></a>. If the domain entity has not been created yet, a new domain entity is created using a configuration taken from the CYCLONEDDS_URI environment variable. </p>
-<p>A domain implicitly created by this function is deleted automatically when its last participant is deleted. If the domain was explicitly created, it is not deleted automatically when its last participant is deleted.</p>
+<p>A domain implicitly created by this function is deleted automatically when its last child is deleted. A domain-owned guard condition or waitset can therefore keep an implicit domain alive after its last participant is deleted. An explicitly created domain remains until it or the library entity is deleted.</p>
 <p>The domain id may be specified as DDS_DOMAIN_DEFAULT, in which case the behaviour depends on whether some domain entity already exists or not. If there is at least one, the one with the lowest id will be used. If there are none, one is created with the domain id taken from the first domain id specified in the configuration file (i.e., with a Domain element with the id attribute not “any”), and if no domain id is specified in the configuration file, domain id 0 is used.</p>
-<p>The domain configuration is constructed by amending the default configuration with the Domain configuration (fragments) for which the domain id is specifed as “any” and those for which the domain id matches the specified domain id (not DDS_DOMAIN_DEFAULT) in the order in which they are encountered in the configuration.</p>
+<p>The domain configuration is constructed by amending the default configuration with the Domain configuration (fragments) for which the domain id is specified as “any” and those for which the domain id matches the specified domain id (not DDS_DOMAIN_DEFAULT) in the order in which they are encountered in the configuration.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -294,10 +305,10 @@
 <dt class="field-even">Return values<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
 <li><p><strong>&gt;0</strong> – A valid participant handle. </p></li>
-<li><p><strong>DDS_RETCODE_NOT_ALLOWED_BY_SECURITY</strong> – An invalid DDS Security configuration was specified (whether that be missing or incorrect entries, expired certificates, or anything else related to the security settings and implementation). </p></li>
-<li><p><strong>DDS_RETCODE_PRECONDITION_NOT_MET</strong> – Some security properties specified in the QoS, but the Cyclone build does not include support for DDS Security. </p></li>
-<li><p><strong>DDS_RETCODE_OUT_OF_RESOURCES</strong> – Some resource limit (maximum participants, memory, handles, &amp;c.) prevented creation of the participant. </p></li>
-<li><p><strong>DDS_RETCODE_ERROR</strong> – The “CYCLONEDDS_URI” environment variable lists non-existent or invalid configuration files, or contains invalid embedded configuration items; or an unspecified internal error has occurred. </p></li>
+<li><p><strong>DDS_RETCODE_BAD_PARAMETER</strong> – A participant QoS value is invalid, including a liveliness kind other than DDS_LIVELINESS_AUTOMATIC. </p></li>
+<li><p><strong>DDS_RETCODE_ERROR</strong> – Domain initialization or participant creation failed. This includes invalid configuration, security failures and reaching the configured maximum number of participants. </p></li>
+<li><p><strong>DDS_RETCODE_OUT_OF_RESOURCES</strong> – A required domain resource or entity handle could not be allocated. </p></li>
+<li><p><strong>DDS_RETCODE_UNSUPPORTED</strong> – The new domain requests more PSMX instances than the implementation supports. </p></li>
 </ul>
 </dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>

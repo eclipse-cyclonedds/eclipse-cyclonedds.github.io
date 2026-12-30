@@ -6,7 +6,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
 
-    <title>CMake build configuration &#8212; Eclipse Cyclone DDS, 11.0.1</title>
+    <title>CMake build configuration &#8212; Eclipse Cyclone DDS, 11.1.0</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
     <link rel="stylesheet" type="text/css" href="../_static/basic_mod.css?v=0.7.0-1" />
     <link rel="stylesheet" type="text/css" href="../_static/css/helpers.css" />
@@ -29,7 +29,7 @@
         <p id="toggle_sidebar">
             <a href="#" title="Toggle sidebar">|||</a>
         </p>
-        <h1><a href="../index.html" title="Go to homepage">Eclipse Cyclone DDS, 11.0.1</a></h1>
+        <h1><a href="../index.html" title="Go to homepage">Eclipse Cyclone DDS, 11.1.0</a></h1>
 
         <a id="mode_toggle" href="#" @click.prevent="handleClick" :title="mode">
     <template v-if="mode == 'light'">
@@ -178,49 +178,75 @@ of <code class="docutils literal notranslate"><span class="pre">BUILD_TESTING</s
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-DBUILD_IDLC=NO</span></code></p></td>
 <td><p>Disable building the IDL compiler (affects building examples, tests and <code class="docutils literal notranslate"><span class="pre">ddsperf</span></code>)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-DBUILD_DDSPERF=NO</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-DINSTALL_IDLC=NO</span></code></p></td>
+<td><p>Build the IDL compiler and its libraries without installing them (default is <code class="docutils literal notranslate"><span class="pre">ON</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-DBUILD_DDSPERF=NO</span></code></p></td>
 <td><p>Disable building the <a class="reference internal" href="../installation/installation.html#dsperf-tool"><span class="std std-ref">The ddsperf tool</span></a> (<a href="https://github.com/eclipse-cyclonedds/cyclonedds/tree/master/src/tools/ddsperf" target="_blank">GitHub ddsperf</a>) tool for performance measurement.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-DENABLE_SSL=NO</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-DINSTALL_DDSPERF=NO</span></code></p></td>
+<td><p>Build <code class="docutils literal notranslate"><span class="pre">ddsperf</span></code> without installing it (default is <code class="docutils literal notranslate"><span class="pre">ON</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-DBUILD_DYNTYPELIB=NO</span></code></p></td>
+<td><p>Disable building the dynamic type library and, by default, <code class="docutils literal notranslate"><span class="pre">xmltype</span></code>.
+Building these requires <code class="docutils literal notranslate"><span class="pre">ENABLE_TYPELIB</span></code> (default is <code class="docutils literal notranslate"><span class="pre">ON</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-DINSTALL_DYNTYPELIB=NO</span></code></p></td>
+<td><p>Build the dynamic type library without installing its library, headers or CMake target
+(default is <code class="docutils literal notranslate"><span class="pre">ON</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-DBUILD_XMLTYPE=NO</span></code></p></td>
+<td><p>Disable building the XML type tool. Defaults to <code class="docutils literal notranslate"><span class="pre">BUILD_DYNTYPELIB</span></code> and requires
+both <code class="docutils literal notranslate"><span class="pre">BUILD_DYNTYPELIB</span></code> and <code class="docutils literal notranslate"><span class="pre">ENABLE_TYPELIB</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-DINSTALL_XMLTYPE=ON</span></code></p></td>
+<td><p>Install the XML type tool (default is <code class="docutils literal notranslate"><span class="pre">OFF</span></code>). Requires <code class="docutils literal notranslate"><span class="pre">BUILD_XMLTYPE</span></code> and,
+for shared library builds, <code class="docutils literal notranslate"><span class="pre">INSTALL_DYNTYPELIB</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-DINSTALL_SYSTEM_RUNTIME_LIBRARIES=NO</span></code></p></td>
+<td><p>Disable installing Windows system runtime DLLs, including the Universal CRT
+(default is <code class="docutils literal notranslate"><span class="pre">ON</span></code> on Windows). Cyclone DDS libraries are still installed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-DENABLE_SSL=NO</span></code></p></td>
 <td><p>Do not look for OpenSSL, remove TLS/TCP support and avoid building the plugins that
 implement authentication and encryption (default is <code class="docutils literal notranslate"><span class="pre">AUTO</span></code> to enable them if OpenSSL is found)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-DENABLE_ICEORYX=NO</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-DENABLE_ICEORYX=NO</span></code></p></td>
 <td><p>Do not look for <a href="https://projects.eclipse.org/proposals/eclipse-iceoryx/" target="_blank">Eclipse iceoryx</a> and disable <a class="reference internal" href="../shared_memory/shared_memory.html#shared-memory"><span class="std std-ref">Shared memory exchange</span></a> (default
 is <code class="docutils literal notranslate"><span class="pre">AUTO</span></code> to enable it if iceoryx is found)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-DENABLE_SECURITY=NO</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-DENABLE_SECURITY=NO</span></code></p></td>
 <td><p>Do not build the security interfaces and hooks in the core code, nor the plugins
 (you can enable security without OpenSSL present, you’ll just have to find
 plugins elsewhere in that case)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-DENABLE_LIFESPAN=NO</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-DENABLE_LIFESPAN=NO</span></code></p></td>
 <td><p>Exclude support for finite lifespans QoS</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-DENABLE_DEADLINE_MISSED=NO</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-DENABLE_DEADLINE_MISSED=NO</span></code></p></td>
 <td><p>Exclude support for finite deadline QoS settings</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-DENABLE_TYPELIB=NO</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-DENABLE_TYPELIB=NO</span></code></p></td>
 <td><p>Exclude support for the type library, requires also disabling type and topic discovery using
 <code class="docutils literal notranslate"><span class="pre">-DENABLE_TYPE_DISCOVERY=NO</span></code> and <code class="docutils literal notranslate"><span class="pre">-DENABLE_TOPIC_DISCOVERY=NO</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-DENABLE_TYPE_DISCOVERY=NO</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-DENABLE_TYPE_DISCOVERY=NO</span></code></p></td>
 <td><p>Exclude support for type discovery and checking type compatibility
 (effectively most of XTypes), requires also disabling topic discovery using
 <code class="docutils literal notranslate"><span class="pre">-DENABLE_TOPIC_DISCOVERY=NO</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-DENABLE_TOPIC_DISCOVERY=NO</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-DENABLE_TOPIC_DISCOVERY=NO</span></code></p></td>
 <td><p>Exclude support for topic discovery</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-DENABLE_SOURCE_SPECIFIC_MULTICAST=NO</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-DENABLE_SOURCE_SPECIFIC_MULTICAST=NO</span></code></p></td>
 <td><p>Disable support for source-specific multicast (disabling this and <code class="docutils literal notranslate"><span class="pre">-DENABLE_IPV6=NO</span></code>
 may be needed for QNX builds)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-DENABLE_IPV6=NO</span></code>:</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-DENABLE_IPV6=NO</span></code>:</p></td>
 <td><p>Disable ipv6 support (disabling this and <code class="docutils literal notranslate"><span class="pre">-DENABLE_SOURCE_SPECIFIC_MULTICAST=NO</span></code>
 may be needed for QNX builds)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-DBUILD_IDLC_XTESTS=NO</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-DBUILD_IDLC_XTESTS=NO</span></code></p></td>
 <td><p>Include a set of tests for the IDL compiler that use the C back-end to compile
 an IDL file at (test) runtime, and use the C compiler to build a test
 application for the generated types, that is executed to do the actual testing
@@ -228,6 +254,11 @@ application for the generated types, that is executed to do the actual testing
 </tr>
 </tbody>
 </table>
+<p>Disabling installation leaves the tools available for use within the build tree.
+<code class="docutils literal notranslate"><span class="pre">INSTALL_IDLC</span></code>, <code class="docutils literal notranslate"><span class="pre">INSTALL_DDSPERF</span></code> and <code class="docutils literal notranslate"><span class="pre">INSTALL_DYNTYPELIB</span></code> have no effect when
+building the corresponding tool is disabled. When changing an
+existing build directory, also set <code class="docutils literal notranslate"><span class="pre">BUILD_XMLTYPE=NO</span></code> if it was previously enabled and
+<code class="docutils literal notranslate"><span class="pre">BUILD_DYNTYPELIB</span></code> is being disabled.</p>
 </section>
 
 
