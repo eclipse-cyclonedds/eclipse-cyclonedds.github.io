@@ -1,5 +1,20 @@
 {% set page = content.category %}
-{% set title = "Eclipse Cyclone DDS - FAQ" %}
+{% set title = content.title ~ " - Eclipse Cyclone DDS" %}
+{% if 'summary' in content.meta %}{% set description = content.meta['summary'][0] %}{% elif 'description' in content.meta %}{% set description = content.meta['description'][0] %}{% endif %}
+{% if 'date' in content.meta %}
+{% set og_type = "article" %}
+{% set structured_data = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting" if content.path.startswith("/content/blog/") else "TechArticle",
+  "headline": content.title,
+  "datePublished": content.meta['date'][0],
+  "author": {"@type": "Person", "name": content.meta.get('author', ['Eclipse Cyclone DDS Committers'])[0]},
+  "publisher": {"@type": "Organization", "name": "Eclipse Cyclone DDS", "logo": {"@type": "ImageObject", "url": "https://cyclonedds.io/images/cyclonedds.png"}},
+  "mainEntityOfPage": "https://cyclonedds.io" ~ page_path,
+  "image": "https://cyclonedds.io/images/cyclonedds.png"
+} %}
+{% if description is defined %}{% set _ = structured_data.update({"description": description}) %}{% endif %}
+{% endif %}
 {% extends "_base.html" %}
 
 {# This template is used for python notebook interactive markdown files. #}
