@@ -3,13 +3,38 @@
 <html lang="en">
   <head>
 {% block head %}
-    <title>{% block title %}{{ title }}{% endblock title %}</title>
+{#- SEO: child templates may set `description`, `og_type` and `structured_data` before extending.
+    `page_path` is provided by the builder (builder/web.py) for every rendered page. -#}
+{%- set site_url = "https://cyclonedds.io" -%}
+{%- set meta_description = description | default("Eclipse Cyclone DDS is a high-performance, robust open source implementation of the OMG DDS standard for real-time, data-centric publish/subscribe systems.") -%}
+{%- set canonical_url = site_url ~ page_path | default("/") -%}
+{%- set og_image = site_url ~ "/images/cyclonedds.png" %}
     <meta charset="utf-8" />
-    <meta name="description" content="Eclipse Cyclone DDS, High performant and robust open source OMG DDS implementation" />
-    <meta name="keywords" content="eclipse, cyclone, dds, pub, sub, pubsub, iot, cyclonedds, cdr, omg, idl, middleware, ros" />
+    <title>{% block title %}{{ title }}{% endblock title %}</title>
+    <meta name="description" content="{{ meta_description }}" />
     <meta name="author" content="Eclipse Cyclone DDS Committers" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <link rel="canonical" href="{{ canonical_url }}" />
+    <link rel="icon" href="/favicon.ico" />
+
+    <meta property="og:site_name" content="Eclipse Cyclone DDS" />
+    <meta property="og:type" content="{{ og_type | default('website') }}" />
+    <meta property="og:title" content="{{ title }}" />
+    <meta property="og:description" content="{{ meta_description }}" />
+    <meta property="og:url" content="{{ canonical_url }}" />
+    <meta property="og:image" content="{{ og_image }}" />
+    <meta property="og:image:alt" content="Eclipse Cyclone DDS logo" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@EclipseCyclone" />
+    <meta name="twitter:title" content="{{ title }}" />
+    <meta name="twitter:description" content="{{ meta_description }}" />
+    <meta name="twitter:image" content="{{ og_image }}" />
+{%- block extra_meta %}{% endblock extra_meta %}
+{%- if structured_data is defined %}
+    <script type="application/ld+json">{{ structured_data | tojson }}</script>
+{%- endif %}
 
     <link rel="stylesheet" href="/css/bootstrap-reboot.min.css">
     <link rel="stylesheet" href="/css/bootstrap.min.css">

@@ -2,6 +2,7 @@
 Title:       Cyclone DDS trace files
 Author:      Erik Boasson
 Date:        2022-05-19
+Description: Learn how to read a Cyclone DDS trace file, from the configuration and discovery to the transmission of application data and the reliable protocol.
 Template:    plain_markdown
 ---
 

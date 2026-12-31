@@ -1,24 +1,49 @@
 
 
 
+
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="en">
   <head>
 
 
-    <title>Eclipse Cyclone DDS - FAQ</title>
     <meta charset="utf-8" />
-    <meta name="description" content="Eclipse Cyclone DDS, High performant and robust open source OMG DDS implementation" />
-    <meta name="keywords" content="eclipse, cyclone, dds, pub, sub, pubsub, iot, cyclonedds, cdr, omg, idl, middleware, ros" />
+    <title>Detect Retransmits - Eclipse Cyclone DDS</title>
+    <meta name="description" content="Find DDS retransmissions in Wireshark by filtering for NACKs, and tune the heartbeat interval so that lost messages are recovered faster." />
     <meta name="author" content="Eclipse Cyclone DDS Committers" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <link rel="canonical" href="https://cyclonedds.io/content/guides/detect-retransmits.html" />
+    <link rel="icon" href="/favicon.ico" />
+
+    <meta property="og:site_name" content="Eclipse Cyclone DDS" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Detect Retransmits - Eclipse Cyclone DDS" />
+    <meta property="og:description" content="Find DDS retransmissions in Wireshark by filtering for NACKs, and tune the heartbeat interval so that lost messages are recovered faster." />
+    <meta property="og:url" content="https://cyclonedds.io/content/guides/detect-retransmits.html" />
+    <meta property="og:image" content="https://cyclonedds.io/images/cyclonedds.png" />
+    <meta property="og:image:alt" content="Eclipse Cyclone DDS logo" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@EclipseCyclone" />
+    <meta name="twitter:title" content="Detect Retransmits - Eclipse Cyclone DDS" />
+    <meta name="twitter:description" content="Find DDS retransmissions in Wireshark by filtering for NACKs, and tune the heartbeat interval so that lost messages are recovered faster." />
+    <meta name="twitter:image" content="https://cyclonedds.io/images/cyclonedds.png" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "author": {"@type": "Person", "name": "Sven Trittler"}, "datePublished": "2024-10-18", "description": "Find DDS retransmissions in Wireshark by filtering for NACKs, and tune the heartbeat interval so that lost messages are recovered faster.", "headline": "Detect Retransmits", "image": "https://cyclonedds.io/images/cyclonedds.png", "mainEntityOfPage": "https://cyclonedds.io/content/guides/detect-retransmits.html", "publisher": {"@type": "Organization", "logo": {"@type": "ImageObject", "url": "https://cyclonedds.io/images/cyclonedds.png"}, "name": "Eclipse Cyclone DDS"}}</script>
 
     <link rel="stylesheet" href="/css/bootstrap-reboot.min.css">
     <link rel="stylesheet" href="/css/bootstrap.min.css">
     <link rel="stylesheet" href="/css/font-awesome.min.css">
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/syntax.css">
+
+
+<meta property="article:published_time" content="2024-10-18" />
 
 <link rel="stylesheet" href="/css/pygments.css">
 <link rel="stylesheet" href="/css/markdown.css">
@@ -29,7 +54,7 @@
 
     <header class="navbar navbar-expand navbar-dark flex-column flex-md-row ato-navbar px-5">
       <a class="navbar-brand" href="/">
-        <img src="/images/cyclonedds-light.png" class="m-1 align-middle" alt="" height="30">
+        <img src="/images/cyclonedds-light-small.webp" class="m-1 align-middle" alt="Cyclone DDS" width="117" height="30">
       </a>
 
       <div class="collapse navbar-collapse">
@@ -99,7 +124,7 @@
   <div class="container">
     <div class="row">
       <div class="col-12 mx-auto px-5 my-3 markdown">
-        <h2 id="detecting-and-optimizing-dds-retransmissions-with-wireshark">Detecting and Optimizing DDS Retransmissions with Wireshark</h2>
+        <h1 id="detecting-and-optimizing-dds-retransmissions-with-wireshark">Detecting and Optimizing DDS Retransmissions with Wireshark</h1>
 <h3 id="understanding-dds-retransmissions">Understanding DDS Retransmissions</h3>
 <p>DDS (Data Distribution Service) relies on UDP, meaning messages can be lost due to network conditions or QoS settings. With reliable QoS, lost messages must be retransmitted, which can introduce latency spikes. Retransmissions can only be detected through heartbeats, which are sent either at regular intervals or with every data message. These heartbeats signal which sequence numbers have been successfully received and indicate any missing messages that need to be retransmitted.</p>
 <h3 id="detecting-retransmissions-in-wireshark">Detecting Retransmissions in Wireshark</h3>
@@ -145,7 +170,7 @@ This filter allows you to focus on NACKs and, in most cases, is sufficient for d
         <div class="row">
           <div class="col-6 col-md-2 pb-2">
             <h5>Eclipse Incubation</h5>
-            <p><img src="/images/eclipse-incubation.png" style="width:100px;"></p>
+            <p><img src="/images/eclipse-incubation.png" alt="Eclipse Incubation" style="width:100px;"></p>
             <p>Eclipse Cyclone DDS &trade; is an incubating project under the Eclipse Foundation.</p>
           </div>
 

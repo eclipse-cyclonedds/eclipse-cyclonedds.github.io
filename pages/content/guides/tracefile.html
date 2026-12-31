@@ -1,24 +1,49 @@
 
 
 
+
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="en">
   <head>
 
 
-    <title>Eclipse Cyclone DDS - FAQ</title>
     <meta charset="utf-8" />
-    <meta name="description" content="Eclipse Cyclone DDS, High performant and robust open source OMG DDS implementation" />
-    <meta name="keywords" content="eclipse, cyclone, dds, pub, sub, pubsub, iot, cyclonedds, cdr, omg, idl, middleware, ros" />
+    <title>Cyclone DDS trace files - Eclipse Cyclone DDS</title>
+    <meta name="description" content="Learn how to read a Cyclone DDS trace file, from the configuration and discovery to the transmission of application data and the reliable protocol." />
     <meta name="author" content="Eclipse Cyclone DDS Committers" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <link rel="canonical" href="https://cyclonedds.io/content/guides/tracefile.html" />
+    <link rel="icon" href="/favicon.ico" />
+
+    <meta property="og:site_name" content="Eclipse Cyclone DDS" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Cyclone DDS trace files - Eclipse Cyclone DDS" />
+    <meta property="og:description" content="Learn how to read a Cyclone DDS trace file, from the configuration and discovery to the transmission of application data and the reliable protocol." />
+    <meta property="og:url" content="https://cyclonedds.io/content/guides/tracefile.html" />
+    <meta property="og:image" content="https://cyclonedds.io/images/cyclonedds.png" />
+    <meta property="og:image:alt" content="Eclipse Cyclone DDS logo" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@EclipseCyclone" />
+    <meta name="twitter:title" content="Cyclone DDS trace files - Eclipse Cyclone DDS" />
+    <meta name="twitter:description" content="Learn how to read a Cyclone DDS trace file, from the configuration and discovery to the transmission of application data and the reliable protocol." />
+    <meta name="twitter:image" content="https://cyclonedds.io/images/cyclonedds.png" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "author": {"@type": "Person", "name": "Erik Boasson"}, "datePublished": "2022-05-19", "description": "Learn how to read a Cyclone DDS trace file, from the configuration and discovery to the transmission of application data and the reliable protocol.", "headline": "Cyclone DDS trace files", "image": "https://cyclonedds.io/images/cyclonedds.png", "mainEntityOfPage": "https://cyclonedds.io/content/guides/tracefile.html", "publisher": {"@type": "Organization", "logo": {"@type": "ImageObject", "url": "https://cyclonedds.io/images/cyclonedds.png"}, "name": "Eclipse Cyclone DDS"}}</script>
 
     <link rel="stylesheet" href="/css/bootstrap-reboot.min.css">
     <link rel="stylesheet" href="/css/bootstrap.min.css">
     <link rel="stylesheet" href="/css/font-awesome.min.css">
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/syntax.css">
+
+
+<meta property="article:published_time" content="2022-05-19" />
 
 <link rel="stylesheet" href="/css/pygments.css">
 <link rel="stylesheet" href="/css/markdown.css">
@@ -29,7 +54,7 @@
 
     <header class="navbar navbar-expand navbar-dark flex-column flex-md-row ato-navbar px-5">
       <a class="navbar-brand" href="/">
-        <img src="/images/cyclonedds-light.png" class="m-1 align-middle" alt="" height="30">
+        <img src="/images/cyclonedds-light-small.webp" class="m-1 align-middle" alt="Cyclone DDS" width="117" height="30">
       </a>
 
       <div class="collapse navbar-collapse">
@@ -99,7 +124,7 @@
   <div class="container">
     <div class="row">
       <div class="col-12 mx-auto px-5 my-3 markdown">
-        <h2 id="how-to-read-the-cyclone-dds-trace-file">How to read the Cyclone DDS trace file</h2>
+        <h1 id="how-to-read-the-cyclone-dds-trace-file">How to read the Cyclone DDS trace file</h1>
 <p>The "canonical" trace of Cyclone DDS is enabled by setting <code>Tracing/Category</code> to <code>trace</code> or <code>Tracing/Verbosity</code> to <code>finest</code>, the two really amount to the same thing because the verbosity settings expand to predefined sets of categories, and <code>finest</code> expands to <code>trace</code>. It usually contains far too much data and yet often still misses the bits that one is really looking for. This is quite simply the trouble with logging in general. The interpretation of this output of this logging setting is what this document tries to help with.</p>
 <p>A general familiarity with the protocol is assumed, a slightly careless (sic!) reading of the <a href="https://www.omg.org/spec/DDSI-RTPS">specification</a> should provide you with that. Reading it "slightly carelessly" works better than a detailed reading, because the former will give you a good overview of how it works, while the latter will raise more questions than it answers and besides leads you into the lovely land of underspecifications and inconsistencies.</p>
 <p>Choosing a less verbose tracing mode simply means some data gets omitted. Therefore, knowing how to make sense of the canonical tracing mode output will also help make sense of the less verbose modes. There are also additional tracing categories that can be enabled, those are use rarely and don’t significantly disturb the interpretation of the normal modes. </p>
@@ -527,7 +552,7 @@
         <div class="row">
           <div class="col-6 col-md-2 pb-2">
             <h5>Eclipse Incubation</h5>
-            <p><img src="/images/eclipse-incubation.png" style="width:100px;"></p>
+            <p><img src="/images/eclipse-incubation.png" alt="Eclipse Incubation" style="width:100px;"></p>
             <p>Eclipse Cyclone DDS &trade; is an incubating project under the Eclipse Foundation.</p>
           </div>
 

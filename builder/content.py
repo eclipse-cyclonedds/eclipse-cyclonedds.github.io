@@ -1,3 +1,4 @@
+import re
 import jinja2
 import markdown
 import staticjinja
@@ -39,6 +40,8 @@ class ContentProvider:
         for file in sorted(content_dir.rglob("*.md")):
             md = file.read_text()
             html = markdowner.convert(md)
+            # The first heading is the page title; the headings below it keep their level.
+            html = re.sub(r'<h2\b([^>]*)>(.*?)</h2>', r'<h1\1>\2</h1>', html, count=1, flags=re.DOTALL)
             meta = markdowner.Meta if hasattr(markdowner, 'Meta') else {}
 
             self.content[file.resolve()] = PieceOfContent(

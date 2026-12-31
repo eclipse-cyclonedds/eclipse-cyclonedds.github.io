@@ -5,6 +5,7 @@ from collections import defaultdict
 from .database import VersionDatabase
 from .paths import web_template_dir, pages_dir, content_dir
 from .content import ContentProvider
+from . import seo
 
 
 
@@ -25,8 +26,16 @@ def build_site(db: VersionDatabase, config: dict):
             'config': config,
             'provider': provider
         },
-        contexts=[(r".*\.md", provider.context)],
+        contexts=[(r".*", seo.page_context), (r".*\.md", provider.context)],
+        mergecontexts=True,
         rules=[(r".*\.md", provider.render)],
     )
     site.render()
+
+    seo.add_docs_canonicals()
+    seo.write_sitemap(
+        site.template_names,
+        lastmod={content.path: content.meta['date'][0] for content in provider.content.values() if 'date' in content.meta},
+    )
+    seo.write_robots()
     linked_content_dir.unlink()

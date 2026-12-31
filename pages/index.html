@@ -1,18 +1,36 @@
 
 
 
+
+
 <!DOCTYPE html>
 <html lang="en">
   <head>
 
 
-    <title>Eclipse Cyclone DDS - Home</title>
     <meta charset="utf-8" />
-    <meta name="description" content="Eclipse Cyclone DDS, High performant and robust open source OMG DDS implementation" />
-    <meta name="keywords" content="eclipse, cyclone, dds, pub, sub, pubsub, iot, cyclonedds, cdr, omg, idl, middleware, ros" />
+    <title>Eclipse Cyclone DDS - Home</title>
+    <meta name="description" content="Eclipse Cyclone DDS is a high-performance, open source implementation of the OMG Data Distribution Service (DDS) standard, with C, C++, Python, Java, C# and TypeScript APIs and first-class ROS 2 support." />
     <meta name="author" content="Eclipse Cyclone DDS Committers" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <link rel="canonical" href="https://cyclonedds.io/" />
+    <link rel="icon" href="/favicon.ico" />
+
+    <meta property="og:site_name" content="Eclipse Cyclone DDS" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Eclipse Cyclone DDS - Home" />
+    <meta property="og:description" content="Eclipse Cyclone DDS is a high-performance, open source implementation of the OMG Data Distribution Service (DDS) standard, with C, C++, Python, Java, C# and TypeScript APIs and first-class ROS 2 support." />
+    <meta property="og:url" content="https://cyclonedds.io/" />
+    <meta property="og:image" content="https://cyclonedds.io/images/cyclonedds.png" />
+    <meta property="og:image:alt" content="Eclipse Cyclone DDS logo" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@EclipseCyclone" />
+    <meta name="twitter:title" content="Eclipse Cyclone DDS - Home" />
+    <meta name="twitter:description" content="Eclipse Cyclone DDS is a high-performance, open source implementation of the OMG Data Distribution Service (DDS) standard, with C, C++, Python, Java, C# and TypeScript APIs and first-class ROS 2 support." />
+    <meta name="twitter:image" content="https://cyclonedds.io/images/cyclonedds.png" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://cyclonedds.io/#website", "@type": "WebSite", "name": "Eclipse Cyclone DDS", "publisher": {"@id": "https://cyclonedds.io/#organization"}, "url": "https://cyclonedds.io/"}, {"@id": "https://cyclonedds.io/#organization", "@type": "Organization", "logo": "https://cyclonedds.io/images/cyclonedds.png", "name": "Eclipse Cyclone DDS", "sameAs": ["https://github.com/eclipse-cyclonedds", "https://x.com/EclipseCyclone", "https://projects.eclipse.org/projects/iot.cyclonedds"], "url": "https://cyclonedds.io/"}, {"@type": "SoftwareSourceCode", "codeRepository": "https://github.com/eclipse-cyclonedds/cyclonedds", "description": "Eclipse Cyclone DDS is a high-performance, open source implementation of the OMG Data Distribution Service (DDS) standard, with C, C++, Python, Java, C# and TypeScript APIs and first-class ROS 2 support.", "license": "https://www.eclipse.org/legal/epl-2.0/", "name": "Eclipse Cyclone DDS", "programmingLanguage": ["C", "C++", "Python", "Java", "C#", "TypeScript"], "publisher": {"@id": "https://cyclonedds.io/#organization"}, "url": "https://cyclonedds.io/"}]}</script>
 
     <link rel="stylesheet" href="/css/bootstrap-reboot.min.css">
     <link rel="stylesheet" href="/css/bootstrap.min.css">
@@ -20,7 +38,7 @@
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/syntax.css">
 
-<link rel="stylesheet" href="/css/home.css?v=20">
+<link rel="stylesheet" href="/css/home.css?v=24">
 
   </head>
 
@@ -28,7 +46,7 @@
 
     <header class="navbar navbar-expand navbar-dark flex-column flex-md-row ato-navbar px-5">
       <a class="navbar-brand" href="/">
-        <img src="/images/cyclonedds-light.png" class="m-1 align-middle" alt="" height="30">
+        <img src="/images/cyclonedds-light-small.webp" class="m-1 align-middle" alt="Cyclone DDS" width="117" height="30">
       </a>
 
       <div class="collapse navbar-collapse">
@@ -94,218 +112,173 @@
 
 
 
-<main>
-  <section class="home-summary" id="summary" aria-label="Welcome to Cyclone DDS">
-    <div class="home-intro" id="building-portable-interoperable-distributed-datacentric-systems">
-      <p class="home-eyebrow">Eclipse Cyclone DDS</p>
-      <h4>Building Portable &amp; Interoperable Distributed Datacentric Systems</h4>
-      <div class="home-intro-details">
-        <div class="home-hero-visual">
-          <img id="home-cyclone" src="/images/cyclone-still.png" width="600" height="600" alt="Cyclone DDS — a swirling blue cyclone" fetchpriority="high">
-          <button id="home-cyclone-toggle" class="home-hero-toggle" type="button" aria-controls="home-cyclone" hidden>Play animation</button>
-        </div>
-        <div class="home-intro-copy">
-          <p>Cyclone DDS is a high performing, OMG-DDS standard based data sharing technology which allows system
-            designers to create digital twins of their systems' entities to share their states, events, data-streams and
-            messages on the network in real-time and fault-tolerant way.</p>
-          <a class="btn btn-sm ato-button" href="/docs/cyclonedds/latest/getting_started/index.html">Get Started</a>
-        </div>
+<main class="cy" id="cy">
+  <canvas class="cy-canvas" id="cy-canvas" aria-hidden="true"></canvas>
+  <button class="cy-next" id="cy-next" type="button" aria-label="Scroll to the next section" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+
+  <section class="cy-hero" id="summary" data-scene="cyclone">
+    <img class="cy-hero-still" src="/images/cyclonedds-icon.webp" width="960" height="890" loading="lazy" alt="">
+    <div class="cy-hero-title">
+      <p class="cy-kicker">Eclipse Cyclone DDS</p>
+      <h1 id="building-portable-interoperable-distributed-datacentric-systems">Building Portable &amp; Interoperable Distributed Datacentric Systems</h1>
+    </div>
+    <div class="cy-hero-side">
+      <p>Cyclone DDS is a high-performance data sharing technology based on the OMG DDS standard. It lets system designers build distributed systems that share states, events, data streams and messages over the network, in real time and in a fault-tolerant way.</p>
+      <div class="cy-actions">
+        <a class="cy-button" href="/docs/cyclonedds/latest/getting_started/index.html">Get Started</a>
+        <a class="cy-link" href="https://github.com/eclipse-cyclonedds/cyclonedds">View on GitHub</a>
       </div>
     </div>
   </section>
-  <section class="home-ecosystem" aria-label="DDS data distribution and developer tools">
-    <div class="home-ecosystem-inner">
-      <div class="home-data-panel">
-        <p class="home-eyebrow">Connected by data</p>
-        <h4>Shared topics. Connected endpoints.</h4>
-        <p>DataWriters publish samples on a Topic. Matching DataReaders receive them directly, across your DDS domain.</p>
-        <div class="home-data-visual" id="home-ecosystem-motion">
-          <svg class="home-data-network" viewBox="0 158 800 238" role="img" aria-labelledby="dds-network-title dds-network-desc">
-            <title id="dds-network-title">One DataWriter and two DataReaders share a topic</title>
-            <desc id="dds-network-desc">A central cloud labelled Domain ID 3 surrounds the logical topic Temperature. All shown applications belong to DDS domain 3; the cloud is not a broker or server. On the left, a Sensor application has a DataWriter that publishes on Temperature. On the right, a Controller and a Dashboard application each have a DataReader for Temperature. A QoS chip under the topic reads reliable, 100 ms deadline: writers and readers only match when their QoS is compatible. Applications discover each other automatically, and samples written once reach both readers directly, without a broker.</desc>
-            <g class="home-topic-cloud" aria-hidden="true">
-              <path transform="translate(0 111.6) scale(1 .8)" vector-effect="non-scaling-stroke" d="M283 305 C252 305 239 285 248 262 C229 242 236 229 251 218 C231 190 242 158 268 151 C261 121 286 97 317 108 C331 77 375 73 397 98 C426 74 466 88 474 117 C506 101 535 125 530 153 C554 165 560 194 545 215 C567 238 552 262 537 269 C549 293 531 307 505 305 Z"/>
-              <text x="400" y="216" text-anchor="middle">Domain ID 3</text>
-              <text class="home-domain-subtitle" x="400" y="233" text-anchor="middle">Global Data Space</text>
-            </g>
-            <g class="home-network-links" fill="none">
-              <path class="home-flow-temperature" d="M205 282 L270 282"/>
-              <path class="home-flow-temperature" d="M530 282 C565 282 565 226 600 226"/>
-              <path class="home-flow-temperature" d="M530 282 C565 282 565 356 600 356"/>
-            </g>
-            <g class="home-topic-bars" transform="translate(0 90)" text-anchor="middle">
-              <rect class="home-temperature-bar" x="270" y="166" width="260" height="52" rx="8"/>
-              <text class="home-temperature-label" x="400" y="188">Topic: Temperature</text>
-              <text class="home-topic-type" x="400" y="205">TemperatureData</text>
-            </g>
-            <g class="home-qos">
-              <title>Writers and readers only match when their QoS is compatible</title>
-              <rect x="318" y="318" width="164" height="20" rx="10"/>
-              <text x="400" y="332" text-anchor="middle"><tspan class="home-qos-key">QoS</tspan> reliable · 100 ms deadline</text>
-            </g>
-            <g class="home-network-packets" aria-hidden="true">
-              <circle r="4"><animateMotion begin="-1s" dur="2.5s" repeatCount="indefinite" path="M205 282 L270 282"/></circle>
-              <circle r="4"><animateMotion begin="-1s" dur="2.8s" repeatCount="indefinite" path="M530 282 C565 282 565 226 600 226"/></circle>
-              <circle r="4"><animateMotion begin="-1s" dur="3.2s" repeatCount="indefinite" path="M530 282 C565 282 565 356 600 356"/></circle>
-            </g>
-            <g class="home-network-nodes">
 
-              <text class="home-app-label" x="125" y="244" text-anchor="middle">Sensor</text>
-              <rect class="home-entity-group" x="35" y="252" width="180" height="60" rx="7"/>
-              <g>
-                <title>Temperature DataWriter in the Sensor application</title>
-                <rect class="home-temperature-endpoint" x="45" y="262" width="160" height="40" rx="5"/>
-                <text x="55" y="287">DataWriter</text>
-              </g>
-
-              <text class="home-app-label" x="678" y="188" text-anchor="middle">Controller</text>
-              <rect class="home-entity-group" x="589" y="196" width="179" height="60" rx="7"/>
-              <g>
-                <title>Temperature DataReader in the Controller application</title>
-                <rect class="home-temperature-endpoint" x="600" y="206" width="156" height="40" rx="5"/>
-                <text x="610" y="231">DataReader</text>
-              </g>
-
-              <text class="home-app-label" x="678" y="318" text-anchor="middle">Dashboard</text>
-              <rect class="home-entity-group" x="589" y="326" width="179" height="60" rx="7"/>
-              <g>
-                <title>Temperature DataReader in the Dashboard application</title>
-                <rect class="home-temperature-endpoint" x="600" y="336" width="156" height="40" rx="5"/>
-                <text x="610" y="361">DataReader</text>
-              </g>
-            </g>
-          </svg>
-          <div class="home-network-caption"><span><i aria-hidden="true"></i> Discovered automatically, connected directly: no broker in between.</span><button id="home-motion-toggle" type="button" aria-controls="home-ecosystem-motion" hidden>Pause animation</button></div>
-        </div>
-      </div>
-      <div class="home-insight">
-        <div>
-          <p class="home-eyebrow">See your system in action</p>
-          <h4>Cyclone DDS Insight</h4>
-          <p>Discover topics, inspect readers and writers, and spot QoS mismatches in a graphical view of your DDS system.</p>
-          <a class="home-insight-link" href="/content/tools.html">Explore Tools <span aria-hidden="true">&rarr;</span></a>
-        </div>
-        <a class="home-insight-preview" href="/images/cyclonedds-insight.png" aria-label="View the Cyclone DDS Insight screenshot at full size"><img src="/images/cyclonedds-insight.png" width="2424" height="1580" alt="Cyclone DDS Insight showing topics, writers and readers"></a>
+  <section class="cy-topic" data-scene="fan">
+    <div class="cy-text">
+      <p class="cy-kicker">Connected by data</p>
+      <h2>Shared topics. Connected endpoints.</h2>
+      <p>DataWriters publish samples on a Topic. Matching DataReaders receive them directly, across your DDS domain.</p>
+      <p>Discovered automatically, connected directly: no broker in between.</p>
+    </div>
+    <div class="cy-graph" role="img" aria-label="Example in DDS domain 3: a Sensor application has a DataWriter that publishes on the topic Temperature. A Controller, a Dashboard and a Logger application each have a DataReader for that topic and receive every sample directly, without a broker.">
+      <span class="cy-graph-domain">DDS domain 3</span>
+      <div class="cy-node" data-writer><span>Sensor</span><strong>DataWriter</strong></div>
+      <div class="cy-node cy-node-topic" data-topic><strong>Topic: Temperature</strong><span>QoS: reliable, 100 ms deadline</span></div>
+      <div class="cy-graph-readers">
+        <div class="cy-node" data-reader><span>Controller</span><strong>DataReader</strong></div>
+        <div class="cy-node" data-reader><span>Dashboard</span><strong>DataReader</strong></div>
+        <div class="cy-node" data-reader><span>Logger</span><strong>DataReader</strong></div>
       </div>
     </div>
   </section>
-  <section class="home-pillars" id="highlights" aria-label="Cyclone DDS highlights">
-    <article class="home-pillar" id="fast-dependable">
-      <span class="home-pillar-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6l1-8Z"/></svg></span>
-      <h4>Fast &amp; Dependable</h4>
-      <p class="home-pillar-lead">Low latency and high throughput, even on noisy networks.</p>
-      <ul class="home-pillar-points">
+
+  <section class="cy-insight" data-scene="pour">
+    <div class="cy-text">
+      <p class="cy-kicker">See your system in action</p>
+      <h2>Cyclone DDS Insight</h2>
+      <p>Discover topics, inspect readers and writers, and spot QoS mismatches in a graphical view of your DDS system.</p>
+      <a class="cy-link" href="/content/tools.html">Explore Tools</a>
+    </div>
+    <a class="cy-insight-preview" data-target href="/images/cyclonedds-insight-window.webp" aria-label="View the Cyclone DDS Insight screenshot at full size"><img src="/images/cyclonedds-insight-window-1600.webp" srcset="/images/cyclonedds-insight-window-1100.webp 1100w, /images/cyclonedds-insight-window-1600.webp 1600w, /images/cyclonedds-insight-window.webp 2200w" sizes="(max-width: 991px) 88vw, 53vw" width="2200" height="1412" loading="lazy" alt="Cyclone DDS Insight showing topics, writers and readers"></a>
+  </section>
+
+  <section class="cy-pillars" id="highlights" data-scene="columns" aria-label="Cyclone DDS highlights">
+    <article data-column id="fast-dependable">
+      <h2>Fast &amp; Dependable</h2>
+      <p>Low latency and high throughput, even on noisy networks.</p>
+      <ul>
         <li>Minimal jitter for real-time and mission-critical systems</li>
         <li>Small footprint, from enterprise to embedded</li>
         <li>Developed with safety certification in mind</li>
       </ul>
     </article>
-    <article class="home-pillar" id="consistent-scalable">
-      <span class="home-pillar-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="18.5" r="2.2"/><circle cx="19" cy="18.5" r="2.2"/><path d="M10.9 7 6.1 16.5M13.1 7l4.8 9.5M7.2 18.5h9.6"/></svg></span>
-      <h4>Consistent &amp; Scalable</h4>
-      <p class="home-pillar-lead">Scales from edge peer-to-peer setups to large IoT deployments.</p>
-      <ul class="home-pillar-points">
+    <article data-column id="consistent-scalable">
+      <h2>Consistent &amp; Scalable</h2>
+      <p>Scales from edge peer-to-peer setups to large IoT deployments.</p>
+      <ul>
         <li>Aggregated discovery keeps protocol overhead low</li>
         <li>Data stays consistent when applications drop out or reconnect</li>
         <li>Larger architectures with the <a href="https://github.com/eclipse-cyclonedds/cyclonedds-router">Cyclone DDS Router</a></li>
       </ul>
     </article>
-    <article class="home-pillar" id="secure-interoperable">
-      <span class="home-pillar-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4.5 5.5v6c0 4.6 3.1 8.6 7.5 10 4.4-1.4 7.5-5.4 7.5-10v-6L12 2.5Z"/><path d="m8.8 12.2 2.3 2.3 4.3-4.6"/></svg></span>
-      <h4>Secure &amp; Interoperable</h4>
-      <p class="home-pillar-lead">DDS Security built in, and compatible with any compliant DDS.</p>
-      <ul class="home-pillar-points">
+    <article data-column id="secure-interoperable">
+      <h2>Secure &amp; Interoperable</h2>
+      <p>DDS Security built in, and compatible with any compliant DDS.</p>
+      <ul>
         <li>Plug-ins for authentication, access control and encryption</li>
         <li>RSA, Diffie-Hellman, AES-GCM and AES-GMAC</li>
         <li>Bridges to non-DDS systems via Zenoh or Apache Camel</li>
       </ul>
     </article>
   </section>
-  <section class="home-languages" aria-labelledby="home-languages-title">
-    <div>
-      <p class="home-eyebrow">One core. Multiple languages.</p>
-      <h4 id="home-languages-title">Native C performance.</h4>
+
+  <section class="cy-languages" data-scene="branches">
+    <div class="cy-text">
+      <p class="cy-kicker">One core. Multiple languages.</p>
+      <h2>Native C performance.</h2>
       <p>A fast, lightweight C core with direct control over memory and resources, plus language bindings for your applications.</p>
     </div>
-    <nav class="home-language-tree" aria-label="C core and its language bindings">
-      <a class="home-language-core" href="https://github.com/eclipse-cyclonedds/cyclonedds"><strong>C</strong><span>Cyclone DDS core</span></a>
-      <ul class="home-language-branches">
-        <li><a href="https://github.com/eclipse-cyclonedds/cyclonedds-cxx"><strong>C++</strong><span>Binding <span aria-hidden="true">&rarr;</span></span></a></li>
-        <li><a href="https://github.com/eclipse-cyclonedds/cyclonedds-python"><strong>Python</strong><span>Binding <span aria-hidden="true">&rarr;</span></span></a></li>
-        <li><a href="https://github.com/eclipse-cyclonedds/cyclonedds-rust"><strong>Rust</strong><span>Binding <span aria-hidden="true">&rarr;</span></span></a></li>
-        <li><a href="https://github.com/eclipse-cyclonedds/cyclonedds-java"><strong>Java</strong><span>Binding <span aria-hidden="true">&rarr;</span></span></a></li>
-        <li><a href="https://github.com/eclipse-cyclonedds/cyclonedds-csharp"><strong>C#</strong><span>Binding <span aria-hidden="true">&rarr;</span></span></a></li>
-        <li><a href="https://github.com/eclipse-cyclonedds/cyclonedds-ts"><strong>TypeScript</strong><span>Binding <span aria-hidden="true">&rarr;</span></span></a></li>
+    <div class="cy-tree">
+      <a class="cy-core" data-core href="https://github.com/eclipse-cyclonedds/cyclonedds"><strong>C</strong><span>Cyclone DDS core</span></a>
+      <ul>
+        <li data-branch><a href="https://github.com/eclipse-cyclonedds/cyclonedds-cxx">C++</a></li>
+        <li data-branch><a href="https://github.com/eclipse-cyclonedds/cyclonedds-python">Python</a></li>
+        <li data-branch><a href="https://github.com/eclipse-cyclonedds/cyclonedds-rust">Rust</a></li>
+        <li data-branch><a href="https://github.com/eclipse-cyclonedds/cyclonedds-java">Java</a></li>
+        <li data-branch><a href="https://github.com/eclipse-cyclonedds/cyclonedds-csharp">C#</a></li>
+        <li data-branch><a href="https://github.com/eclipse-cyclonedds/cyclonedds-ts">TypeScript</a></li>
       </ul>
-    </nav>
-  </section>
-  <section class="home-platforms-band" aria-labelledby="home-platforms-title">
-    <div class="home-platforms">
-      <div class="home-platforms-intro">
-        <p class="home-eyebrow">Almost every platform.</p>
-        <h4 id="home-platforms-title">Runs where your system runs.</h4>
-        <p>From cloud servers and desktops to real-time operating systems and microcontrollers.</p>
-      </div>
-      <div class="home-platform-board">
-        <div class="home-platform-groups">
-          <section class="home-platform-group home-platform-desktop" aria-labelledby="home-platforms-desktop">
-            <h5 id="home-platforms-desktop"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1"/><path d="M5.5 14h5M8 11v3"/></svg>Desktop &amp; server</h5>
-            <ul class="home-chips"><li class="is-ci">Linux<span class="home-sr"> (tested in CI)</span></li><li class="is-ci">Windows<span class="home-sr"> (tested in CI)</span></li><li class="is-ci">macOS<span class="home-sr"> (tested in CI)</span></li><li>FreeBSD</li><li>Solaris</li><li>OpenIndiana</li><li class="home-chip-more" title="More platforms may work, too">+ more</li></ul>
-          </section>
-          <section class="home-platform-group home-platform-rt" aria-labelledby="home-platforms-rt">
-            <h5 id="home-platforms-rt"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="1"/><path d="M6 1.5v2.5M10 1.5v2.5M6 12v2.5M10 12v2.5M1.5 6H4M1.5 10H4M12 6h2.5M12 10h2.5"/></svg>Real-time &amp; embedded</h5>
-            <ul class="home-chips"><li>QNX</li><li>VxWorks</li><li>Zephyr</li><li>FreeRTOS + lwIP</li><li>RTX64</li><li class="home-chip-more" title="More platforms may work, too">+ more</li></ul>
-          </section>
-          <section class="home-platform-group home-platform-mobile" aria-labelledby="home-platforms-mobile">
-            <h5 id="home-platforms-mobile"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="1.5" width="8" height="13" rx="1.5"/><path d="M7 12.5h2"/></svg>Mobile</h5>
-            <ul class="home-chips"><li>Android</li><li>iOS</li><li class="home-chip-more" title="More platforms may work, too">+ more</li></ul>
-          </section>
-        </div>
-        <dl class="home-platform-rows">
-          <div>
-            <dt>CPU architectures</dt>
-            <dd><ul class="home-chips"><li>x86</li><li>x86-64</li><li>ARM</li><li>AArch64</li><li>PowerPC</li><li>SPARC</li><li>IBM Z</li></ul></dd>
-          </div>
-          <div>
-            <dt>Compilers</dt>
-            <dd><ul class="home-chips"><li>GCC</li><li>Clang</li><li>MSVC</li><li>MinGW-w64</li><li>IAR</li><li>Green Hills</li><li>Sun Studio</li></ul></dd>
-          </div>
-        </dl>
-        <p class="home-platform-note"><i aria-hidden="true"></i> Built and tested on every change. The other platforms are known to work through ports in the repository, some of them maintained by the community. Missing yours? New ports are welcome.</p>
-      </div>
     </div>
   </section>
-  <section class="home-community" aria-labelledby="home-community-title">
-    <div class="home-community-intro">
-      <p class="home-eyebrow">Open source. Open community.</p>
-      <h4 id="home-community-title">Join the community.</h4>
+
+  <section class="cy-platforms" data-scene="rows">
+    <div class="cy-text">
+      <p class="cy-kicker">Almost every platform.</p>
+      <h2>Runs where your system runs.</h2>
+      <p>From cloud servers and desktops to real-time operating systems and microcontrollers.</p>
+    </div>
+    <div class="cy-groups">
+      <section data-group>
+        <h3><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1"/><path d="M5.5 14h5M8 11v3"/></svg>Desktop &amp; server</h3>
+        <ul>
+          <li>Linux <span class="cy-ci">tested in CI</span></li>
+          <li>Windows <span class="cy-ci">tested in CI</span></li>
+          <li>macOS <span class="cy-ci">tested in CI</span></li>
+          <li>FreeBSD</li>
+          <li>Solaris</li>
+          <li>OpenIndiana</li>
+          <li class="cy-more">and more</li>
+        </ul>
+      </section>
+      <section data-group>
+        <h3><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="1"/><path d="M6 1.5v2.5M10 1.5v2.5M6 12v2.5M10 12v2.5M1.5 6H4M1.5 10H4M12 6h2.5M12 10h2.5"/></svg>Real-time &amp; embedded</h3>
+        <ul>
+          <li>QNX</li>
+          <li>VxWorks</li>
+          <li>Zephyr</li>
+          <li>FreeRTOS + lwIP</li>
+          <li>RTX64</li>
+          <li class="cy-more">and more</li>
+        </ul>
+      </section>
+      <section data-group>
+        <h3><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="1.5" width="8" height="13" rx="1.5"/><path d="M7 12.5h2"/></svg>Mobile</h3>
+        <ul>
+          <li>Android</li>
+          <li>iOS</li>
+          <li class="cy-more">and more</li>
+        </ul>
+      </section>
+    </div>
+    <div class="cy-specs">
+      <div data-row><h3>CPU architectures</h3><ul class="cy-chips"><li>x86</li><li>x86-64</li><li>ARM</li><li>AArch64</li><li>PowerPC</li><li>SPARC</li><li>IBM Z</li></ul></div>
+      <div data-row><h3>Compilers</h3><ul class="cy-chips"><li>GCC</li><li>Clang</li><li>MSVC</li><li>MinGW-w64</li><li>IAR</li><li>Green Hills</li><li>Sun Studio</li></ul></div>
+    </div>
+    <p class="cy-note">Platforms tested in CI are built and tested on every change. The other platforms are known to work through ports in the repository, some of them maintained by the community. Missing yours? New ports are welcome.</p>
+  </section>
+
+  <section class="cy-community" data-scene="regather">
+    <div class="cy-text">
+      <p class="cy-kicker">Open source. Open community.</p>
+      <h2>Join the community.</h2>
       <p>Cyclone DDS is an open source Eclipse project, built together with its users. Ask questions, share what you build and help shape what comes next.</p>
-      <a class="home-community-guide" href="https://github.com/eclipse-cyclonedds/cyclonedds/blob/master/CONTRIBUTING.md">Read the contributing guide <span aria-hidden="true">&rarr;</span></a>
+      <a class="cy-link" href="https://github.com/eclipse-cyclonedds/cyclonedds/blob/master/CONTRIBUTING.md">Read the contributing guide</a>
     </div>
-    <ul class="home-community-links">
-      <li><a class="home-community-discord" href="https://discord.gg/BkRYQPpZVV">
-        <span class="home-community-icon"><span class="fab fa-discord" aria-hidden="true"></span></span>
-        <strong>Discord</strong><span>Chat with users and developers</span>
-      </a></li>
-      <li><a class="home-community-github" href="https://github.com/eclipse-cyclonedds/cyclonedds">
-        <span class="home-community-icon"><span class="fab fa-github" aria-hidden="true"></span></span>
-        <strong>GitHub</strong><span>Star, open issues and send pull requests</span>
-      </a></li>
-      <li><a class="home-community-x" href="https://x.com/EclipseCyclone">
-        <span class="home-community-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.041 9.19L24 23.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.601-9.835L0 1.154h7.594l5.243 6.932Zm-1.291 20.491h2.039L6.486 3.24H4.298Z"/></svg></span>
-        <strong>X</strong><span>Follow for news</span>
-      </a></li>
+    <div class="cy-community-field" data-field></div>
+    <ul class="cy-channels">
+      <li><a class="cy-discord" href="https://discord.gg/BkRYQPpZVV"><i><span class="fab fa-discord" aria-hidden="true"></span></i><strong>Discord</strong><span>Chat with users and developers</span></a></li>
+      <li><a href="https://github.com/eclipse-cyclonedds/cyclonedds"><i><span class="fab fa-github" aria-hidden="true"></span></i><strong>GitHub</strong><span>Star, open issues and send pull requests</span></a></li>
+      <li><a href="https://x.com/EclipseCyclone"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.041 9.19L24 23.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.601-9.835L0 1.154h7.594l5.243 6.932Zm-1.291 20.491h2.039L6.486 3.24H4.298Z"/></svg></i><strong>X</strong><span>Follow for news</span></a></li>
     </ul>
   </section>
+
 </main>
-<script src="/js/home.js" defer></script>
+<script src="/js/home.js?v=23" defer></script>
 
     <footer class="ato-footer text-muted">
       <div class="container-fluid p-6 p-md-5">
         <div class="row">
           <div class="col-6 col-md-2 pb-2">
             <h5>Eclipse Incubation</h5>
-            <p><img src="/images/eclipse-incubation.png" style="width:100px;"></p>
+            <p><img src="/images/eclipse-incubation.png" alt="Eclipse Incubation" style="width:100px;"></p>
             <p>Eclipse Cyclone DDS &trade; is an incubating project under the Eclipse Foundation.</p>
           </div>
 

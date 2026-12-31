@@ -2,6 +2,7 @@
 Title:       Python Interactive Tutorial, Chapter 1
 Author:     Thijs Miedema
 Date:        2022-05-04
+Description: Learn the basics of DDS with the Cyclone DDS Python API in an interactive tutorial, with code examples that you can run in your browser.
 Template:    py_interactive_markdown
 ---
 
