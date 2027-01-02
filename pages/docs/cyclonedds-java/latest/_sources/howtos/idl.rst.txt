@@ -41,6 +41,9 @@ External members retain the ordinary wire representation; they do not add an
 optional presence flag. A required external reference must have a value before
 serialization. External constructed fields default to null to permit recursive
 schema construction.
+``registerInstance``, ``lookupInstance``, ``dispose`` and ``unregisterInstance``
+serialize only the key members of their argument, so members outside the key
+need not be set.
 
 The example's batches map to ``org.omg.type.IntegerSeq[]``. Arrays of constructed
 sequences use arrays of ``List<E>``; multidimensional arrays are supported too.
@@ -68,14 +71,21 @@ value first, followed by its own members:
 
 Codecs flatten inherited members in the enclosing wire representation, including
 mutable member IDs. Key reconstruction includes inherited keys and preserves
-non-key holder values. Final, appendable and mutable inheritance are tested
-against C. Cyclone warns that evolving an appendable base is unsafe; use mutable
-inheritance for schemas whose base members must evolve.
+non-key holder values. With Cyclone DDS 11.1.1, the generator rejects a key that
+contains a derived structure with members of its own, because that core cannot
+create its topic; later cores support it. A ``@nested`` type with such a key can still
+be a member of another type, but with 11.1.1 it cannot be used as a topic type. Like the C compiler, the generator
+rejects a topic whose key contains an optional member, also when that member is
+nested inside a key structure, sequence or union.
+Final, appendable and mutable
+inheritance are tested against C. Cyclone warns that evolving an appendable base
+is unsafe; use mutable inheritance for schemas whose base members must evolve.
 
 Codec/type-support static methods are vendor conveniences, outside the OMG
 mapping. Every generated type has a class-specific ``$codec$TypeName()`` and
 ``$typeSupport$TypeName()`` helper, used internally by generated code and provider
-discovery. Short ``codec()`` / ``typeSupport()`` helpers are omitted on classes
+discovery. If a base in another module has the same name, a number follows, as in
+``$codec$Status$1()``. Short ``codec()`` / ``typeSupport()`` helpers are omitted on classes
 used as a base in the compilation unit, preventing inherited static methods from
 silently selecting a base codec for a derived value. Applications using the OMG
 API need none of these helpers: pass the generated class to ``createTopic`` or
@@ -194,8 +204,9 @@ The backend supports the following annotations for its implemented type mappings
   The core loses a ``@default`` value if the type of the member is a typedef. The
   generator reports this as an error; use the original type for such a member.
 * ``@min``, ``@max`` and ``@range`` validate setters, including unsigned storage
-  patterns. A bound that does not fit in a ``float`` or ``double`` member is
-  rejected. ``@unit`` has no Java representation change.
+  patterns and every element of an array. A bound that does not fit in a ``float``
+  or ``double`` member is rejected. ``@unit`` has no Java representation change.
+  ``@default`` is not supported for arrays.
 * Enum ``@bit_bound`` selects 8/16/32-bit XCDR2 storage while preserving a Java enum.
 * User-defined annotations map to runtime Java annotations on classes, fields,
   accessors, enum constants and module packages. Members have a scalar, string, enum

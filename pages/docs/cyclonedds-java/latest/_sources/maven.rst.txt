@@ -320,6 +320,7 @@ defines, error handling and stale-source removal. It also checks that the runtim
 JAR contains no compiler/Maven classes, the compiler has no runtime-Java classes,
 and the Maven-packaged compiler is executable without Maven on its classpath.
 ``idlc-bundle`` tests native compiler execution and runtime loading separately.
-``universal-assembly`` checks archive separation, completeness, checksums and
+``build-tools`` checks that the compiler launcher and the JAR assembler refuse damaged
+archives. ``universal-assembly`` checks archive separation, completeness, checksums and
 host selection. Synthetic foreign fixtures are never executed or distributed.
 Local execution is verified on macOS ARM64; CI supplies other host checks.

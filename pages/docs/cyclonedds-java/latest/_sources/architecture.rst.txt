@@ -275,8 +275,8 @@ filters. Changing topic parameters atomically replaces the compiled predicate.
 Key-only lifecycle notifications are retained. See :doc:`howtos/operations` for
 SQL and resource restrictions.
 
-``getKeyValue`` asks the core instance table for serialized keys. The native CDR
-descriptor reconstructs serialized key values. Generated key-copy methods apply
+``getKeyValue`` asks the core instance table for serialized keys. The generated
+codec decodes only the key fields of such a key. Generated key-copy methods apply
 only the selected IDL key paths to the Java holder, preserving non-key values even
 when appendable key decoding in the core defaults trailing fields. No per-instance Java object cache
 or application-specific C code is needed.

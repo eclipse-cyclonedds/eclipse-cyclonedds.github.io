@@ -397,8 +397,8 @@ Filtered topics use separate native topic handles with receiver-side admission
 filters. Changing topic parameters atomically replaces the compiled predicate.
 Key-only lifecycle notifications are retained. See <a class="reference internal" href="howtos/operations.html"><span class="doc">Everyday DDS operations</span></a> for
 SQL and resource restrictions.</p>
-<p><code class="docutils literal notranslate"><span class="pre">getKeyValue</span></code> asks the core instance table for serialized keys. The native CDR
-descriptor reconstructs serialized key values. Generated key-copy methods apply
+<p><code class="docutils literal notranslate"><span class="pre">getKeyValue</span></code> asks the core instance table for serialized keys. The generated
+codec decodes only the key fields of such a key. Generated key-copy methods apply
 only the selected IDL key paths to the Java holder, preserving non-key values even
 when appendable key decoding in the core defaults trailing fields. No per-instance Java object cache
 or application-specific C code is needed.</p>
@@ -542,7 +542,7 @@ The full 128-bit Cyclone key is preserved in the standard key’s integer array.
 
 
     <div class="footer" role="contentinfo">
-        &#169; Copyright 2026, Cyclone DDS Java contributors.
+        &#169; Copyright 2027, Cyclone DDS Java contributors.
       Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 6.0.0.
     </div>
 

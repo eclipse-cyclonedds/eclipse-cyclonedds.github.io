@@ -211,6 +211,10 @@ two integers drops the fraction: use <code class="docutils literal notranslate">
 <li><p><code class="docutils literal notranslate"><span class="pre">ABS(n)</span></code>, <code class="docutils literal notranslate"><span class="pre">MOD(a,</span> <span class="pre">b)</span></code> for integers, <code class="docutils literal notranslate"><span class="pre">UPPER(s)</span></code>, <code class="docutils literal notranslate"><span class="pre">LOWER(s)</span></code>, <code class="docutils literal notranslate"><span class="pre">CHAR_LENGTH(s)</span></code> and
 <code class="docutils literal notranslate"><span class="pre">CARDINALITY(c)</span></code>, the number of elements in an array or a sequence.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">IS</span> <span class="pre">NULL</span></code> and <code class="docutils literal notranslate"><span class="pre">IS</span> <span class="pre">NOT</span> <span class="pre">NULL</span></code>, <code class="docutils literal notranslate"><span class="pre">LIKE</span> <span class="pre">...</span> <span class="pre">ESCAPE</span> <span class="pre">'!'</span></code>, and boolean fields as conditions.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">!=</span></code>, the standard spelling being <code class="docutils literal notranslate"><span class="pre">&lt;&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">IN</span></code>, <code class="docutils literal notranslate"><span class="pre">NOT</span> <span class="pre">IN</span></code>, <code class="docutils literal notranslate"><span class="pre">NOT</span> <span class="pre">LIKE</span></code>, the
+literals <code class="docutils literal notranslate"><span class="pre">TRUE</span></code> and <code class="docutils literal notranslate"><span class="pre">FALSE</span></code>, and an <code class="docutils literal notranslate"><span class="pre">L</span></code> suffix on integers.</p></li>
+<li><p>Comparisons without a field on either side, and fields or expressions as the bounds of
+<code class="docutils literal notranslate"><span class="pre">BETWEEN</span></code>.</p></li>
 </ul>
 <div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">CARDINALITY</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">path</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="o">%</span><span class="mi">0</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">LIKE</span><span class="w"> </span><span class="s1">&#39;test!_%&#39;</span><span class="w"> </span><span class="k">ESCAPE</span><span class="w"> </span><span class="s1">&#39;!&#39;</span>
 </pre></div>
@@ -281,8 +285,8 @@ marking unrelated samples as read.</p>
 <span class="n">writer</span><span class="p">.</span><span class="na">getKeyValue</span><span class="p">(</span><span class="n">holder</span><span class="p">,</span><span class="w"> </span><span class="n">instance</span><span class="p">);</span><span class="w"> </span><span class="c1">// Updates key fields, preserves other values.</span>
 </pre></div>
 </div>
-<p>Readers expose the holder overload of <code class="docutils literal notranslate"><span class="pre">getKeyValue</span></code>. Both use the native
-instance table and CDR descriptor, including composite/nested keys, appendable
+<p>Readers expose the holder overload of <code class="docutils literal notranslate"><span class="pre">getKeyValue</span></code>. Both read the key from
+the native instance table and decode it in Java, including composite/nested keys, appendable
 structures, keyed union discriminators and keys after non-key fields. Generated
 key-copy methods preserve non-key holder values; regenerate types built with an
 older backend before using this operation. They do not retain an application-side sample cache. Nil or
@@ -341,7 +345,8 @@ liveliness and publication/subscription matches. Native reads/listener delivery
 reset change counters according to the core’s status behavior. The core exposes
 the last incompatible policy ID, but not the full per-policy counter sequence:
 <code class="docutils literal notranslate"><span class="pre">getLastPolicyClass()</span></code> works, while incompatible-QoS <code class="docutils literal notranslate"><span class="pre">getPolicies()</span></code> explicitly
-throws <code class="docutils literal notranslate"><span class="pre">UnsupportedOperationException</span></code>.</p>
+throws <code class="docutils literal notranslate"><span class="pre">UnsupportedOperationException</span></code>. The core does not detect inconsistent topics:
+<code class="docutils literal notranslate"><span class="pre">onInconsistentTopic</span></code> is never called, and the count of that status stays zero.</p>
 </section>
 <section id="discovery-and-matched-endpoint-information">
 <h2>Discovery and matched endpoint information<a class="headerlink" href="#discovery-and-matched-endpoint-information" title="Permalink to this heading">¶</a></h2>
@@ -437,7 +442,7 @@ a handle can disappear between listing it and retrieving its data, producing
 
 
     <div class="footer" role="contentinfo">
-        &#169; Copyright 2026, Cyclone DDS Java contributors.
+        &#169; Copyright 2027, Cyclone DDS Java contributors.
       Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 6.0.0.
     </div>
 
