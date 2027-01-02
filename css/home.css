@@ -1,0 +1,155 @@
+/* Homepage: one cyclone of light streaks that unwinds into the lines of the page.
+   Everything is scoped to .cy, apart from the navbar, which goes dark to match. */
+:root { --cy-night: #050c2a; --cy-text: #eef4ff; --cy-soft: #a9badb; --cy-cyan: #6fd0ff; }
+body { background: var(--cy-night); }
+.ato-navbar { background: linear-gradient(#050c2a 60%, #050c2a00); box-shadow: none; }
+
+.cy {
+  position: relative;
+  overflow-x: clip;
+  color: var(--cy-text);
+  --gutter: clamp(1.25rem, 6vw, 7rem);
+}
+.cy-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.cy section { position: relative; padding-inline: var(--gutter); }
+.cy h1, .cy h2 { color: var(--cy-text); font-weight: 600; letter-spacing: -.025em; text-wrap: balance; }
+.cy h1 { margin: 0; font-size: clamp(2rem, 3.3vw, 3.6rem); line-height: 1.08; }
+.cy h2 { margin: 0 0 1.1rem; font-size: clamp(1.9rem, 3.5vw, 3.5rem); line-height: 1.08; }
+.cy p { margin: 0 0 1.5rem; color: var(--cy-soft); font-size: 1.125rem; line-height: 1.6; }
+.cy a { color: var(--cy-text); text-decoration-color: #6fd0ff80; text-underline-offset: .25em; }
+.cy a:hover { color: var(--cy-cyan); }
+.cy a:focus-visible { outline: 2px solid var(--cy-cyan); outline-offset: 4px; }
+.cy .cy-kicker { margin-bottom: .75rem; color: var(--cy-cyan); font-size: 1rem; font-weight: 500; }
+.cy-text { max-width: 34rem; }
+.cy-link { font-weight: 500; }
+
+/* The funnel is wide at the top and narrow at the tip, so the copy sits in the two free corners. */
+.cy .cy-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 36vw) minmax(0, 24rem);
+  justify-content: space-between;
+  align-items: end;
+  min-height: calc(100vh - 4rem);
+  min-height: calc(100svh - 4rem);
+  padding-bottom: clamp(2rem, 7vh, 5rem);
+}
+.cy-hero-side p { margin-bottom: 1.6rem; }
+.cy-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
+.cy .cy-button { padding: .8rem 1.5rem; border-radius: 999px; background: var(--cy-cyan); color: #04102f; font-weight: 600; text-decoration: none; }
+.cy .cy-button:hover { background: #fff; color: #04102f; }
+.cy-hero-still { display: none; }
+
+/* Stays in one place, so the whole page can be clicked through without moving the pointer. */
+.cy-next { position: fixed; z-index: 5; left: 50%; bottom: 1rem; width: 2.75rem; height: 2.75rem; margin-left: -1.375rem; padding: 0; border: 0; border-radius: 50%; background: #050c2a80; color: var(--cy-soft); opacity: .65; transition: opacity .25s, visibility .25s, color .15s; }
+.cy-next:hover, .cy-next:focus-visible { color: var(--cy-cyan); opacity: 1; }
+.cy-next:focus-visible { outline: 2px solid var(--cy-text); outline-offset: 4px; }
+.cy-next.is-done { opacity: 0; visibility: hidden; }
+.cy-next svg { display: block; width: 1.5rem; margin: auto; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .cy-next svg { animation: cy-nudge 1.6s ease-in-out 1.5s 2; }
+  @keyframes cy-nudge { 50% { transform: translateY(.25rem); } }
+}
+
+.cy .cy-topic { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: clamp(2rem, 5vw, 6rem); align-items: center; padding-block: 16vh 10vh; }
+/* The example sits on the streams: they fall into the writer, through the topic and on to every reader. */
+.cy-graph { position: relative; display: grid; justify-items: center; gap: clamp(4rem, 13vh, 7.5rem); padding: 3.5rem 1.5rem 2rem; border: 1px solid #2a3f7a; border-radius: 1.5rem; }
+.cy-graph-domain { position: absolute; left: 1.5rem; top: 1rem; color: var(--cy-soft); }
+.cy-node { padding: .8rem 1.4rem; border: 1px solid #4f7fe0; border-radius: .75rem; background: #0b1846; text-align: center; }
+.cy-node strong { display: block; color: var(--cy-text); font-size: 1.15rem; font-weight: 600; }
+.cy-node span { display: block; color: var(--cy-soft); font-size: .95rem; }
+.cy-node-topic { padding: 1rem 2rem; border: 2px solid var(--cy-cyan); border-radius: 999px; }
+.cy-node-topic strong { color: var(--cy-cyan); font-size: 1.35rem; }
+.cy-graph-readers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; width: 100%; }
+
+.cy .cy-insight { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: clamp(2rem, 5vw, 6rem); align-items: center; padding-block: 22vh 12vh; }
+.cy-insight h2 { font-size: clamp(1.9rem, 2.9vw, 3rem); }
+.cy-insight-preview { position: relative; display: block; overflow: hidden; border-radius: .6rem; background: #14161c; }
+.cy-insight-preview img { display: block; width: 100%; height: auto; }
+
+.cy .cy-pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 5rem); padding-block: 20vh 16vh; }
+.cy-pillars article { padding-left: 1.75rem; }
+.cy .cy-pillars h2 { font-size: clamp(1.5rem, 2vw, 2.1rem); line-height: 1.15; }
+.cy-pillars p { color: var(--cy-text); font-size: 1.2rem; font-weight: 500; }
+.cy-pillars ul { display: grid; gap: 1rem; margin: 1.75rem 0 0; padding: 0; list-style: none; color: #cfdaf0; font-size: 1.05rem; line-height: 1.5; }
+.cy-pillars li { position: relative; padding-left: 2.1rem; }
+.cy-pillars li::before { content: ''; position: absolute; left: .15rem; top: .32em; width: 1.05rem; height: .6rem; border: solid var(--cy-cyan); border-width: 0 0 3px 3px; transform: rotate(-45deg); }
+
+.cy .cy-languages { padding-block: 10vh 14vh; }
+.cy-tree { display: grid; grid-template-columns: auto 1fr; align-items: center; margin-top: 3rem; }
+.cy .cy-core { display: block; width: fit-content; text-align: center; text-decoration: none; }
+.cy-core strong { display: block; font-size: clamp(9rem, 21vw, 22rem); font-weight: 600; line-height: .8; }
+.cy-core span { display: block; margin-top: 1.75rem; color: var(--cy-soft); }
+.cy-tree ul { justify-self: end; width: min(26rem, 34vw); margin: 0; padding: 0; list-style: none; }
+.cy-tree li { padding: .55rem 0 .55rem 1.25rem; }
+.cy-tree li a { font-size: clamp(1.6rem, 2.9vw, 2.9rem); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; text-decoration: none; }
+
+.cy .cy-platforms { padding-block: 14vh; }
+.cy .cy-platforms h3 { display: flex; align-items: center; gap: .9rem; margin: 0; color: var(--cy-text); font-size: 1.3rem; font-weight: 600; }
+.cy-platforms h3 svg { flex: none; width: 2.5rem; height: 2.5rem; fill: none; stroke: var(--cy-cyan); stroke-width: 1; stroke-linecap: round; }
+.cy-platforms ul { margin: 0; padding: 0; list-style: none; }
+.cy-groups { display: grid; grid-template-columns: 1.15fr 1fr 1fr; margin-top: 3.5rem; }
+.cy .cy-groups section { padding: 2.25rem 2rem 2.5rem; }
+.cy .cy-groups section:first-child { padding-left: 0; }
+.cy-groups ul { display: grid; gap: .6rem; margin-top: 1.5rem; padding-left: 3.4rem; font-size: 1.2rem; }
+@media (min-width: 1100px) { .cy-groups li { white-space: nowrap; } }
+.cy-ci { margin-left: .5rem; padding: .15rem .55rem; border-radius: 999px; background: #123a63; color: var(--cy-cyan); font-size: .8rem; white-space: nowrap; }
+.cy-ci-build { background: none; box-shadow: inset 0 0 0 1px #34497f; color: var(--cy-soft); }
+.cy-more { color: var(--cy-soft); }
+.cy-specs > div { display: grid; grid-template-columns: 14rem 1fr; gap: 1rem; align-items: center; padding: 1.5rem 0; }
+.cy-chips { display: flex; flex-wrap: wrap; gap: .6rem; }
+.cy-chips li { padding: .35rem .95rem; border: 1px solid #34497f; border-radius: 999px; background: #0b1846; }
+.cy .cy-note { max-width: 44rem; margin: 2.25rem 0 0; font-size: .95rem; }
+
+.cy .cy-community { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 2.5rem 2rem; padding-block: 12vh; }
+.cy-community-field { height: 52vh; }
+.cy-channels { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+.cy .cy-channels a { display: grid; grid-template-columns: auto 1fr; column-gap: 1.4rem; align-content: center; height: 100%; padding: 1.6rem; border: 1px solid #34497f; border-radius: 1.25rem; background: #0b1846; text-decoration: none; }
+.cy .cy-channels a:hover { border-color: var(--cy-cyan); background: #11235f; }
+.cy-channels i { grid-row: 1 / 3; align-self: center; display: grid; place-items: center; width: 5rem; height: 5rem; border-radius: 1.25rem; background: #fff; color: #0f1419; font-size: 2.9rem; font-style: normal; }
+.cy-channels i svg { width: 2.4rem; height: 2.4rem; }
+.cy-discord i { background: #5865f2; color: #fff; }
+.cy-channels strong { align-self: end; font-size: 1.6rem; font-weight: 600; line-height: 1.2; }
+.cy-channels a > span { color: var(--cy-soft); line-height: 1.4; }
+
+.ato-footer { position: relative; }
+
+/* Without WebGL the still image and plain rules stand in for the streaks. */
+.cy.no-gl .cy-canvas { display: none; }
+.cy.no-gl .cy-hero-still { display: block; position: absolute; left: 50%; top: 8%; width: auto; height: 46%; transform: translateX(-50%); }
+.cy.no-gl .cy-hero > :not(img) { position: relative; }
+.cy.no-gl .cy-topic, .cy.no-gl .cy-languages { z-index: 0; }
+.cy-still-lines { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; fill: none; stroke: #4f8df5; stroke-width: 2; stroke-linecap: round; pointer-events: none; }
+.cy.no-gl article { border-left: 1px solid #2b62d9; }
+.cy.no-gl .cy-groups, .cy.no-gl .cy-specs > div { border-top: 1px solid #2b62d9; }
+
+@media (max-width: 991.98px) {
+  .cy .cy-topic { grid-template-columns: 1fr; }
+  .cy-channels { grid-template-columns: 1fr; }
+  .cy .cy-insight { grid-template-columns: 1fr; }
+}
+@media (max-width: 767.98px) {
+  .cy.no-gl .cy-hero-still { top: 5svh; height: 30svh; }
+  .ato-navbar { position: relative; }
+  .cy-next { left: auto; right: 1rem; bottom: 1rem; margin: 0; }
+  .cy .cy-hero { grid-template-columns: 1fr; align-content: end; gap: 1.25rem; min-height: calc(100svh - 9.5rem); padding-top: 42svh; padding-bottom: 3rem; }
+  .cy p { font-size: 1.05rem; }
+  .cy-graph { gap: 4.5rem; padding-inline: .6rem; padding-bottom: .9rem; }
+  .cy-graph-readers { gap: .4rem; }
+  .cy-graph-readers .cy-node { padding: .65rem .2rem; }
+  .cy-graph-readers strong { font-size: .95rem; }
+  .cy-graph-readers span { font-size: .85rem; }
+  .cy-node-topic { padding-inline: 1.5rem; }
+  .cy .cy-insight { padding-block: 6vh; }
+  .cy-insight-preview { margin-top: 4.5rem; }
+  .cy .cy-pillars { grid-template-columns: 1fr; gap: 3.5rem; padding-block: 12vh; }
+  .cy-tree { grid-template-columns: 1fr; margin-top: 2rem; }
+  .cy-core strong { font-size: 10rem; }
+  .cy-tree ul { justify-self: stretch; width: auto; margin-top: 2.5rem; }
+  .cy-tree li { padding-left: 4.5rem; }
+  .cy-groups { grid-template-columns: 1fr; }
+  .cy .cy-groups section { padding: 1.75rem 0; }
+  .cy-specs > div { grid-template-columns: 1fr; }
+  .cy .cy-community { grid-template-columns: 1fr; }
+  .cy-community-field { height: 42vh; }
+  .cy .cy-channels a { padding: 1.1rem; }
+}
